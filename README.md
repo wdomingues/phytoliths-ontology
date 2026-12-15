@@ -53,14 +53,14 @@ Especializa `BiogenicSilicaStructure` em `Phytolith`, particionando-o nos 12 mor
 * **Ontologia Operacional (OWL 2 / gUFO — Turtle):** [`ontology/phytoliths-ontology.ttl`](ontology/phytoliths-ontology.ttl)
 * **Instanciação de Teste (ABox — Turtle):** [`ontology/phytoliths-ontology-instances.ttl`](ontology/phytoliths-ontology-instances.ttl)
 
-### Consultas de Verificação SPARQL (`sparql/`)
-* **QC1 — Mineralização Abiótica vs. Biomineralização:** [`sparql/qc1-mineralization-origin.rq`](sparql/qc1-mineralization-origin.rq)
-* **QC2 — Estruturas Silicosas e Compartimentos por Grupo Eucarioto:** [`sparql/qc2-structures-compartments.rq`](sparql/qc2-structures-compartments.rq)
-* **QC3 — Maquinaria Bioquímica Comparada:** [`sparql/qc3-biochemical-machinery.rq`](sparql/qc3-biochemical-machinery.rq)
-* **QC4 — Compartilhamento de Mediadores e Compartimentos entre Linhagens:** [`sparql/qc4-shared-mediators.rq`](sparql/qc4-shared-mediators.rq)
-* **QC5 — Morfotipos Diagnósticos, Táxons e Origem Anatômica:** [`sparql/qc5-diagnostic-morphotypes.rq`](sparql/qc5-diagnostic-morphotypes.rq)
-* **QC6 — Classificação Pura/Intermediária, Redundância e Via Fotossintética:** [`sparql/qc6-classification-redundancy.rq`](sparql/qc6-classification-redundancy.rq)
-* **Auditoria de Integridade — Limite Intermediário ICPN 2.0 (`0..2`):** [`sparql/audit-icpn-intermediate-limit.rq`](sparql/audit-icpn-intermediate-limit.rq)
+### Consultas de Verificação SPARQL (`sparql-queries/`)
+* **QC1 — Mineralização Abiótica vs. Biomineralização:** [`sparql-queries/qc1-mineralization-origin.rq`](sparql-queries/qc1-mineralization-origin.rq)
+* **QC2 — Estruturas Silicosas e Compartimentos por Grupo Eucarioto:** [`sparql-queries/qc2-structures-compartments.rq`](sparql-queries/qc2-structures-compartments.rq)
+* **QC3 — Maquinaria Bioquímica Comparada:** [`sparql-queries/qc3-biochemical-machinery.rq`](sparql-queries/qc3-biochemical-machinery.rq)
+* **QC4 — Compartilhamento de Mediadores e Compartimentos entre Linhagens:** [`sparql-queries/qc4-shared-mediators.rq`](sparql-queries/qc4-shared-mediators.rq)
+* **QC5 — Morfotipos Diagnósticos, Táxons e Origem Anatômica:** [`sparql-queries/qc5-diagnostic-morphotypes.rq`](sparql-queries/qc5-diagnostic-morphotypes.rq)
+* **QC6 — Classificação Pura/Intermediária, Redundância e Via Fotossintética:** [`sparql-queries/qc6-classification-redundancy.rq`](sparql-queries/qc6-classification-redundancy.rq)
+* **Auditoria de Integridade — Limite Intermediário ICPN 2.0 (`0..2`):** [`sparql-queries/audit-icpn-intermediate-limit.rq`](sparql-queries/audit-icpn-intermediate-limit.rq)
 
 ### Relatório Técnico e Apresentação
 * **Relatório Final (CEUR-WS PDF):** [`report/Ontology_of_Phytoliths_-_Report.pdf`](report/Ontology_of_Phytoliths_-_Report.pdf)
@@ -78,13 +78,13 @@ ightarrow$ **Create Database**.
 3. Na aba **Data** (ou **Load Data**) do banco criado, carregue os arquivos da pasta `ontology/`:
    * [`ontology/phytoliths-ontology-instances.ttl`](ontology/phytoliths-ontology-instances.ttl) *(obrigatório para executar QC1–QC6 e a auditoria `ASK`)*;
    * [`ontology/phytoliths-ontology.ttl`](ontology/phytoliths-ontology.ttl) *(opcional para inspeção do TBox OWL 2/gUFO junto ao ABox)*.
-4. Abra o editor **Workspace** (aba **SPARQL**), selecione o banco `phytoliths_kg` no menu superior e cole o conteúdo de qualquer arquivo `.rq` da pasta [`sparql/`](sparql/).
+4. Abra o editor **Workspace** (aba **SPARQL**), selecione o banco `phytoliths_kg` no menu superior e cole o conteúdo de qualquer arquivo `.rq` da pasta [`sparql-queries/`](sparql-queries/).
 5. Clique em **Run** (ou pressione `Ctrl + Enter`):
    * **QC1–QC6** retornam tabelas relacionais validando as seis Questões de Competência do projeto;
    * **`audit-icpn-intermediate-limit.rq`** executa uma consulta `ASK` que deve retornar **`false`**, confirmando que nenhum fitólito do ABox ultrapassa o limite de 2 morfotipos intermediários do ICPN 2.0.
 
 <!--
-> **Nota sobre propriedades exportadas pelo `tonto gufo`:** O arquivo `phytoliths-ontology.ttl` gerado automaticamente pela extensão Tonto qualifica propriedades e literais de enumeração com o nome da classe (ex.: `phytoliths:Organism.performs`), enquanto `phytoliths-ontology-instances.ttl` e as consultas em `sparql/` adotam a forma plana (`phytoliths:performs`) para manter leitura direta nas consultas do relatório. Para executar QC1–QC6 no Stardog Studio sem exigir alinhamento adicional, mantenha o **Reasoning** desativado (padrão) ao consultar o ABox.
+> **Nota sobre propriedades exportadas pelo `tonto gufo`:** O arquivo `phytoliths-ontology.ttl` gerado automaticamente pela extensão Tonto qualifica propriedades e literais de enumeração com o nome da classe (ex.: `phytoliths:Organism.performs`), enquanto `phytoliths-ontology-instances.ttl` e as consultas em `sparql-queries/` adotam a forma plana (`phytoliths:performs`) para manter leitura direta nas consultas do relatório. Para executar QC1–QC6 no Stardog Studio sem exigir alinhamento adicional, mantenha o **Reasoning** desativado (padrão) ao consultar o ABox.
 -->
 ---
 
