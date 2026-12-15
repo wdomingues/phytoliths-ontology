@@ -12,6 +12,32 @@
 *.cb2
 .*.lb
 
+# Oleafly / TinyTeX build artifacts
+.oleafly/
+report/oleafly/.oleafly/
+
+# LaTeX & BibTeX temporary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.abs
+*.xmpi
+*.xmpdata
+*.nav
+*.snm
+*.vrb
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
 # Windows thumbnail cache files
 Thumbs.db
 Thumbs.db:encryptable
