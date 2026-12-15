@@ -1,0 +1,30 @@
+# QC2 — Biogenic Silica Structures and Deposition Compartments per Eukaryotic Lineage
+# Retrieves the biogenic silica structures formed from dissolved monosilicic acid (H4SiO4)
+# and their cellular or anatomical deposition compartments across the 5 eukaryotic groups.
+
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+
+SELECT DISTINCT ?eukaryoteGroup ?organismName ?precursor
+                ?compartmentType ?structureType ?isIsotropic
+WHERE {
+  ?org a ?eukaryoteGroup ;
+       phytoliths:performsBiosilicification ?bio .
+  FILTER(?eukaryoteGroup IN (
+    phytoliths:Embryophyta,
+    phytoliths:SiliceousSponge,
+    phytoliths:Diatom,
+    phytoliths:Silicoflagellate,
+    phytoliths:Radiolarian
+  ))
+  OPTIONAL { ?org phytoliths:scientificName ?organismName . }
+  ?acid a phytoliths:MonosilicicAcid ;
+        phytoliths:chemicalFormula ?precursor ;
+        phytoliths:consumedInBiosilicification ?bio .
+  ?bio phytoliths:hasPolymerizationStage ?poly .
+  ?comp phytoliths:hostsPolymerization ?poly ;
+        phytoliths:compartmentType ?compartmentType .
+  ?struct phytoliths:createdIn ?poly ;
+          phytoliths:structureType ?structureType .
+  OPTIONAL { ?struct phytoliths:isOpticallyIsotropic ?isIsotropic . }
+}
+ORDER BY ?eukaryoteGroup

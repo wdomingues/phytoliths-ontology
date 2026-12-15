@@ -1,0 +1,2274 @@
+# Written by `tonto gufo` from the tonto ontology phytoliths.
+# Change the model and export it again, rather than this file.
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#> .
+
+<http://purl.org/wdomingues/phytoliths-ontology/ttl> a owl:Ontology ;
+    rdfs:label "Phytolith Domain Ontology", "Ontologia de Domínio de Fitólitos"@pt-br ;
+    rdfs:comment
+        """Domain Ontology of Phytoliths (v0.4.6 — SABiO 2.0 / UFO / OntoUML).
+Structured into 3 modules (41 classes, 19 primary associations, 4 named mediations):
+  - Module A: Comparative Biomineralization, Taxonomy, and Biochemistry (23 classes)
+  - Module B: Embryophyte Anatomy, Silicification Loci, and Adaptive Functions (10 classes)
+  - Module C: ICPN 2.0 Morphology and Taxonomic Reference (8 classes)""",
+        """Ontologia de domínio de fitólitos (v0.4.6), conduzida segundo o método SABiO 2.0 e fundamentada em UFO/OntoUML (Tonto), abrangendo biomineralização comparada com decomposição estrutural de eventos e filogenia de eucariotos silicificadores (Módulo A), anatomia e funções adaptativas de embriófitas (Módulo B) e morfologia ICPN 2.0 e taxonomia (Módulo C).
+@author Winne Pereira Ignacio Domingues - wdomingues.sci@gmail.com
+Planned Ontology URI: http://purl.org/wdomingues/phytoliths-ontology/ttl#
+Planned Version IRI: http://purl.org/wdomingues/phytoliths-ontology/0.4.6/ttl#
+Planned Tonto Source URI: http://purl.org/wdomingues/phytoliths-ontology/tonto"""@pt-br ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dcterms:description
+        """Domain Ontology of Phytoliths (v0.4.6 — SABiO 2.0 / UFO / OntoUML).
+Structured into 3 modules (41 classes, 19 primary associations, 4 named mediations):
+  - Module A: Comparative Biomineralization, Taxonomy, and Biochemistry (23 classes)
+  - Module B: Embryophyte Anatomy, Silicification Loci, and Adaptive Functions (10 classes)
+  - Module C: ICPN 2.0 Morphology and Taxonomic Reference (8 classes)""",
+        """Ontologia de domínio de fitólitos (v0.4.6), conduzida segundo o método SABiO 2.0 e fundamentada em UFO/OntoUML (Tonto), abrangendo biomineralização comparada com decomposição estrutural de eventos e filogenia de eucariotos silicificadores (Módulo A), anatomia e funções adaptativas de embriófitas (Módulo B) e morfologia ICPN 2.0 e taxonomia (Módulo C).
+@author Winne Pereira Ignacio Domingues - wdomingues.sci@gmail.com
+Planned Ontology URI: http://purl.org/wdomingues/phytoliths-ontology/ttl#
+Planned Version IRI: http://purl.org/wdomingues/phytoliths-ontology/0.4.6/ttl#
+Planned Tonto Source URI: http://purl.org/wdomingues/phytoliths-ontology/tonto"""@pt-br ;
+    dcterms:title "Phytolith Domain Ontology", "Ontologia de Domínio de Fitólitos"@pt-br ;
+    vann:preferredNamespacePrefix "phytoliths" ;
+    vann:preferredNamespaceUri "http://purl.org/wdomingues/phytoliths-ontology/ttl#" .
+
+phytoliths:BiogenicStructureType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Biogenic Structure Type", "Tipo de Estrutura Biogênica"@pt-br ;
+    rdfs:comment
+        "Types of biogenic amorphous silica structures produced by biosilicifying eukaryotes.",
+        "Enumeração dos principais tipos de estruturas sólidas de sílica amorfa biogênica produzidas pelos grupos taxonômicos estudados (fitólito, espícula de esponja, frústula de diatomácea, esqueleto de silicoflagelado e endoesqueleto de radiolário)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:BiogenicStructureType.DiatomFrustule
+                              phytoliths:BiogenicStructureType.Phytolith
+                              phytoliths:BiogenicStructureType.RadiolarianEndoskeleton
+                              phytoliths:BiogenicStructureType.SilicoflagellateSkeleton
+                              phytoliths:BiogenicStructureType.SpongeSpicule
+                          ) ] .
+
+phytoliths:BiogenicStructureType.Phytolith a owl:NamedIndividual, phytoliths:BiogenicStructureType ;
+    rdfs:label "Phytolith" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:BiogenicStructureType.SpongeSpicule a
+        owl:NamedIndividual,
+        phytoliths:BiogenicStructureType ;
+    rdfs:label "SpongeSpicule" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:BiogenicStructureType.DiatomFrustule a
+        owl:NamedIndividual,
+        phytoliths:BiogenicStructureType ;
+    rdfs:label "DiatomFrustule" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:BiogenicStructureType.SilicoflagellateSkeleton a
+        owl:NamedIndividual,
+        phytoliths:BiogenicStructureType ;
+    rdfs:label "SilicoflagellateSkeleton" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:BiogenicStructureType.RadiolarianEndoskeleton a
+        owl:NamedIndividual,
+        phytoliths:BiogenicStructureType ;
+    rdfs:label "RadiolarianEndoskeleton" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:BiogenicStructureType.DiatomFrustule
+        phytoliths:BiogenicStructureType.Phytolith
+        phytoliths:BiogenicStructureType.RadiolarianEndoskeleton
+        phytoliths:BiogenicStructureType.SilicoflagellateSkeleton
+        phytoliths:BiogenicStructureType.SpongeSpicule
+    ) .
+
+phytoliths:CompartmentType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Compartment Type", "Tipo de Compartimento"@pt-br ;
+    rdfs:comment
+        "Cellular or anatomical compartment types where silica polymerization occurs.",
+        "Enumeração dos tipos de compartimentos celulares ou subcelulares que hospedam a deposição de biossílica: lócus vegetal de silicificação, vesícula de deposição de sílica (SDV) e silicassomo."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:CompartmentType.PlantSilicificationLocus
+                              phytoliths:CompartmentType.SilicaDepositionVesicle
+                              phytoliths:CompartmentType.Silicasome
+                          ) ] .
+
+phytoliths:CompartmentType.PlantSilicificationLocus a
+        owl:NamedIndividual,
+        phytoliths:CompartmentType ;
+    rdfs:label "PlantSilicificationLocus" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:CompartmentType.SilicaDepositionVesicle a
+        owl:NamedIndividual,
+        phytoliths:CompartmentType ;
+    rdfs:label "SilicaDepositionVesicle" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:CompartmentType.Silicasome a owl:NamedIndividual, phytoliths:CompartmentType ;
+    rdfs:label "Silicasome" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:CompartmentType.PlantSilicificationLocus
+        phytoliths:CompartmentType.SilicaDepositionVesicle
+        phytoliths:CompartmentType.Silicasome
+    ) .
+
+phytoliths:SiliconAccumulationStrategy a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Silicon Accumulation Strategy", "Estratégia de Acúmulo de Silício"@pt-br ;
+    rdfs:comment
+        "Physiological silicon accumulation strategies observed across embryophyte taxa (Hodson et al., 2005).",
+        "Enumeração das estratégias fisiológicas de acumulação de silício em embriófitas: acumulador ativo (> 1% de Si na massa seca), intermediário passivo (0,5% a 1%) e baixo acumulador/excludente (< 0,5%)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:SiliconAccumulationStrategy.ActiveAccumulator
+                              phytoliths:SiliconAccumulationStrategy.IntermediatePassive
+                              phytoliths:SiliconAccumulationStrategy.LowExcluder
+                          ) ] .
+
+phytoliths:SiliconAccumulationStrategy.ActiveAccumulator a
+        owl:NamedIndividual,
+        phytoliths:SiliconAccumulationStrategy ;
+    rdfs:label "ActiveAccumulator" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:SiliconAccumulationStrategy.IntermediatePassive a
+        owl:NamedIndividual,
+        phytoliths:SiliconAccumulationStrategy ;
+    rdfs:label "IntermediatePassive" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:SiliconAccumulationStrategy.LowExcluder a
+        owl:NamedIndividual,
+        phytoliths:SiliconAccumulationStrategy ;
+    rdfs:label "LowExcluder" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:SiliconAccumulationStrategy.ActiveAccumulator
+        phytoliths:SiliconAccumulationStrategy.IntermediatePassive
+        phytoliths:SiliconAccumulationStrategy.LowExcluder
+    ) .
+
+phytoliths:PlantLocusType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Plant Locus Type", "Tipo de Lócus Vegetal"@pt-br ;
+    rdfs:comment
+        "Subcellular anatomical deposition loci for silica within embryophyte tissues.",
+        "Enumeração dos sítios subcelulares de silicificação em tecidos de embriófitas: lúmen celular, parede celular, espaço intercelular (apoplasto) e camada subcuticular."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:PlantLocusType.CellLumen
+                              phytoliths:PlantLocusType.CellWall
+                              phytoliths:PlantLocusType.IntercellularSpace
+                              phytoliths:PlantLocusType.SubCuticularLayer
+                          ) ] .
+
+phytoliths:PlantLocusType.CellLumen a owl:NamedIndividual, phytoliths:PlantLocusType ;
+    rdfs:label "CellLumen" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantLocusType.CellWall a owl:NamedIndividual, phytoliths:PlantLocusType ;
+    rdfs:label "CellWall" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantLocusType.IntercellularSpace a owl:NamedIndividual, phytoliths:PlantLocusType ;
+    rdfs:label "IntercellularSpace" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantLocusType.SubCuticularLayer a owl:NamedIndividual, phytoliths:PlantLocusType ;
+    rdfs:label "SubCuticularLayer" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:PlantLocusType.CellLumen
+        phytoliths:PlantLocusType.CellWall
+        phytoliths:PlantLocusType.IntercellularSpace
+        phytoliths:PlantLocusType.SubCuticularLayer
+    ) .
+
+phytoliths:PlantOrganType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Plant Organ Type", "Tipo de Órgão Vegetal"@pt-br ;
+    rdfs:comment
+        "Macroscopic embryophyte organ categories associated with phytolith formation.",
+        "Enumeração das principais categorias de órgãos de embriófitas onde ocorrem tecidos produtores de fitólitos: folha, colmo, inflorescência, bráctea, fruto, semente e madeira."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:PlantOrganType.Bract
+                              phytoliths:PlantOrganType.Culm
+                              phytoliths:PlantOrganType.Fruit
+                              phytoliths:PlantOrganType.Inflorescence
+                              phytoliths:PlantOrganType.Leaf
+                              phytoliths:PlantOrganType.Seed
+                              phytoliths:PlantOrganType.Wood
+                          ) ] .
+
+phytoliths:PlantOrganType.Leaf a owl:NamedIndividual, phytoliths:PlantOrganType ;
+    rdfs:label "Leaf" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantOrganType.Culm a owl:NamedIndividual, phytoliths:PlantOrganType ;
+    rdfs:label "Culm" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantOrganType.Inflorescence a owl:NamedIndividual, phytoliths:PlantOrganType ;
+    rdfs:label "Inflorescence" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantOrganType.Bract a owl:NamedIndividual, phytoliths:PlantOrganType ;
+    rdfs:label "Bract" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantOrganType.Fruit a owl:NamedIndividual, phytoliths:PlantOrganType ;
+    rdfs:label "Fruit" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantOrganType.Seed a owl:NamedIndividual, phytoliths:PlantOrganType ;
+    rdfs:label "Seed" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantOrganType.Wood a owl:NamedIndividual, phytoliths:PlantOrganType ;
+    rdfs:label "Wood" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:PlantOrganType.Bract
+        phytoliths:PlantOrganType.Culm
+        phytoliths:PlantOrganType.Fruit
+        phytoliths:PlantOrganType.Inflorescence
+        phytoliths:PlantOrganType.Leaf
+        phytoliths:PlantOrganType.Seed
+        phytoliths:PlantOrganType.Wood
+    ) .
+
+phytoliths:PlantTissueType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Plant Tissue Type", "Tipo de Tecido Vegetal"@pt-br ;
+    rdfs:comment
+        "Embryophyte tissue system categories associated with silica deposition.",
+        "Enumeração dos principais sistemas teciduais vegetais associados à deposição de sílica: epiderme, bainha vascular, parênquima, esclerênquima e xilema."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:PlantTissueType.Epidermis
+                              phytoliths:PlantTissueType.Parenchyma
+                              phytoliths:PlantTissueType.Sclerenchyma
+                              phytoliths:PlantTissueType.VascularSheath
+                              phytoliths:PlantTissueType.Xylem
+                          ) ] .
+
+phytoliths:PlantTissueType.Epidermis a owl:NamedIndividual, phytoliths:PlantTissueType ;
+    rdfs:label "Epidermis" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantTissueType.VascularSheath a owl:NamedIndividual, phytoliths:PlantTissueType ;
+    rdfs:label "VascularSheath" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantTissueType.Parenchyma a owl:NamedIndividual, phytoliths:PlantTissueType ;
+    rdfs:label "Parenchyma" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantTissueType.Sclerenchyma a owl:NamedIndividual, phytoliths:PlantTissueType ;
+    rdfs:label "Sclerenchyma" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantTissueType.Xylem a owl:NamedIndividual, phytoliths:PlantTissueType ;
+    rdfs:label "Xylem" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:PlantTissueType.Epidermis
+        phytoliths:PlantTissueType.Parenchyma
+        phytoliths:PlantTissueType.Sclerenchyma
+        phytoliths:PlantTissueType.VascularSheath
+        phytoliths:PlantTissueType.Xylem
+    ) .
+
+phytoliths:PlantCellType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Plant Cell Type", "Tipo de Célula Vegetal"@pt-br ;
+    rdfs:comment
+        "Embryophyte cell types acting as biological molds for phytolith deposition.",
+        "Enumeração dos principais tipos celulares vegetais que moldam fitólitos: célula curta silicosa, célula longa epidérmica, célula buliforme, tricoma, elemento traqueal, célula estegmata e esclereíde."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:PlantCellType.BulliformCell
+                              phytoliths:PlantCellType.LongEpidermalCell
+                              phytoliths:PlantCellType.SclereidCell
+                              phytoliths:PlantCellType.ShortSilicaCell
+                              phytoliths:PlantCellType.StegmataCell
+                              phytoliths:PlantCellType.TrachearyElement
+                              phytoliths:PlantCellType.Trichome
+                          ) ] .
+
+phytoliths:PlantCellType.ShortSilicaCell a owl:NamedIndividual, phytoliths:PlantCellType ;
+    rdfs:label "ShortSilicaCell" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantCellType.LongEpidermalCell a owl:NamedIndividual, phytoliths:PlantCellType ;
+    rdfs:label "LongEpidermalCell" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantCellType.BulliformCell a owl:NamedIndividual, phytoliths:PlantCellType ;
+    rdfs:label "BulliformCell" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantCellType.Trichome a owl:NamedIndividual, phytoliths:PlantCellType ;
+    rdfs:label "Trichome" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantCellType.TrachearyElement a owl:NamedIndividual, phytoliths:PlantCellType ;
+    rdfs:label "TrachearyElement" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantCellType.StegmataCell a owl:NamedIndividual, phytoliths:PlantCellType ;
+    rdfs:label "StegmataCell" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PlantCellType.SclereidCell a owl:NamedIndividual, phytoliths:PlantCellType ;
+    rdfs:label "SclereidCell" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:PlantCellType.BulliformCell
+        phytoliths:PlantCellType.LongEpidermalCell
+        phytoliths:PlantCellType.SclereidCell
+        phytoliths:PlantCellType.ShortSilicaCell
+        phytoliths:PlantCellType.StegmataCell
+        phytoliths:PlantCellType.TrachearyElement
+        phytoliths:PlantCellType.Trichome
+    ) .
+
+phytoliths:Shape3D a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "3D Shape", "Forma Tridimensional"@pt-br ;
+    rdfs:comment
+        "Standardized three-dimensional reference shapes for phytoliths according to ICPN 2.0.",
+        "Enumeração das principais formas geométricas tridimensionais de referência utilizadas na descrição morfológica de fitólitos segundo o ICPN 2.0."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:Shape3D.Bilobate
+                              phytoliths:Shape3D.Blocky
+                              phytoliths:Shape3D.Conical
+                              phytoliths:Shape3D.Cross
+                              phytoliths:Shape3D.Elongate
+                              phytoliths:Shape3D.Flabellate
+                              phytoliths:Shape3D.Jigsaw
+                              phytoliths:Shape3D.Polyhedral
+                              phytoliths:Shape3D.Polylobate
+                              phytoliths:Shape3D.Saddle
+                              phytoliths:Shape3D.Spheroid
+                          ) ] .
+
+phytoliths:Shape3D.Spheroid a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Spheroid" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Conical a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Conical" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Blocky a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Blocky" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Bilobate a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Bilobate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Polylobate a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Polylobate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Cross a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Cross" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Saddle a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Saddle" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Flabellate a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Flabellate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Elongate a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Elongate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Polyhedral a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Polyhedral" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:Shape3D.Jigsaw a owl:NamedIndividual, phytoliths:Shape3D ;
+    rdfs:label "Jigsaw" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:Shape3D.Bilobate
+        phytoliths:Shape3D.Blocky
+        phytoliths:Shape3D.Conical
+        phytoliths:Shape3D.Cross
+        phytoliths:Shape3D.Elongate
+        phytoliths:Shape3D.Flabellate
+        phytoliths:Shape3D.Jigsaw
+        phytoliths:Shape3D.Polyhedral
+        phytoliths:Shape3D.Polylobate
+        phytoliths:Shape3D.Saddle
+        phytoliths:Shape3D.Spheroid
+    ) .
+
+phytoliths:MarginType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Margin Type", "Tipo de Margem"@pt-br ;
+    rdfs:comment
+        "Standardized peripheral margin types for phytoliths according to ICPN 2.0.",
+        "Enumeração dos principais padrões de contorno marginal de fitólitos padronizados pelo código ICPN 2.0: crenado, dendrítico, dentado, inteiro e sinuoso."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:MarginType.Crenate
+                              phytoliths:MarginType.Dendritic
+                              phytoliths:MarginType.Dentate
+                              phytoliths:MarginType.Entire
+                              phytoliths:MarginType.Sinuate
+                          ) ] .
+
+phytoliths:MarginType.Crenate a owl:NamedIndividual, phytoliths:MarginType ;
+    rdfs:label "Crenate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MarginType.Dendritic a owl:NamedIndividual, phytoliths:MarginType ;
+    rdfs:label "Dendritic" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MarginType.Dentate a owl:NamedIndividual, phytoliths:MarginType ;
+    rdfs:label "Dentate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MarginType.Entire a owl:NamedIndividual, phytoliths:MarginType ;
+    rdfs:label "Entire" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MarginType.Sinuate a owl:NamedIndividual, phytoliths:MarginType ;
+    rdfs:label "Sinuate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:MarginType.Crenate
+        phytoliths:MarginType.Dendritic
+        phytoliths:MarginType.Dentate
+        phytoliths:MarginType.Entire
+        phytoliths:MarginType.Sinuate
+    ) .
+
+phytoliths:SurfaceTexture a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Surface Texture", "Textura Superficial"@pt-br ;
+    rdfs:comment
+        "Standardized surface texture and ornamentation patterns according to ICPN 2.0.",
+        "Enumeração dos principais padrões de ornamentação e textura superficial de fitólitos segundo o ICPN 2.0: equinado, facetado, granulado, ornamentado, papilado, psilado (liso) e estriado."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:SurfaceTexture.Echinate
+                              phytoliths:SurfaceTexture.Facetate
+                              phytoliths:SurfaceTexture.Granulate
+                              phytoliths:SurfaceTexture.Ornate
+                              phytoliths:SurfaceTexture.Papillar
+                              phytoliths:SurfaceTexture.Psilate
+                              phytoliths:SurfaceTexture.Striate
+                          ) ] .
+
+phytoliths:SurfaceTexture.Echinate a owl:NamedIndividual, phytoliths:SurfaceTexture ;
+    rdfs:label "Echinate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:SurfaceTexture.Facetate a owl:NamedIndividual, phytoliths:SurfaceTexture ;
+    rdfs:label "Facetate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:SurfaceTexture.Granulate a owl:NamedIndividual, phytoliths:SurfaceTexture ;
+    rdfs:label "Granulate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:SurfaceTexture.Ornate a owl:NamedIndividual, phytoliths:SurfaceTexture ;
+    rdfs:label "Ornate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:SurfaceTexture.Papillar a owl:NamedIndividual, phytoliths:SurfaceTexture ;
+    rdfs:label "Papillar" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:SurfaceTexture.Psilate a owl:NamedIndividual, phytoliths:SurfaceTexture ;
+    rdfs:label "Psilate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:SurfaceTexture.Striate a owl:NamedIndividual, phytoliths:SurfaceTexture ;
+    rdfs:label "Striate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:SurfaceTexture.Echinate
+        phytoliths:SurfaceTexture.Facetate
+        phytoliths:SurfaceTexture.Granulate
+        phytoliths:SurfaceTexture.Ornate
+        phytoliths:SurfaceTexture.Papillar
+        phytoliths:SurfaceTexture.Psilate
+        phytoliths:SurfaceTexture.Striate
+    ) .
+
+phytoliths:EpidermalOrientation a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Epidermal Orientation", "Orientação Epidérmica"@pt-br ;
+    rdfs:comment
+        "Orientation of a grass silica short cell phytolith (GSSCP) relative to the leaf longitudinal axis.",
+        "Enumeração da orientação espacial de uma célula curta silicosa de gramínea (GSSCP) em relação ao eixo longitudinal da folha: longitudinal, transversal ou oblíqua."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:EpidermalOrientation.Longitudinal
+                              phytoliths:EpidermalOrientation.Oblique
+                              phytoliths:EpidermalOrientation.Transverse
+                          ) ] .
+
+phytoliths:EpidermalOrientation.Longitudinal a
+        owl:NamedIndividual,
+        phytoliths:EpidermalOrientation ;
+    rdfs:label "Longitudinal" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:EpidermalOrientation.Transverse a owl:NamedIndividual, phytoliths:EpidermalOrientation ;
+    rdfs:label "Transverse" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:EpidermalOrientation.Oblique a owl:NamedIndividual, phytoliths:EpidermalOrientation ;
+    rdfs:label "Oblique" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:EpidermalOrientation.Longitudinal
+        phytoliths:EpidermalOrientation.Oblique
+        phytoliths:EpidermalOrientation.Transverse
+    ) .
+
+phytoliths:PhotosyntheticPathway a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Photosynthetic Pathway", "Via Fotossintética"@pt-br ;
+    rdfs:comment
+        "Dominant photosynthetic carbon fixation pathway (C3, C4, or CAM).",
+        "Enumeração das principais vias fotossintéticas de fixação de CO2 em embriófitas: C3 (climas amenos/úmidos, sem separação espacial ou temporal), C4 (climas quentes e ensolarados, com separação espacial entre mesófilo e bainha vascular) e CAM (climas áridos/secos, com separação temporal e abertura estomática noturna)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:PhotosyntheticPathway.C3
+                              phytoliths:PhotosyntheticPathway.C4
+                              phytoliths:PhotosyntheticPathway.CAM
+                          ) ] .
+
+phytoliths:PhotosyntheticPathway.C3 a owl:NamedIndividual, phytoliths:PhotosyntheticPathway ;
+    rdfs:label "C3" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PhotosyntheticPathway.C4 a owl:NamedIndividual, phytoliths:PhotosyntheticPathway ;
+    rdfs:label "C4" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:PhotosyntheticPathway.CAM a owl:NamedIndividual, phytoliths:PhotosyntheticPathway ;
+    rdfs:label "CAM" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:PhotosyntheticPathway.C3
+        phytoliths:PhotosyntheticPathway.C4
+        phytoliths:PhotosyntheticPathway.CAM
+    ) .
+
+phytoliths:DiagnosticSpecificity a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Diagnostic Specificity", "Especificidade Diagnóstica"@pt-br ;
+    rdfs:comment
+        "Degree of taxonomic exclusivity of a morphotype-to-taxon association.",
+        "Enumeração do grau de resolução taxonômica de uma associação entre morfotipo e táxon vegetal, variando de espécie-específico até não diagnóstico."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:DiagnosticSpecificity.FamilySpecific
+                              phytoliths:DiagnosticSpecificity.FunctionalGroup
+                              phytoliths:DiagnosticSpecificity.GenusSpecific
+                              phytoliths:DiagnosticSpecificity.NonDiagnostic
+                              phytoliths:DiagnosticSpecificity.SpeciesSpecific
+                              phytoliths:DiagnosticSpecificity.SubfamilySpecific
+                          ) ] .
+
+phytoliths:DiagnosticSpecificity.SpeciesSpecific a
+        owl:NamedIndividual,
+        phytoliths:DiagnosticSpecificity ;
+    rdfs:label "SpeciesSpecific" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:DiagnosticSpecificity.GenusSpecific a
+        owl:NamedIndividual,
+        phytoliths:DiagnosticSpecificity ;
+    rdfs:label "GenusSpecific" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:DiagnosticSpecificity.SubfamilySpecific a
+        owl:NamedIndividual,
+        phytoliths:DiagnosticSpecificity ;
+    rdfs:label "SubfamilySpecific" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:DiagnosticSpecificity.FamilySpecific a
+        owl:NamedIndividual,
+        phytoliths:DiagnosticSpecificity ;
+    rdfs:label "FamilySpecific" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:DiagnosticSpecificity.FunctionalGroup a
+        owl:NamedIndividual,
+        phytoliths:DiagnosticSpecificity ;
+    rdfs:label "FunctionalGroup" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:DiagnosticSpecificity.NonDiagnostic a
+        owl:NamedIndividual,
+        phytoliths:DiagnosticSpecificity ;
+    rdfs:label "NonDiagnostic" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:DiagnosticSpecificity.FamilySpecific
+        phytoliths:DiagnosticSpecificity.FunctionalGroup
+        phytoliths:DiagnosticSpecificity.GenusSpecific
+        phytoliths:DiagnosticSpecificity.NonDiagnostic
+        phytoliths:DiagnosticSpecificity.SpeciesSpecific
+        phytoliths:DiagnosticSpecificity.SubfamilySpecific
+    ) .
+
+phytoliths:MorphotypeCanonicalName a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Morphotype Canonical Name", "Nome Canônico do Morfotipo"@pt-br ;
+    rdfs:comment
+        """Canonical phytolith morphotype names: 12 general morphotypes and 7 GSSCPs from ICPN 2.0,
+plus 8 specialized diagnostic morphotypes named following ICPN 2.0 hierarchy
+(Taxon -> Anatomy -> Morphology, up to three words).""",
+        "Enumeração dos 27 nomes canônicos de morfotipos contemplados na ontologia: os 12 morfotipos gerais e os 7 GSSCP oficiais do ICPN 2.0, acrescidos de 8 morfotipos diagnósticos especializados nomeados conforme a recomendação do ICPN 2.0 (hierarquia Táxon -> Anatomia -> Morfologia, máximo de três palavras)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:MorphotypeCanonicalName.AcuteBulbosus
+                              phytoliths:MorphotypeCanonicalName.Bilobate
+                              phytoliths:MorphotypeCanonicalName.Blocky
+                              phytoliths:MorphotypeCanonicalName.BulliformFlabellate
+                              phytoliths:MorphotypeCanonicalName.Crenate
+                              phytoliths:MorphotypeCanonicalName.Cross
+                              phytoliths:MorphotypeCanonicalName.CucurbitaEpicarpSpheroid
+                              phytoliths:MorphotypeCanonicalName.DicotEpidermisJigsaw
+                              phytoliths:MorphotypeCanonicalName.DicotEpidermisPolyhedral
+                              phytoliths:MorphotypeCanonicalName.ElongateDendritic
+                              phytoliths:MorphotypeCanonicalName.ElongateDentate
+                              phytoliths:MorphotypeCanonicalName.ElongateEntire
+                              phytoliths:MorphotypeCanonicalName.ElongateSinuate
+                              phytoliths:MorphotypeCanonicalName.MusaSeedVolcaniform
+                              phytoliths:MorphotypeCanonicalName.OryzaGlumeBipeaked
+                              phytoliths:MorphotypeCanonicalName.Papillate
+                              phytoliths:MorphotypeCanonicalName.Polylobate
+                              phytoliths:MorphotypeCanonicalName.Rondel
+                              phytoliths:MorphotypeCanonicalName.Saddle
+                              phytoliths:MorphotypeCanonicalName.SclereidElongateFacetate
+                              phytoliths:MorphotypeCanonicalName.SpheroidEchinate
+                              phytoliths:MorphotypeCanonicalName.SpheroidOrnate
+                              phytoliths:MorphotypeCanonicalName.SpheroidPsilate
+                              phytoliths:MorphotypeCanonicalName.StegmataConicalHat
+                              phytoliths:MorphotypeCanonicalName.Tracheary
+                              phytoliths:MorphotypeCanonicalName.Trapezoid
+                              phytoliths:MorphotypeCanonicalName.ZeaGlumeRondel
+                          ) ] .
+
+phytoliths:MorphotypeCanonicalName.SpheroidPsilate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "SpheroidPsilate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.SpheroidEchinate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "SpheroidEchinate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.SpheroidOrnate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "SpheroidOrnate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.AcuteBulbosus a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "AcuteBulbosus" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Blocky a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Blocky" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.BulliformFlabellate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "BulliformFlabellate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.ElongateEntire a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "ElongateEntire" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.ElongateSinuate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "ElongateSinuate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.ElongateDentate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "ElongateDentate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.ElongateDendritic a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "ElongateDendritic" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Papillate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Papillate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Tracheary a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Tracheary" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Bilobate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Bilobate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Polylobate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Polylobate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Cross a owl:NamedIndividual, phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Cross" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Saddle a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Saddle" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Rondel a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Rondel" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Trapezoid a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Trapezoid" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.Crenate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "Crenate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.ZeaGlumeRondel a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "ZeaGlumeRondel" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.OryzaGlumeBipeaked a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "OryzaGlumeBipeaked" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.CucurbitaEpicarpSpheroid a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "CucurbitaEpicarpSpheroid" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.MusaSeedVolcaniform a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "MusaSeedVolcaniform" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.StegmataConicalHat a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "StegmataConicalHat" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.DicotEpidermisJigsaw a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "DicotEpidermisJigsaw" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.DicotEpidermisPolyhedral a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "DicotEpidermisPolyhedral" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeCanonicalName.SclereidElongateFacetate a
+        owl:NamedIndividual,
+        phytoliths:MorphotypeCanonicalName ;
+    rdfs:label "SclereidElongateFacetate" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:MorphotypeCanonicalName.AcuteBulbosus
+        phytoliths:MorphotypeCanonicalName.Bilobate
+        phytoliths:MorphotypeCanonicalName.Blocky
+        phytoliths:MorphotypeCanonicalName.BulliformFlabellate
+        phytoliths:MorphotypeCanonicalName.Crenate
+        phytoliths:MorphotypeCanonicalName.Cross
+        phytoliths:MorphotypeCanonicalName.CucurbitaEpicarpSpheroid
+        phytoliths:MorphotypeCanonicalName.DicotEpidermisJigsaw
+        phytoliths:MorphotypeCanonicalName.DicotEpidermisPolyhedral
+        phytoliths:MorphotypeCanonicalName.ElongateDendritic
+        phytoliths:MorphotypeCanonicalName.ElongateDentate
+        phytoliths:MorphotypeCanonicalName.ElongateEntire
+        phytoliths:MorphotypeCanonicalName.ElongateSinuate
+        phytoliths:MorphotypeCanonicalName.MusaSeedVolcaniform
+        phytoliths:MorphotypeCanonicalName.OryzaGlumeBipeaked
+        phytoliths:MorphotypeCanonicalName.Papillate
+        phytoliths:MorphotypeCanonicalName.Polylobate
+        phytoliths:MorphotypeCanonicalName.Rondel
+        phytoliths:MorphotypeCanonicalName.Saddle
+        phytoliths:MorphotypeCanonicalName.SclereidElongateFacetate
+        phytoliths:MorphotypeCanonicalName.SpheroidEchinate
+        phytoliths:MorphotypeCanonicalName.SpheroidOrnate
+        phytoliths:MorphotypeCanonicalName.SpheroidPsilate
+        phytoliths:MorphotypeCanonicalName.StegmataConicalHat
+        phytoliths:MorphotypeCanonicalName.Tracheary
+        phytoliths:MorphotypeCanonicalName.Trapezoid
+        phytoliths:MorphotypeCanonicalName.ZeaGlumeRondel
+    ) .
+
+phytoliths:MorphotypeICPNCode a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Morphotype ICPN Code", "Código ICPN do Morfotipo"@pt-br ;
+    rdfs:comment
+        """Standardized morphotype codes: official ICPN 2.0 codes for the 19 core morphotypes and
+customized 'CUS_' prefixed codes derived from Taxon -> Anatomy -> Morphology initials
+for the 8 specialized diagnostic morphotypes.""",
+        "Enumeração dos 27 códigos padronizados de morfotipos: os 19 códigos oficiais do ICPN 2.0 e os 8 códigos customizados com prefixo 'CUS_' gerados a partir das iniciais da hierarquia Táxon -> Anatomia -> Morfologia."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              phytoliths:MorphotypeICPNCode.ACU_BUL
+                              phytoliths:MorphotypeICPNCode.BIL
+                              phytoliths:MorphotypeICPNCode.BLO
+                              phytoliths:MorphotypeICPNCode.BUL_FLA
+                              phytoliths:MorphotypeICPNCode.CRE
+                              phytoliths:MorphotypeICPNCode.CRO
+                              phytoliths:MorphotypeICPNCode.CUS_CUC_EPI_SPH
+                              phytoliths:MorphotypeICPNCode.CUS_DIC_EPI_JIG
+                              phytoliths:MorphotypeICPNCode.CUS_DIC_EPI_POL
+                              phytoliths:MorphotypeICPNCode.CUS_MUS_SEE_VOL
+                              phytoliths:MorphotypeICPNCode.CUS_ORY_GLU_BIP
+                              phytoliths:MorphotypeICPNCode.CUS_SCL_ELO_FAC
+                              phytoliths:MorphotypeICPNCode.CUS_STE_CON_HAT
+                              phytoliths:MorphotypeICPNCode.CUS_ZEA_GLU_RON
+                              phytoliths:MorphotypeICPNCode.ELO_DEN
+                              phytoliths:MorphotypeICPNCode.ELO_DET
+                              phytoliths:MorphotypeICPNCode.ELO_ENT
+                              phytoliths:MorphotypeICPNCode.ELO_SIN
+                              phytoliths:MorphotypeICPNCode.PAP
+                              phytoliths:MorphotypeICPNCode.POL
+                              phytoliths:MorphotypeICPNCode.RON
+                              phytoliths:MorphotypeICPNCode.SAD
+                              phytoliths:MorphotypeICPNCode.SPH_ECH
+                              phytoliths:MorphotypeICPNCode.SPH_ORN
+                              phytoliths:MorphotypeICPNCode.SPH_PSI
+                              phytoliths:MorphotypeICPNCode.TRA
+                              phytoliths:MorphotypeICPNCode.TRZ
+                          ) ] .
+
+phytoliths:MorphotypeICPNCode.SPH_PSI a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "SPH_PSI" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.SPH_ECH a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "SPH_ECH" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.SPH_ORN a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "SPH_ORN" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.ACU_BUL a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "ACU_BUL" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.BLO a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "BLO" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.BUL_FLA a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "BUL_FLA" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.ELO_ENT a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "ELO_ENT" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.ELO_SIN a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "ELO_SIN" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.ELO_DET a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "ELO_DET" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.ELO_DEN a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "ELO_DEN" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.PAP a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "PAP" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.TRA a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "TRA" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.BIL a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "BIL" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.POL a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "POL" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CRO a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CRO" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.SAD a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "SAD" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.RON a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "RON" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.TRZ a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "TRZ" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CRE a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CRE" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CUS_ZEA_GLU_RON a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CUS_ZEA_GLU_RON" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CUS_ORY_GLU_BIP a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CUS_ORY_GLU_BIP" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CUS_CUC_EPI_SPH a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CUS_CUC_EPI_SPH" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CUS_MUS_SEE_VOL a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CUS_MUS_SEE_VOL" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CUS_STE_CON_HAT a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CUS_STE_CON_HAT" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CUS_DIC_EPI_JIG a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CUS_DIC_EPI_JIG" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CUS_DIC_EPI_POL a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CUS_DIC_EPI_POL" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+phytoliths:MorphotypeICPNCode.CUS_SCL_ELO_FAC a owl:NamedIndividual, phytoliths:MorphotypeICPNCode ;
+    rdfs:label "CUS_SCL_ELO_FAC" ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        phytoliths:MorphotypeICPNCode.ACU_BUL
+        phytoliths:MorphotypeICPNCode.BIL
+        phytoliths:MorphotypeICPNCode.BLO
+        phytoliths:MorphotypeICPNCode.BUL_FLA
+        phytoliths:MorphotypeICPNCode.CRE
+        phytoliths:MorphotypeICPNCode.CRO
+        phytoliths:MorphotypeICPNCode.CUS_CUC_EPI_SPH
+        phytoliths:MorphotypeICPNCode.CUS_DIC_EPI_JIG
+        phytoliths:MorphotypeICPNCode.CUS_DIC_EPI_POL
+        phytoliths:MorphotypeICPNCode.CUS_MUS_SEE_VOL
+        phytoliths:MorphotypeICPNCode.CUS_ORY_GLU_BIP
+        phytoliths:MorphotypeICPNCode.CUS_SCL_ELO_FAC
+        phytoliths:MorphotypeICPNCode.CUS_STE_CON_HAT
+        phytoliths:MorphotypeICPNCode.CUS_ZEA_GLU_RON
+        phytoliths:MorphotypeICPNCode.ELO_DEN
+        phytoliths:MorphotypeICPNCode.ELO_DET
+        phytoliths:MorphotypeICPNCode.ELO_ENT
+        phytoliths:MorphotypeICPNCode.ELO_SIN
+        phytoliths:MorphotypeICPNCode.PAP
+        phytoliths:MorphotypeICPNCode.POL
+        phytoliths:MorphotypeICPNCode.RON
+        phytoliths:MorphotypeICPNCode.SAD
+        phytoliths:MorphotypeICPNCode.SPH_ECH
+        phytoliths:MorphotypeICPNCode.SPH_ORN
+        phytoliths:MorphotypeICPNCode.SPH_PSI
+        phytoliths:MorphotypeICPNCode.TRA
+        phytoliths:MorphotypeICPNCode.TRZ
+    ) .
+
+phytoliths:MineralizationProcess a owl:Class, gufo:EventType ;
+    rdfs:label "Mineralization Process", "Processo de Mineralização"@pt-br ;
+    rdfs:comment
+        """Complex durative event (UFO-B) representing a physical-chemical process producing a solid
+mineral phase from dissolved or molten precursors; serves as the ultimate sortal topping
+the mineralization event taxonomy.""",
+        "Evento complexo (UFO-B) que representa o processo físico-químico no qual precursores dissolvidos ou fundidos precipitam formando uma fase mineral sólida; atua como sortal último (ultimate sortal) no topo da taxonomia de processos de mineralização."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:MineralizationProcess.briefDescription ;
+          owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:unionOf (
+                              phytoliths:AbioticMineralization
+                              phytoliths:Biomineralization
+                          ) ] .
+
+phytoliths:AbioticMineralization a owl:Class, gufo:EventType ;
+    rdfs:label "Abiotic Mineralization", "Mineralização Abiótica"@pt-br ;
+    rdfs:comment
+        """Rigid event subkind representing geological or inorganic formation of solid minerals
+without mediation by living organisms.""",
+        "Subtipo rígido de evento de mineralização correspondente à precipitação geológica ou inorgânica de fases minerais sólidas (como quartzo ou vidro vulcânico) sem mediação de organismos vivos."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        phytoliths:MineralizationProcess,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:AbioticMineralization.mineralPhase ;
+          owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:Biomineralization a owl:Class, gufo:EventType ;
+    rdfs:label "Biomineralization", "Biomineralização"@pt-br ;
+    rdfs:comment
+        "Rigid event subkind representing mineral formation controlled or induced by living organisms.",
+        "Subtipo rígido de evento de mineralização correspondente ao processo biológico pelo qual organismos vivos controlam ou induzem a precipitação de minerais sólidos em seus tecidos, paredes ou compartimentos celulares."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        phytoliths:MineralizationProcess,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:Organism.performs ] ;
+          owl:onClass phytoliths:Organism ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:unionOf (
+                              phytoliths:Biosilicification
+                              phytoliths:NonSiliceousBiomineralization
+                          ) ] .
+
+phytoliths:SiliconUptake a owl:Class, gufo:EventType ;
+    rdfs:label "Silicon Uptake", "Absorção de Silício"@pt-br ;
+    rdfs:comment
+        """Sub-event of biosilicification representing cellular or root uptake and transmembrane
+transport of silicon in the form of dissolved monosilicic acid.""",
+        "Subevento estrutural da biossilicificação correspondente à captação e ao transporte transmembrana de silício na forma solúvel de ácido monossilícico, podendo ocorrer de forma passiva ou mediada por proteínas transportadoras de silício."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:Biosilicification.hasUptakeStage ] ;
+          owl:onClass phytoliths:Biosilicification ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:SilicaPolymerization a owl:Class, gufo:EventType ;
+    rdfs:label "Silica Polymerization", "Polimerização de Sílica"@pt-br ;
+    rdfs:comment
+        """Sub-event of biosilicification representing polymerization and solidification of supersaturated
+monosilicic acid into hydrated amorphous silica (biogenic opal-A).""",
+        "Subevento estrutural da biossilicificação no qual o ácido monossilícico concentrado em um compartimento celular ou anatômico polimeriza-se e solidifica-se em sílica amorfa hidratada (opala-A biogênica), originando a estrutura silicosa final."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:Biosilicification.hasPolymerizationStage ] ;
+          owl:onClass phytoliths:Biosilicification ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:SilicaPolymerization.dependsOnUptake ;
+          owl:someValuesFrom phytoliths:SiliconUptake ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:SilicificationCompartment.hostsPolymerization ] ;
+          owl:someValuesFrom phytoliths:SilicificationCompartment ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:BiogenicSilicaStructure.createdIn ] ;
+          owl:someValuesFrom phytoliths:BiogenicSilicaStructure ] .
+
+phytoliths:Biosilicification a owl:Class, gufo:EventType ;
+    rdfs:label "Biosilicification", "Biossilicificação"@pt-br ;
+    rdfs:comment
+        """Rigid event subkind representing the complex biological process of hydrated amorphous silica
+(biogenic opal-A) formation from dissolved monosilicic acid, structurally decomposed into
+silicon uptake and silica polymerization sub-events.""",
+        "Subtipo rígido de biomineralização representando o processo complexo no qual organismos consomem ácido monossilícico dissolvido e polimerizam sílica amorfa hidratada (opala-A biogênica), decomposto estruturalmente nas etapas de absorção de silício e polimerização de sílica."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        phytoliths:Biomineralization,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:Biosilicification.hasUptakeStage ;
+          owl:someValuesFrom phytoliths:SiliconUptake ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:Biosilicification.hasPolymerizationStage ;
+          owl:someValuesFrom phytoliths:SilicaPolymerization ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:Eukaryote.performsBiosilicification ] ;
+          owl:onClass phytoliths:Eukaryote ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:MonosilicicAcid.consumedInBiosilicification ] ;
+          owl:someValuesFrom phytoliths:MonosilicicAcid ] .
+
+phytoliths:NonSiliceousBiomineralization a owl:Class, gufo:EventType ;
+    rdfs:label "Non-Siliceous Biomineralization", "Biomineralização Não Siliciosa"@pt-br ;
+    rdfs:comment
+        """Rigid event subkind representing biomineralization of non-siliceous minerals such as
+calcium oxalate, calcium carbonate, or phosphates.""",
+        "Subtipo rígido de biomineralização que precipita minerais não silicosos, como cristais de oxalato de cálcio, cistólitos de carbonato de cálcio ou fosfatos biogênicos."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Biomineralization .
+
+phytoliths:MonosilicicAcid a owl:Class, gufo:Kind ;
+    rdfs:label "Monosilicic Acid", "Ácido Monossilícico"@pt-br ;
+    rdfs:comment
+        "Dissolved monosilicic acid (H4SiO4), the universal bioavailable silicon precursor of biosilicification.",
+        "Porção de ácido monossilícico dissolvido (H4SiO4), molécula eletricamente neutra em pH fisiológico que atua como precursor químico universal da biossilicificação."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:Quantity,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:MonosilicicAcid.chemicalFormula ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:Organism a owl:Class, gufo:Category ;
+    rdfs:label "Organism", "Organismo"@pt-br ;
+    rdfs:comment
+        "Any living biological organism across the domains of life (Bacteria, Archaea, and Eukarya).",
+        "Categoria geral de complexos funcionais que engloba todos os seres vivos nos grandes domínios da vida (Bacteria, Archaea e Eukarya), servindo de topo da hierarquia taxonômica da ontologia."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf gufo:FunctionalComplex .
+
+phytoliths:Eukaryote a owl:Class, gufo:Category ;
+    rdfs:label "Eukaryote", "Eucarioto"@pt-br ;
+    rdfs:comment
+        "Eukaryotic organism (Domain Eukarya) characterized by a membrane-bound nucleus and organelles (Judd et al., 2002).",
+        "Categoria de organismos pertencentes ao domínio Eukarya, caracterizados por célula eucariótica com núcleo delimitado por membrana e organelas, abrangendo todas as linhagens produtoras de estruturas de biossílica mapeadas nesta ontologia."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Organism .
+
+phytoliths:Viridiplantae a owl:Class, gufo:Category ;
+    rdfs:label "Viridiplantae (Green Plants)", "Viridiplantae (Plantas Verdes)"@pt-br ;
+    rdfs:comment
+        """Green plant clade (Viridiplantae) characterized by chlorophyll b, starch storage, stellate flagellar structure, and chloroplast-to-nucleus gene transfer;
+comprises green algae (Chlorophyta) and Streptophyta (Judd et al., 2002).""",
+        "Clado das plantas verdes (Viridiplantae), definido pela presença de clorofila b, armazenamento de amido, estrutura flagelar estrelada e transferência de genes do cloroplasto para o genoma nuclear; inclui tanto algas verdes (Chlorophyta) quanto Streptophyta, razão pela qual o foco dos fitólitos restringe-se apenas ao seu subgrupo interno das embriófitas."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Eukaryote .
+
+phytoliths:Streptophyta a owl:Class, gufo:Category ;
+    rdfs:label "Streptophyta", "Streptophyta"@pt-br ;
+    rdfs:comment
+        "Streptophyte clade within Viridiplantae defined by a multilayered flagellar and cytoskeletal structure, comprising charophyte green algae and land plants (Embryophyta) (Judd et al., 2002).",
+        "Clado contido em Viridiplantae definido pela estrutura do flagelo e citoesqueleto com muitas camadas, reunindo as algas carófitas (nas quais emergem sucessivamente crescimento filamentoso, fragmoplasto, crescimento apical, oogamia e plasmodesmos) e as embriófitas (foco central do domínio de fitólitos)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Viridiplantae .
+
+phytoliths:SiliceousSponge a owl:Class, gufo:Kind ;
+    rdfs:label "Siliceous Sponge (Porifera)", "Esponja Silicosa (Porifera)"@pt-br ;
+    rdfs:comment
+        "Siliceous sponge belonging to Kingdom Animalia, Phylum Porifera, producing siliceous spicules.",
+        "Organismo multicelular do Reino Animalia, Filo Porifera, capaz de realizar biossilicificação em silicassomos mediados por silicateínas e silintafinas para formar espículas silicosas."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Eukaryote .
+
+phytoliths:Diatom a owl:Class, gufo:Kind ;
+    rdfs:label "Diatom (Bacillariophyta)", "Diatomácea (Bacillariophyta)"@pt-br ;
+    rdfs:comment
+        "Unicellular siliceous microalga belonging to SAR / Stramenopiles / Phylum Bacillariophyta, producing frustules.",
+        "Microalga eucariótica unicelular do supergrupo SAR (Stramenopiles, Filo Bacillariophyta) que realiza biossilicificação em SDVs utilizando transportadores SITs, silafinas, silacidinas, cingulinas e poliaminas para formar frústulas."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Eukaryote .
+
+phytoliths:Silicoflagellate a owl:Class, gufo:Kind ;
+    rdfs:label "Silicoflagellate (Dictyochophyceae)", "Silicoflagelado (Dictyochophyceae)"@pt-br ;
+    rdfs:comment
+        "Flagellated siliceous microalga belonging to SAR / Stramenopiles / Class Dictyochophyceae, producing internal tubular skeletons.",
+        "Microalga flagelada marinha do supergrupo SAR (Stramenopiles, Classe Dictyochophyceae) que sintetiza esqueletos internos tubulares de sílica em SDVs com participação de transportadores SITs, poliaminas e proteínas precipitadoras."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Eukaryote .
+
+phytoliths:Radiolarian a owl:Class, gufo:Kind ;
+    rdfs:label "Radiolarian (Radiozoa)", "Radiolário (Radiozoa)"@pt-br ;
+    rdfs:comment
+        "Unicellular marine protist belonging to SAR / Rhizaria / Phylum Radiozoa, producing cellular siliceous endoskeletons.",
+        "Eucarioto unicelular marinho (protista) do supergrupo SAR (Rhizaria, Filo Radiozoa) que constrói endoesqueletos celulares silicosos em SDVs com transportadores SIT-L e proteínas precipitadoras ainda pouco caracterizadas devido à dificuldade de cultivo em laboratório."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Eukaryote .
+
+phytoliths:BiogenicSilicaStructure a owl:Class, gufo:Kind ;
+    rdfs:label "Biogenic Silica Structure", "Estrutura de Sílica Biogênica"@pt-br ;
+    rdfs:comment
+        "Solid hydrated amorphous silica structure produced as the material output of biosilicification.",
+        "Corpo sólido composto por sílica amorfa hidratada (opala-A biogênica) produzido por um processo de biossilicificação, englobando fitólitos, espículas, frústulas e esqueletos silicosos."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:BiogenicSilicaStructure.structureType ;
+          owl:someValuesFrom phytoliths:BiogenicStructureType ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:BiogenicSilicaStructure.createdIn ;
+          owl:onClass phytoliths:SilicaPolymerization ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:SilicificationCompartment a owl:Class, gufo:Kind ;
+    rdfs:label "Silicification Compartment", "Compartimento de Silicificação"@pt-br ;
+    rdfs:comment
+        "Cellular or anatomical micro-compartment hosting silica polymerization during biosilicification.",
+        "Compartimento celular, organelar ou anatômico no qual ocorre a polimerização e solidificação da opala-A biogênica (lócus vegetal, SDV ou silicassomo)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:SilicificationCompartment.compartmentType ;
+          owl:someValuesFrom phytoliths:CompartmentType ] .
+
+phytoliths:SilicificationAgent a owl:Class, gufo:Category ;
+    rdfs:label "Silicification Agent", "Agente de Silicificação"@pt-br ;
+    rdfs:comment
+        "Organic biochemical agent mediating transmembrane silicon transport or silica precipitation.",
+        "Categoria geral de complexos funcionais bioquímicos orgânicos que participam da absorção/transporte de silício (como ácido monossilícico) ou da nucleação, catálise e molde da precipitação de sílica."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:SilicificationAgent.agentName ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:unionOf ( phytoliths:NonProteicMediator phytoliths:ProteicMediator ) ] .
+
+phytoliths:ProteicMediator a owl:Class, gufo:Kind ;
+    rdfs:label "Proteic Mediator", "Mediador Proteico"@pt-br ;
+    rdfs:comment
+        "Protein or enzyme mediating silicon transport or biogenic silica polymerization.",
+        "Agente de natureza proteica (proteína transportadora, enzima ou proteína estrutural) envolvido na biossilicificação."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:SilicificationAgent ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:unionOf (
+                              phytoliths:SilicaPrecipitationProtein
+                              phytoliths:SiliconTransporterProtein
+                          ) ] .
+
+phytoliths:NonProteicMediator a owl:Class, gufo:Kind ;
+    rdfs:label "Non-Proteic Mediator", "Mediador Não Proteico"@pt-br ;
+    rdfs:comment
+        "Non-protein organic polymer modulating silica deposition (e.g., long-chain polyamines LCPAs, callose, hemicellulose).",
+        "Polímero orgânico de natureza não proteica que atua como modulador ou molde da deposição de sílica, como poliaminas de cadeia longa (LCPAs) em microalgas e polissacarídeos parietais (calose, hemicelulose) em embriófitas."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:SilicificationAgent .
+
+phytoliths:SiliconTransporterProtein a owl:Class, gufo:SubKind ;
+    rdfs:label "Silicon Transporter Protein", "Proteína Transportadora de Silício"@pt-br ;
+    rdfs:comment
+        """Transmembrane protein mediating uptake, efflux, or transport of silicon as dissolved monosilicic acid
+(e.g., Lsi1, Lsi2, Lsi6 in embryophytes; SIT and SIT-L in diatoms, silicoflagellates, and radiolarians).""",
+        "Proteína transmembrana responsável pela absorção e transporte de silício na forma solúvel de ácido monossilícico através de membranas celulares (ex.: Lsi1, Lsi2, Lsi6, SIT e SIT-L)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:ProteicMediator .
+
+phytoliths:SilicaPrecipitationProtein a owl:Class, gufo:SubKind ;
+    rdfs:label "Silica Precipitation Protein", "Proteína Precipitadora de Sílica"@pt-br ;
+    rdfs:comment
+        """Catalytic, nucleating, or structural templating protein driving amorphous silica precipitation
+(e.g., Siliplant1/Slp1, Silicatein, Silintaphin, Silaffin, Silacidin, Cingulin).""",
+        "Proteína enzimática, nucleadora ou de molde estrutural que catalisa ou direciona a polimerização e precipitação da sílica amorfa a partir do ácido monossilícico (ex.: Siliplant1/Slp1, Silicatein, Silintaphin, Silaffin, Silacidin e Cingulin)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:ProteicMediator .
+
+phytoliths:Embryophyta a owl:Class, gufo:Kind ;
+    rdfs:label "Embryophyta (Land Plant)", "Embriófita (Planta Terrestre)"@pt-br ;
+    rdfs:comment
+        """Land plant belonging to clade Embryophyta (within Streptophyta / Viridiplantae), characterized by
+multicellular sporophyte, embryo, gametangia, sporangium, and cuticle (Judd et al., 2002);
+primary biological producer of phytoliths.""",
+        "Planta terrestre pertencente ao clado Embryophyta (subgrupo de Streptophyta em Viridiplantae), caracterizada por esporófito multicelular, embrião, gametângios, esporângio e cutícula; constitui o grupo produtor de fitólitos que é foco central desta ontologia."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        phytoliths:Streptophyta,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:Embryophyta.hasOrgan ;
+          owl:someValuesFrom phytoliths:PlantOrgan ] .
+
+phytoliths:PlantOrgan a owl:Class, gufo:Kind ;
+    rdfs:label "Plant Organ", "Órgão Vegetal"@pt-br ;
+    rdfs:comment
+        """Macroscopic organ of an embryophyte (leaf, culm, inflorescence, bract, fruit, seed, or wood)
+existentially dependent on the plant organism.""",
+        "Órgão macroscópico componente de uma embriófita (folha, colmo, inflorescência, bráctea, fruto, semente ou madeira) onde ocorrem tecidos passíveis de silicificação."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:PlantOrgan.organType ;
+          owl:someValuesFrom phytoliths:PlantOrganType ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:Embryophyta.hasOrgan ] ;
+          owl:onClass phytoliths:Embryophyta ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:PlantOrgan.composedOfTissue ;
+          owl:someValuesFrom phytoliths:PlantTissue ] .
+
+phytoliths:PlantTissue a owl:Class, gufo:Kind ;
+    rdfs:label "Plant Tissue", "Tecido Vegetal"@pt-br ;
+    rdfs:comment
+        """Functional plant tissue system composing a plant organ (epidermis, vascular sheath, parenchyma,
+sclerenchyma, or xylem).""",
+        "Sistema tecidual componente de um órgão de embriófita (epiderme, bainha vascular, parênquima, esclerênquima ou xilema) no qual se organizam as células silicificadas."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:PlantTissue.tissueType ;
+          owl:someValuesFrom phytoliths:PlantTissueType ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:PlantOrgan.composedOfTissue ] ;
+          owl:onClass phytoliths:PlantOrgan ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:PlantTissue.composedOfCell ;
+          owl:someValuesFrom phytoliths:PlantCell ] .
+
+phytoliths:PlantCell a owl:Class, gufo:Kind ;
+    rdfs:label "Plant Cell", "Célula Vegetal"@pt-br ;
+    rdfs:comment
+        "Individual plant cell composing a plant tissue and serving as a biological mold for phytolith formation.",
+        "Unidade celular componente de um tecido vegetal que serve de molde anatômico ou sítio fisiológico para a deposição de um fitólito."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:PlantCell.cellType ;
+          owl:someValuesFrom phytoliths:PlantCellType ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf phytoliths:PlantTissue.composedOfCell ] ;
+          owl:onClass phytoliths:PlantTissue ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:PlantSilicificationLocus a owl:Class, gufo:SubKind ;
+    rdfs:label "Plant Silicification Locus", "Lócus Vegetal de Silicificação"@pt-br ;
+    rdfs:comment
+        """Subcellular anatomical locus of silica deposition within embryophyte tissues
+(cell lumen, cell wall, intercellular space, or sub-cuticular layer).""",
+        "Especialização de compartimento de silicificação correspondente ao sítio subcelular específico onde a sílica precipita na embriófita (lúmen celular, parede celular, espaço intercelular ou camada subcuticular)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        phytoliths:SilicificationCompartment,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:PlantSilicificationLocus.locusType ;
+          owl:someValuesFrom phytoliths:PlantLocusType ] .
+
+phytoliths:AdaptiveFunction a owl:Class, gufo:Kind ;
+    rdfs:label "Adaptive Function", "Função Adaptativa"@pt-br ;
+    rdfs:comment
+        """Adaptive biological disposition (intrinsic mode) conferred by biosilicification upon a living
+embryophyte; serves as the ultimate sortal topping the adaptive function hierarchy.""",
+        "Disposição biológica adaptativa (modo intrínseco) inerente a uma embriófita viva resultante da incorporação de sílica em seus tecidos; atua como sortal último da hierarquia de funções adaptativas."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:IntrinsicMode,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:AdaptiveFunction.inheresInEmbryophyta ;
+          owl:onClass phytoliths:Embryophyta ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:MechanicalSupport a owl:Class, gufo:SubKind ;
+    rdfs:label "Mechanical Support", "Suporte Mecânico"@pt-br ;
+    rdfs:comment
+        """Rigid intrinsic-mode subkind: mechanical rigidity of culms and leaf blades improving light
+interception and preventing lodging.""",
+        "Subtipo rígido de função adaptativa pela qual a silicificação aumenta a rigidez estrutural de colmos e folhas, reduzindo o acamamento e otimizando a arquitetura de captação luminosa."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:AdaptiveFunction .
+
+phytoliths:AntiHerbivoryDefense a owl:Class, gufo:SubKind ;
+    rdfs:label "Anti-Herbivory Defense", "Defesa contra Herbivoria"@pt-br ;
+    rdfs:comment
+        """Rigid intrinsic-mode subkind: tissue abrasiveness deterring insect and mammalian herbivores
+(co-evolved with mammalian hypsodonty).""",
+        "Subtipo rígido de função adaptativa conferida pela abrasividade dos fitólitos, desgastando o aparelho bucal de insetos e o esmalte dentário de mamíferos herbívoros."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:AdaptiveFunction .
+
+phytoliths:PathogenBarrier a owl:Class, gufo:SubKind ;
+    rdfs:label "Pathogen Barrier", "Barreira contra Patógenos"@pt-br ;
+    rdfs:comment
+        """Rigid intrinsic-mode subkind: physical silicified barrier restricting penetration by fungal
+hyphae and microbial pathogens.""",
+        "Subtipo rígido de função adaptativa de proteção física na qual camadas e corpos silicosos dificultam a penetração de hifas fúngicas e outros microrganismos patogênicos."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:AdaptiveFunction .
+
+phytoliths:AbioticStressMitigation a owl:Class, gufo:SubKind ;
+    rdfs:label "Abiotic Stress Mitigation", "Mitigação de Estresses Abióticos"@pt-br ;
+    rdfs:comment
+        """Rigid intrinsic-mode subkind: mitigation of drought transpiration loss, aluminum/heavy-metal
+toxicity, salinity, and UV stress.""",
+        "Subtipo rígido de função adaptativa que reduz a perda de água por transpiração cuticular sob seca e atenua a toxicidade de alumínio, manganês, metais pesados, salinidade e radiação UV."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:AdaptiveFunction .
+
+phytoliths:Phytolith a owl:Class, gufo:SubKind ;
+    rdfs:label "Phytolith", "Fitólito"@pt-br ;
+    rdfs:comment
+        """Microscopic hydrated amorphous silica body (silicophytolith) formed within or between cells
+of an embryophyte (Piperno, 2006; ICPT, 2019).""",
+        "Corpo microscópico de sílica amorfa hidratada (silicofitólito) formado no interior ou entre as células de uma embriófita, constituindo uma réplica mineral da arquitetura celular vegetal."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        phytoliths:BiogenicSilicaStructure,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:Phytolith.formedInLocus ;
+          owl:someValuesFrom phytoliths:PlantSilicificationLocus ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:Phytolith.originatesFromCell ;
+          owl:onClass phytoliths:PlantCell ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:unionOf (
+                              phytoliths:GSSCPPhytolith
+                              phytoliths:GeneralMorphotypePhytolith
+                              phytoliths:SpecializedDiagnosticPhytolith
+                          ) ] .
+
+phytoliths:GeneralMorphotypePhytolith a owl:Class, gufo:SubKind ;
+    rdfs:label "General Morphotype Phytolith", "Fitólito de Morfotipo Geral"@pt-br ;
+    rdfs:comment
+        "Phytolith belonging to the 12 general morphotypes standardized by ICPN 2.0.",
+        "Fitólito pertencente ao grupo dos 12 morfotipos gerais padronizados pelo código ICPN 2.0 (esferoides, agudo bulboso, em bloco, buliforme flabelado, alongados, papilado e traqueal)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Phytolith .
+
+phytoliths:GSSCPPhytolith a owl:Class, gufo:SubKind ;
+    rdfs:label
+        "Grass Silica Short Cell Phytolith (GSSCP)",
+        "Fitólito de Célula Curta Silicosa de Gramínea (GSSCP)"@pt-br ;
+    rdfs:comment
+        """Grass silica short cell phytolith (7 GSSCP morphotypes standardized by ICPN 2.0),
+requiring epidermal orientation relative to the leaf axis for formal diagnosis.""",
+        "Fitólito pertencente ao grupo das 7 células curtas silicosas de gramíneas (Poaceae) padronizadas pelo ICPN 2.0 (Bilobate, Polylobate, Cross, Saddle, Rondel, Trapezoid e Crenate), cuja diagnose exige o registro da orientação epidérmica."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        phytoliths:Phytolith,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:GSSCPPhytolith.epidermalOrientation ;
+          owl:someValuesFrom phytoliths:EpidermalOrientation ] .
+
+phytoliths:SpecializedDiagnosticPhytolith a owl:Class, gufo:SubKind ;
+    rdfs:label "Specialized Diagnostic Phytolith", "Fitólito Diagnóstico Especializado"@pt-br ;
+    rdfs:comment
+        """Specialized diagnostic phytolith outside the core 19 ICPN 2.0 morphotypes, named following
+ICPN 2.0 hierarchy (Taxon -> Anatomy -> Morphology) with customized 'CUS_' codes.""",
+        "Fitólito pertencente a morfotipos altamente diagnósticos fora do núcleo básico dos 19 do ICPN 2.0 (ex.: glumas de milho e arroz, epicarpo de abóbora, sementes de bananeira e epidermes de dicotiledôneas), codificados com o prefixo customizado 'CUS_'."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf phytoliths:Phytolith .
+
+phytoliths:MorphotypeConcept a owl:Class, gufo:Kind ;
+    rdfs:label "Morphotype Concept", "Conceito de Morfotipo"@pt-br ;
+    rdfs:comment
+        "Catalog entry representing a standardized phytolith morphotype in ICPN 2.0 and its 'CUS_' extension.",
+        "Registro catalográfico de um morfotipo padronizado segundo o ICPN 2.0 (ou sua extensão customizada 'CUS_'), reunindo código, nome canônico e indicação de valor diagnóstico."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:MorphotypeConcept.icpnCode ;
+          owl:someValuesFrom phytoliths:MorphotypeICPNCode ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:MorphotypeConcept.canonicalName ;
+          owl:someValuesFrom phytoliths:MorphotypeCanonicalName ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:MorphotypeConcept.isDiagnostic ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:TaxonConcept a owl:Class, gufo:Kind ;
+    rdfs:label "Taxon Concept", "Conceito de Táxon"@pt-br ;
+    rdfs:comment
+        "Catalog entry representing a botanical taxon lineage and its dominant photosynthetic pathway.",
+        "Registro catalográfico de uma linhagem botânica de embriófitas (Família, Subfamília, Gênero ou Espécie) e de sua via fotossintética predominante (C3, C4 ou CAM)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:TaxonConcept.scientificName ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:TaxonConcept.taxonomicRank ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:MorphotypeClassification a owl:Class, gufo:Kind ;
+    rdfs:label "Morphotype Classification", "Classificação Morfotípica"@pt-br ;
+    rdfs:comment
+        """Relator assigning a phytolith specimen to 1 or up to 2 morphotype concepts
+(accommodating intermediate forms defined by ICPN 2.0, such as Elongate entire/sinuate).""",
+        "Relator que formaliza a atribuição classificatória de um fitólito a um ou até dois conceitos de morfotipo, permitindo representar formas intermediárias previstas no código ICPN 2.0."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:Relator,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:MorphotypeClassification.classifiesPhytolith ;
+          owl:onClass phytoliths:Phytolith ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:MorphotypeClassification.assignsMorphotype ;
+          owl:onClass phytoliths:MorphotypeConcept ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+phytoliths:TaxonomicProductionAssociation a owl:Class, gufo:Kind ;
+    rdfs:label "Taxonomic Production Association", "Associação de Produção Taxonômica"@pt-br ;
+    rdfs:comment
+        """Reified N:M association between a morphotype concept and a botanical taxon concept, explicitly
+modeling multiplicity, taxonomic redundancy, diagnostic specificity, and anatomical origin
+(organ, tissue, and cell type).""",
+        "Relator que reifica a relação muitos-para-muitos (N:M) entre conceitos de morfotipo e táxons vegetais, capturando explicitamente multiplicidade, redundância taxonômica, especificidade diagnóstica e origem anatômica (órgão, tecido e célula)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:subClassOf
+        gufo:Relator,
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:TaxonomicProductionAssociation.diagnosticSpecificity ;
+          owl:someValuesFrom phytoliths:DiagnosticSpecificity ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:TaxonomicProductionAssociation.involvesMorphotype ;
+          owl:onClass phytoliths:MorphotypeConcept ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty phytoliths:TaxonomicProductionAssociation.involvesTaxon ;
+          owl:onClass phytoliths:TaxonConcept ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( phytoliths:AbioticMineralization phytoliths:Biomineralization ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( phytoliths:Biosilicification phytoliths:NonSiliceousBiomineralization ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        phytoliths:Diatom
+        phytoliths:Radiolarian
+        phytoliths:SiliceousSponge
+        phytoliths:Silicoflagellate
+        phytoliths:Viridiplantae
+    ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( phytoliths:NonProteicMediator phytoliths:ProteicMediator ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( phytoliths:SilicaPrecipitationProtein phytoliths:SiliconTransporterProtein ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        phytoliths:AbioticStressMitigation
+        phytoliths:AntiHerbivoryDefense
+        phytoliths:MechanicalSupport
+        phytoliths:PathogenBarrier
+    ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        phytoliths:GSSCPPhytolith
+        phytoliths:GeneralMorphotypePhytolith
+        phytoliths:SpecializedDiagnosticPhytolith
+    ) .
+
+phytoliths:MineralizationProcess.briefDescription a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "Brief Description", "Descrição Breve"@pt-br ;
+    rdfs:comment
+        "Immutable textual summary describing the mineralization process.",
+        "Descrição textual resumida e imutável do processo de mineralização."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MineralizationProcess ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:AbioticMineralization.mineralPhase a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "Mineral Phase", "Fase Mineral"@pt-br ;
+    rdfs:comment
+        "Immutable name of the resulting abiotic mineral phase (e.g., quartz, volcanic glass, inorganic opal).",
+        "Nome da fase mineral inorgânica formada no processo abiótico (por exemplo, quartzo, tefra ou opala inorgânica)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:AbioticMineralization ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:MonosilicicAcid.chemicalFormula a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "Chemical Formula", "Fórmula Química"@pt-br ;
+    rdfs:comment
+        "Chemical formula representing monosilicic acid (H4SiO4 or Si(OH)4).",
+        "Fórmula química imutável do precursor (tipicamente H4SiO4 ou Si(OH)4)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MonosilicicAcid ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:MonosilicicAcid.concentrationMm a owl:DatatypeProperty ;
+    rdfs:label "Concentration (mM)", "Concentração (mM)"@pt-br ;
+    rdfs:comment
+        "Dissolved concentration in millimolar (mM); polymerization typically initiates above ~2 mM at 25 C.",
+        "Concentração dissolvida em milimolar (mM), sendo cerca de 2 mM a 25 °C o limite típico de solubilidade para polimerização."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MonosilicicAcid ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:Organism.scientificName a owl:DatatypeProperty ;
+    rdfs:label "Scientific Name", "Nome Científico"@pt-br ;
+    rdfs:comment
+        "Scientific name of the organism or taxon instance (e.g., Zea mays, Thalassiosira pseudonana).",
+        "Nome científico da espécie ou táxon representado pela instância do organismo."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Organism ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:BiogenicSilicaStructure.structureType a owl:ObjectProperty ;
+    rdfs:label "Structure Type", "Tipo de Estrutura"@pt-br ;
+    rdfs:comment
+        "Category of biogenic silica structure formed (phytolith, spicule, frustule, or skeleton).",
+        "Tipo morfoestrutural da estrutura de biossílica produzida."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:BiogenicSilicaStructure ;
+    rdfs:range phytoliths:BiogenicStructureType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:BiogenicSilicaStructure.isOpticallyIsotropic a owl:DatatypeProperty ;
+    rdfs:label "Optically Isotropic", "Opticamente Isotrópico"@pt-br ;
+    rdfs:comment
+        "True when the amorphous opal-A structure exhibits dark optical isotropy under cross-polarized light.",
+        "Indica se a estrutura apresenta isotropia óptica (extinção escura sob luz polarizada cruzada), característica da sílica amorfa que a diferencia do quartzo cristalino."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:BiogenicSilicaStructure ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:SilicificationCompartment.compartmentType a owl:ObjectProperty ;
+    rdfs:label "Compartment Type", "Tipo de Compartimento"@pt-br ;
+    rdfs:comment
+        "Type of cellular or anatomical compartment hosting silica deposition.",
+        "Categoria do compartimento onde ocorre a biossilicificação."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:SilicificationCompartment ;
+    rdfs:range phytoliths:CompartmentType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:SilicificationAgent.agentName a owl:DatatypeProperty ;
+    rdfs:label "Agent Name", "Nome do Agente"@pt-br ;
+    rdfs:comment
+        "Canonical biochemical name of the agent (e.g., Lsi1, Lsi2, Siliplant1, Silicatein, Silaffin, LCPA).",
+        "Nome bioquímico consagrado do agente molecular (por exemplo, Lsi1, Lsi2, Siliplant1, Silicatein, Silaffin ou LCPA)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:SilicificationAgent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:SilicificationAgent.briefDescription a owl:DatatypeProperty ;
+    rdfs:label "Brief Description", "Descrição Breve"@pt-br ;
+    rdfs:comment
+        "Concise summary of the biochemical role of the agent.",
+        "Descrição sucinta da função bioquímica desempenhada pelo agente na biossilicificação."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:SilicificationAgent ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:Embryophyta.accumulationStrategy a owl:ObjectProperty ;
+    rdfs:label "Accumulation Strategy", "Estratégia de Acúmulo"@pt-br ;
+    rdfs:comment
+        "Physiological silicon accumulation strategy of the embryophyte (active, intermediate, or low excluder).",
+        "Estratégia fisiológica de acúmulo de silício exibida pela embriófita (acumulador ativo, intermediário passivo ou baixo excludente)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Embryophyta ;
+    rdfs:range phytoliths:SiliconAccumulationStrategy ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:Embryophyta.siliconDryMassPercent a owl:DatatypeProperty ;
+    rdfs:label "Silicon Dry Mass (%)", "Teor de Silício na Massa Seca (%)"@pt-br ;
+    rdfs:comment
+        "Dry-mass silicon percentage measured in aerial plant tissues (% Si by dry weight).",
+        "Percentual de silício na massa seca dos tecidos aéreos da embriófita."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Embryophyta ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:PlantOrgan.organType a owl:ObjectProperty ;
+    rdfs:label "Organ Type", "Tipo de Órgão"@pt-br ;
+    rdfs:comment "Standardized organ category.", "Categoria morfológica do órgão vegetal."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:PlantOrgan ;
+    rdfs:range phytoliths:PlantOrganType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:PlantTissue.tissueType a owl:ObjectProperty ;
+    rdfs:label "Tissue Type", "Tipo de Tecido"@pt-br ;
+    rdfs:comment
+        "Standardized tissue system category.",
+        "Categoria histológica do tecido vegetal."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:PlantTissue ;
+    rdfs:range phytoliths:PlantTissueType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:PlantCell.cellType a owl:ObjectProperty ;
+    rdfs:label "Cell Type", "Tipo de Célula"@pt-br ;
+    rdfs:comment
+        "Standardized plant cell category.",
+        "Categoria citológica da célula vegetal produtora."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:PlantCell ;
+    rdfs:range phytoliths:PlantCellType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:PlantSilicificationLocus.locusType a owl:ObjectProperty ;
+    rdfs:label "Locus Type", "Tipo de Lócus"@pt-br ;
+    rdfs:comment
+        "Subcellular deposition locus category.",
+        "Tipo do sítio subcelular de deposição de sílica no tecido vegetal."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:PlantSilicificationLocus ;
+    rdfs:range phytoliths:PlantLocusType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:AdaptiveFunction.briefDescription a owl:DatatypeProperty ;
+    rdfs:label "Brief Description", "Descrição Breve"@pt-br ;
+    rdfs:comment
+        "Detailed explanation of the adaptive benefit conferred to the plant.",
+        "Descrição detalhada do benefício adaptativo conferido pela silicificação à planta viva."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:AdaptiveFunction ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:Phytolith.shape3D a owl:ObjectProperty ;
+    rdfs:label "3D Shape", "Forma 3D"@pt-br ;
+    rdfs:comment
+        "Three-dimensional geometric reference shape (ICPN 2.0).",
+        "Forma geométrica tridimensional de referência do fitólito."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Phytolith ;
+    rdfs:range phytoliths:Shape3D ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:Phytolith.marginType a owl:ObjectProperty ;
+    rdfs:label "Margin Type", "Tipo de Margem"@pt-br ;
+    rdfs:comment
+        "Peripheral margin pattern (ICPN 2.0).",
+        "Tipo de contorno marginal do fitólito segundo o ICPN 2.0."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Phytolith ;
+    rdfs:range phytoliths:MarginType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:Phytolith.surfaceTexture a owl:ObjectProperty ;
+    rdfs:label "Surface Texture", "Textura Superficial"@pt-br ;
+    rdfs:comment
+        "Surface ornamentation or texture pattern (ICPN 2.0).",
+        "Padrão de ornamentação ou textura superficial segundo o ICPN 2.0."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Phytolith ;
+    rdfs:range phytoliths:SurfaceTexture ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:Phytolith.lengthUm a owl:DatatypeProperty ;
+    rdfs:label "Length (um)", "Comprimento (µm)"@pt-br ;
+    rdfs:comment
+        "Maximum linear length measured in micrometers (um).",
+        "Comprimento linear máximo do fitólito medido em micrômetros (µm)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Phytolith ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:Phytolith.widthUm a owl:DatatypeProperty ;
+    rdfs:label "Width (um)", "Largura (µm)"@pt-br ;
+    rdfs:comment
+        "Maximum linear width measured in micrometers (um).",
+        "Largura linear máxima do fitólito medida em micrômetros (µm)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Phytolith ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:GSSCPPhytolith.epidermalOrientation a owl:ObjectProperty ;
+    rdfs:label "Epidermal Orientation", "Orientação Epidérmica"@pt-br ;
+    rdfs:comment
+        "Orientation of the short silica cell relative to the longitudinal axis of the grass leaf.",
+        "Orientação da célula curta silicosa em relação ao eixo longitudinal da folha de gramínea."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:GSSCPPhytolith ;
+    rdfs:range phytoliths:EpidermalOrientation ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:MorphotypeConcept.icpnCode a owl:ObjectProperty ;
+    rdfs:label "ICPN Code", "Código ICPN"@pt-br ;
+    rdfs:comment
+        "Standardized ICPN 2.0 or 'CUS_' morphotype code.",
+        "Código padronizado do morfotipo (oficial do ICPN 2.0 ou customizado com prefixo 'CUS_')."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MorphotypeConcept ;
+    rdfs:range phytoliths:MorphotypeICPNCode ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:MorphotypeConcept.canonicalName a owl:ObjectProperty ;
+    rdfs:label "Canonical Name", "Nome Canônico"@pt-br ;
+    rdfs:comment
+        "Standardized canonical morphotype name.",
+        "Nome canônico padronizado do morfotipo segundo a hierarquia do ICPN 2.0."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MorphotypeConcept ;
+    rdfs:range phytoliths:MorphotypeCanonicalName ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:MorphotypeConcept.isDiagnostic a owl:DatatypeProperty ;
+    rdfs:label "Is Diagnostic", "É Diagnóstico"@pt-br ;
+    rdfs:comment
+        "True when the morphotype carries diagnostic value for taxonomic or ecological interpretation.",
+        "Indica se o morfotipo possui valor diagnóstico para interpretações taxonômicas ou ecológicas."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MorphotypeConcept ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:TaxonConcept.scientificName a owl:DatatypeProperty ;
+    rdfs:label "Scientific Name", "Nome Científico"@pt-br ;
+    rdfs:comment
+        "Accepted botanical scientific name (e.g., Poaceae, Panicoideae, Zea mays).",
+        "Nome científico botânico aceito do táxon (por exemplo, Poaceae, Panicoideae ou Zea mays)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonConcept ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:TaxonConcept.taxonomicRank a owl:DatatypeProperty ;
+    rdfs:label "Taxonomic Rank", "Categoria Taxonômica"@pt-br ;
+    rdfs:comment
+        "Taxonomic rank of the botanical entry (e.g., Family, Subfamily, Genus, Species).",
+        "Nível hierárquico do táxon registrado (Família, Subfamília, Gênero ou Espécie)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonConcept ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+phytoliths:TaxonConcept.photosyntheticPathway a owl:ObjectProperty ;
+    rdfs:label "Photosynthetic Pathway", "Via Fotossintética"@pt-br ;
+    rdfs:comment
+        "Dominant carbon fixation pathway (C3, C4, or CAM) associated with the taxon.",
+        "Via fotossintética predominante associada ao táxon (C3, C4 ou CAM)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonConcept ;
+    rdfs:range phytoliths:PhotosyntheticPathway ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:TaxonomicProductionAssociation.diagnosticSpecificity a owl:ObjectProperty ;
+    rdfs:label "Diagnostic Specificity", "Especificidade Diagnóstica"@pt-br ;
+    rdfs:comment
+        "Degree of taxonomic exclusivity of this morphotype-to-taxon association.",
+        "Grau de especificidade diagnóstica da associação entre o morfotipo e o táxon vegetal."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonomicProductionAssociation ;
+    rdfs:range phytoliths:DiagnosticSpecificity ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:TaxonomicProductionAssociation.associatedOrganType a owl:ObjectProperty ;
+    rdfs:label "Associated Organ Type", "Tipo de Órgão Associado"@pt-br ;
+    rdfs:comment
+        "Producing plant organ category documented for this association.",
+        "Categoria de órgão vegetal em que o táxon produz o morfotipo associado."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonomicProductionAssociation ;
+    rdfs:range phytoliths:PlantOrganType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:TaxonomicProductionAssociation.associatedTissueType a owl:ObjectProperty ;
+    rdfs:label "Associated Tissue Type", "Tipo de Tecido Associado"@pt-br ;
+    rdfs:comment
+        "Producing plant tissue category documented for this association.",
+        "Categoria de tecido anatômico vegetal em que o morfotipo é formado."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonomicProductionAssociation ;
+    rdfs:range phytoliths:PlantTissueType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:TaxonomicProductionAssociation.associatedCellType a owl:ObjectProperty ;
+    rdfs:label "Associated Cell Type", "Tipo de Célula Associado"@pt-br ;
+    rdfs:comment
+        "Producing plant cell category documented for this association.",
+        "Categoria de célula vegetal em que ocorre a moldagem do morfotipo associado."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonomicProductionAssociation ;
+    rdfs:range phytoliths:PlantCellType ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
+phytoliths:Biosilicification.hasUptakeStage a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has uptake stage", "possui etapa de absorção"@pt-br ;
+    rdfs:comment
+        "Structural parthood linking a biosilicification process to its silicon uptake sub-event(s).",
+        "Relação parte-todo estrutural que decompõe o evento complexo de biossilicificação em sua(s) etapa(s) de absorção e transporte de silício."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Biosilicification ;
+    rdfs:range phytoliths:SiliconUptake ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isEventProperPartOf ] .
+
+phytoliths:Biosilicification.hasPolymerizationStage a
+        owl:ObjectProperty,
+        owl:InverseFunctionalProperty ;
+    rdfs:label "has polymerization stage", "possui etapa de polimerização"@pt-br ;
+    rdfs:comment
+        "Structural parthood linking a biosilicification process to its silica polymerization sub-event(s).",
+        "Relação parte-todo estrutural que decompõe o evento complexo de biossilicificação em sua(s) etapa(s) de polimerização e deposição de sílica."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Biosilicification ;
+    rdfs:range phytoliths:SilicaPolymerization ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isEventProperPartOf ] .
+
+phytoliths:SilicaPolymerization.dependsOnUptake a owl:ObjectProperty ;
+    rdfs:label "depends on uptake", "depende da absorção"@pt-br ;
+    rdfs:comment
+        "Historical dependence expressing that silica polymerization depends on prior silicon uptake.",
+        "Dependência histórica (causal/temporal) indicando que a polimerização da sílica só ocorre mediante a absorção prévia de silício como ácido monossilícico."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:SilicaPolymerization ;
+    rdfs:range phytoliths:SiliconUptake ;
+    rdfs:subPropertyOf gufo:historicallyDependsOn .
+
+phytoliths:Organism.performs a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "performs", "realiza"@pt-br ;
+    rdfs:comment
+        "Links any living organism to a biomineralization event it performs.",
+        "Relação de participação que vincula um organismo vivo ao evento de biomineralização que ele executa."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Organism ;
+    rdfs:range phytoliths:Biomineralization ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+phytoliths:Eukaryote.performsBiosilicification a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "performs biosilicification", "realiza biossilicificação"@pt-br ;
+    rdfs:comment
+        """Links a eukaryotic organism (Embryophyta, SiliceousSponge, Diatom, Silicoflagellate, or Radiolarian)
+specifically to a biosilicification event it performs.""",
+        "Relação de participação que conecta um eucarioto (embriófitas, esponjas, diatomáceas, silicoflagelados e radiolários) ao evento de biossilicificação que ele realiza."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Eukaryote ;
+    rdfs:range phytoliths:Biosilicification ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+phytoliths:MonosilicicAcid.consumedInBiosilicification a owl:ObjectProperty ;
+    rdfs:label "consumed in biosilicification", "consumido na biossilicificação"@pt-br ;
+    rdfs:comment
+        "Links dissolved monosilicic acid consumed as chemical precursor in a biosilicification event.",
+        "Relação de participação material que liga o ácido monossilícico consumido como substrato ao processo de biossilicificação."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MonosilicicAcid ;
+    rdfs:range phytoliths:Biosilicification ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+phytoliths:SiliconTransporterProtein.mediatesUptake a owl:ObjectProperty ;
+    rdfs:label "mediates uptake", "medeia absorção"@pt-br ;
+    rdfs:comment
+        "Links a silicon transporter protein mediating transmembrane silicon uptake (e.g., Lsi1, Lsi2, SIT, SIT-L).",
+        "Relação de participação que vincula uma proteína transportadora de silício à etapa de absorção de silício que ela medeia."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:SiliconTransporterProtein ;
+    rdfs:range phytoliths:SiliconUptake ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+phytoliths:SilicaPrecipitationProtein.catalyzesPolymerization a owl:ObjectProperty ;
+    rdfs:label "catalyzes polymerization", "catalisa polimerização"@pt-br ;
+    rdfs:comment
+        "Links a silica precipitation protein catalyzing or templating amorphous silica polymerization.",
+        "Relação de participação que vincula uma proteína precipitadora de sílica (ex.: Siliplant1, Silicatein, Silaffin) à etapa de polimerização que ela catalisa ou molda."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:SilicaPrecipitationProtein ;
+    rdfs:range phytoliths:SilicaPolymerization ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+phytoliths:NonProteicMediator.modulatesPolymerization a owl:ObjectProperty ;
+    rdfs:label "modulates polymerization", "modula polimerização"@pt-br ;
+    rdfs:comment
+        "Links a non-proteic organic mediator modulating silica polymerization (e.g., LCPAs, callose).",
+        "Relação de participação que vincula um mediador orgânico não proteico (poliaminas LCPAs ou polissacarídeos parietais) à etapa de polimerização que ele modula."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:NonProteicMediator ;
+    rdfs:range phytoliths:SilicaPolymerization ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+phytoliths:SilicificationCompartment.hostsPolymerization a owl:ObjectProperty ;
+    rdfs:label "hosts polymerization", "hospeda polimerização"@pt-br ;
+    rdfs:comment
+        "Links a cellular or anatomical compartment hosting silica polymerization.",
+        "Relação de participação espacial que liga o compartimento celular ou anatômico à etapa de polimerização de sílica que ocorre em seu interior."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:SilicificationCompartment ;
+    rdfs:range phytoliths:SilicaPolymerization ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+phytoliths:BiogenicSilicaStructure.createdIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "created in", "criado em"@pt-br ;
+    rdfs:comment
+        """Creation relation linking a biogenic silica structure (functional-complex) to the silica
+polymerization sub-event (event) that brings it into existence.""",
+        "Relação de criação (Endurante -> Evento) que conecta uma estrutura sólida de sílica biogênica ao sub-evento de polimerização de sílica que a trouxe à existência."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:BiogenicSilicaStructure ;
+    rdfs:range phytoliths:SilicaPolymerization ;
+    rdfs:subPropertyOf gufo:wasCreatedIn .
+
+phytoliths:AdaptiveFunction.inheresInEmbryophyta a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "characterizes embryophyte", "caracteriza embriófita"@pt-br ;
+    rdfs:comment
+        "Inherence relation characterizing a living embryophyte with an adaptive function.",
+        "Relação de caracterização (inerência) que vincula a disposição adaptativa à embriófita viva portadora."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:AdaptiveFunction ;
+    rdfs:range phytoliths:Embryophyta ;
+    rdfs:subPropertyOf gufo:inheresIn .
+
+phytoliths:Embryophyta.hasOrgan a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has organ", "possui órgão"@pt-br ;
+    rdfs:comment
+        "Strong part-whole composition linking an embryophyte to its constituent organs.",
+        "Relação de composição forte parte-todo que liga uma embriófita aos seus órgãos constituintes."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Embryophyta ;
+    rdfs:range phytoliths:PlantOrgan ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isComponentOf ] .
+
+phytoliths:PlantOrgan.composedOfTissue a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "composed of tissue", "composto por tecido"@pt-br ;
+    rdfs:comment
+        "Strong part-whole composition linking a plant organ to its constituent tissues.",
+        "Relação de composição forte parte-todo que liga um órgão vegetal aos seus sistemas teciduais constituintes."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:PlantOrgan ;
+    rdfs:range phytoliths:PlantTissue ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isComponentOf ] .
+
+phytoliths:PlantTissue.composedOfCell a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "composed of cell", "composto por célula"@pt-br ;
+    rdfs:comment
+        "Strong part-whole composition linking a plant tissue to its constituent cells.",
+        "Relação de composição forte parte-todo que liga um tecido vegetal às suas células constituintes."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:PlantTissue ;
+    rdfs:range phytoliths:PlantCell ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isComponentOf ] .
+
+phytoliths:MorphotypeClassification.classifiesPhytolith a
+        owl:ObjectProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "classifies phytolith", "classifica fitólito"@pt-br ;
+    rdfs:comment
+        "Mediation linking the classification record to the classified phytolith (max 2 per phytolith).",
+        "Mediação que vincula o registro de classificação ao fitólito classificado (limite máximo de 2 classificações para acomodar formas intermediárias do ICPN 2.0)."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MorphotypeClassification ;
+    rdfs:range phytoliths:Phytolith ;
+    rdfs:subPropertyOf gufo:mediates .
+
+phytoliths:MorphotypeClassification.assignsMorphotype a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "assigns morphotype", "atribui morfotipo"@pt-br ;
+    rdfs:comment
+        "Mediation linking the classification record to the assigned ICPN 2.0 morphotype concept.",
+        "Mediação que vincula o registro de classificação ao conceito de morfotipo padronizado atribuído."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MorphotypeClassification ;
+    rdfs:range phytoliths:MorphotypeConcept ;
+    rdfs:subPropertyOf gufo:mediates .
+
+phytoliths:TaxonomicProductionAssociation.involvesMorphotype a
+        owl:ObjectProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "involves morphotype", "envolve morfotipo"@pt-br ;
+    rdfs:comment
+        "Mediation linking the taxonomic production association to the produced morphotype concept.",
+        "Mediação que liga a associação de produção taxonômica ao conceito de morfotipo produzido."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonomicProductionAssociation ;
+    rdfs:range phytoliths:MorphotypeConcept ;
+    rdfs:subPropertyOf gufo:mediates .
+
+phytoliths:TaxonomicProductionAssociation.involvesTaxon a
+        owl:ObjectProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "involves taxon", "envolve táxon"@pt-br ;
+    rdfs:comment
+        "Mediation linking the taxonomic production association to the producing plant taxon concept.",
+        "Mediação que liga a associação de produção taxonômica ao conceito de táxon botânico produtor."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:TaxonomicProductionAssociation ;
+    rdfs:range phytoliths:TaxonConcept ;
+    rdfs:subPropertyOf gufo:mediates .
+
+phytoliths:Phytolith.formedInLocus a owl:ObjectProperty ;
+    rdfs:label "formed in locus", "formado no lócus"@pt-br ;
+    rdfs:comment
+        "Historical dependence linking a phytolith to the subcellular plant locus where it formed.",
+        "Relação de dependência histórica que conecta um fitólito ao sítio subcelular vegetal (lúmen, parede, espaço intercelular ou subcutícula) onde ocorreu sua deposição."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Phytolith ;
+    rdfs:range phytoliths:PlantSilicificationLocus ;
+    rdfs:subPropertyOf gufo:historicallyDependsOn .
+
+phytoliths:Phytolith.originatesFromCell a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "originates from cell", "origina-se da célula"@pt-br ;
+    rdfs:comment
+        "Historical dependence linking a phytolith to the individual plant cell that molded its shape.",
+        "Relação de dependência histórica que conecta um fitólito à célula vegetal que serviu de molde para sua formação."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Phytolith ;
+    rdfs:range phytoliths:PlantCell ;
+    rdfs:subPropertyOf gufo:historicallyDependsOn .
+
+phytoliths:Phytolith.classifiedAs a owl:ObjectProperty, gufo:MaterialRelationshipType ;
+    rdfs:label "classified as", "classificado como"@pt-br ;
+    rdfs:comment
+        "Derived material relation linking a phytolith to its 1 or up to 2 assigned morphotype concepts.",
+        "Relação material derivada de MorphotypeClassification que associa um fitólito a um ou até dois conceitos morfotípicos padronizados."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:Phytolith ;
+    rdfs:range phytoliths:MorphotypeConcept ;
+    gufo:isDerivedFrom phytoliths:MorphotypeClassification ;
+    owl:propertyChainAxiom (
+        [ owl:inverseOf phytoliths:MorphotypeClassification.classifiesPhytolith ]
+        phytoliths:MorphotypeClassification.assignsMorphotype
+    ) .
+
+phytoliths:MorphotypeConcept.producedByTaxon a owl:ObjectProperty, gufo:MaterialRelationshipType ;
+    rdfs:label "produced by taxon", "produzido pelo táxon"@pt-br ;
+    rdfs:comment
+        "Derived N:M material relation linking a morphotype concept to the botanical taxa that produce it.",
+        "Relação material N:M derivada de TaxonomicProductionAssociation que vincula um conceito de morfotipo aos táxons vegetais que o produzem."@pt-br ;
+    rdfs:isDefinedBy <http://purl.org/wdomingues/phytoliths-ontology/ttl> ;
+    rdfs:domain phytoliths:MorphotypeConcept ;
+    rdfs:range phytoliths:TaxonConcept ;
+    gufo:isDerivedFrom phytoliths:TaxonomicProductionAssociation ;
+    owl:propertyChainAxiom (
+        [ owl:inverseOf phytoliths:TaxonomicProductionAssociation.involvesMorphotype ]
+        phytoliths:TaxonomicProductionAssociation.involvesTaxon
+    ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        phytoliths:AdaptiveFunction
+        phytoliths:BiogenicSilicaStructure
+        phytoliths:Diatom
+        phytoliths:Embryophyta
+        phytoliths:MineralizationProcess
+        phytoliths:MonosilicicAcid
+        phytoliths:MorphotypeClassification
+        phytoliths:MorphotypeConcept
+        phytoliths:NonProteicMediator
+        phytoliths:PlantCell
+        phytoliths:PlantOrgan
+        phytoliths:PlantTissue
+        phytoliths:ProteicMediator
+        phytoliths:Radiolarian
+        phytoliths:SilicaPolymerization
+        phytoliths:SiliceousSponge
+        phytoliths:SilicificationCompartment
+        phytoliths:Silicoflagellate
+        phytoliths:SiliconUptake
+        phytoliths:TaxonConcept
+        phytoliths:TaxonomicProductionAssociation
+    ) .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .

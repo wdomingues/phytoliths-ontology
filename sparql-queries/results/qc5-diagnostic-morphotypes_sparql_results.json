@@ -1,0 +1,242 @@
+{
+  "head": {
+    "vars": [
+      "icpnCode",
+      "canonicalName",
+      "taxonName",
+      "specificity",
+      "catalogOrgan",
+      "catalogTissue",
+      "catalogCell",
+      "observedGroup",
+      "observedOrgan",
+      "observedTissue",
+      "observedCell",
+      "observedLocus"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "icpnCode": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#BIL"
+        },
+        "canonicalName": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Bilobate"
+        },
+        "taxonName": {
+          "type": "literal",
+          "value": "Panicoideae"
+        },
+        "specificity": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SubfamilySpecific"
+        },
+        "catalogOrgan": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Leaf"
+        },
+        "catalogTissue": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Epidermis"
+        },
+        "catalogCell": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#ShortSilicaCell"
+        }
+      },
+      {
+        "icpnCode": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#CRO"
+        },
+        "canonicalName": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Cross"
+        },
+        "taxonName": {
+          "type": "literal",
+          "value": "Panicoideae"
+        },
+        "specificity": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SubfamilySpecific"
+        },
+        "catalogOrgan": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Leaf"
+        },
+        "catalogTissue": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Epidermis"
+        },
+        "catalogCell": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#ShortSilicaCell"
+        },
+        "observedGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#GSSCPPhytolith"
+        },
+        "observedOrgan": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Leaf"
+        },
+        "observedTissue": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Epidermis"
+        },
+        "observedCell": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#ShortSilicaCell"
+        },
+        "observedLocus": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#CellLumen"
+        }
+      },
+      {
+        "icpnCode": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#CUS_ZEA_GLU_RON"
+        },
+        "canonicalName": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#ZeaGlumeRondel"
+        },
+        "taxonName": {
+          "type": "literal",
+          "value": "Zea mays"
+        },
+        "specificity": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SpeciesSpecific"
+        },
+        "catalogOrgan": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Bract"
+        },
+        "catalogTissue": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Epidermis"
+        },
+        "catalogCell": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#ShortSilicaCell"
+        },
+        "observedGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SpecializedDiagnosticPhytolith"
+        },
+        "observedOrgan": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Bract"
+        },
+        "observedTissue": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Epidermis"
+        },
+        "observedCell": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#ShortSilicaCell"
+        },
+        "observedLocus": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#CellLumen"
+        }
+      },
+      {
+        "icpnCode": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SAD"
+        },
+        "canonicalName": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Saddle"
+        },
+        "taxonName": {
+          "type": "literal",
+          "value": "Chloridoideae"
+        },
+        "specificity": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SubfamilySpecific"
+        },
+        "catalogOrgan": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Leaf"
+        },
+        "catalogTissue": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Epidermis"
+        },
+        "catalogCell": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#ShortSilicaCell"
+        }
+      },
+      {
+        "icpnCode": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SPH_ECH"
+        },
+        "canonicalName": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SpheroidEchinate"
+        },
+        "taxonName": {
+          "type": "literal",
+          "value": "Arecaceae"
+        },
+        "specificity": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#FamilySpecific"
+        },
+        "catalogOrgan": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Leaf"
+        },
+        "catalogTissue": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Parenchyma"
+        },
+        "catalogCell": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#StegmataCell"
+        }
+      },
+      {
+        "icpnCode": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SPH_ECH"
+        },
+        "canonicalName": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SpheroidEchinate"
+        },
+        "taxonName": {
+          "type": "literal",
+          "value": "Bromeliaceae"
+        },
+        "specificity": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#FamilySpecific"
+        },
+        "catalogOrgan": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Leaf"
+        },
+        "catalogTissue": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Parenchyma"
+        },
+        "catalogCell": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#StegmataCell"
+        }
+      }
+    ]
+  }
+}

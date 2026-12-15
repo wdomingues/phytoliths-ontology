@@ -1,0 +1,44 @@
+# QC3 — Comparative Biochemical Machinery (Embryophyta vs. SiliceousSponge and Diatom)
+# Distinguishes silicon transporter proteins (uptake stage), silica precipitation proteins,
+# and non-proteic mediators (polymerization stage) across embryophytes, sponges, and diatoms.
+
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+
+SELECT DISTINCT ?eukaryoteGroup ?structureType ?stage ?agentCategory ?agentName
+WHERE {
+  ?org a ?eukaryoteGroup ;
+       phytoliths:performsBiosilicification ?bio .
+  FILTER(?eukaryoteGroup IN (
+    phytoliths:Embryophyta,
+    phytoliths:SiliceousSponge,
+    phytoliths:Diatom
+  ))
+  ?bio phytoliths:hasPolymerizationStage ?poly .
+  ?struct phytoliths:createdIn ?poly ;
+          phytoliths:structureType ?structureType .
+  {
+    ?bio phytoliths:hasUptakeStage ?up .
+    ?agent a phytoliths:SiliconTransporterProtein ;
+           phytoliths:agentName ?agentName ;
+           phytoliths:mediatesUptake ?up .
+    BIND("SiliconUptake" AS ?stage)
+    BIND("SiliconTransporterProtein" AS ?agentCategory)
+  }
+  UNION
+  {
+    ?agent a phytoliths:SilicaPrecipitationProtein ;
+           phytoliths:agentName ?agentName ;
+           phytoliths:catalyzesPolymerization ?poly .
+    BIND("SilicaPolymerization" AS ?stage)
+    BIND("SilicaPrecipitationProtein" AS ?agentCategory)
+  }
+  UNION
+  {
+    ?agent a phytoliths:NonProteicMediator ;
+           phytoliths:agentName ?agentName ;
+           phytoliths:modulatesPolymerization ?poly .
+    BIND("SilicaPolymerization" AS ?stage)
+    BIND("NonProteicMediator" AS ?agentCategory)
+  }
+}
+ORDER BY ?eukaryoteGroup ?stage ?agentCategory ?agentName

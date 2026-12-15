@@ -1,0 +1,71 @@
+{
+  "head": {
+    "vars": [
+      "sharedFeatureType",
+      "sharedFeature",
+      "groupCount",
+      "sharingGroups"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "sharedFeatureType": {
+          "type": "literal",
+          "value": "NonProteicMediator"
+        },
+        "sharedFeature": {
+          "type": "literal",
+          "value": "LCPA"
+        },
+        "groupCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        },
+        "sharingGroups": {
+          "type": "literal",
+          "value": "Diatom, Silicoflagellate"
+        }
+      },
+      {
+        "sharedFeatureType": {
+          "type": "literal",
+          "value": "SilicificationCompartment"
+        },
+        "sharedFeature": {
+          "type": "literal",
+          "value": "SilicaDepositionVesicle"
+        },
+        "groupCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "sharingGroups": {
+          "type": "literal",
+          "value": "Diatom, Silicoflagellate, Radiolarian"
+        }
+      },
+      {
+        "sharedFeatureType": {
+          "type": "literal",
+          "value": "SiliconTransporterProtein"
+        },
+        "sharedFeature": {
+          "type": "literal",
+          "value": "SIT / SIT-L Transporter Family"
+        },
+        "groupCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "sharingGroups": {
+          "type": "literal",
+          "value": "Diatom, Silicoflagellate, Radiolarian"
+        }
+      }
+    ]
+  }
+}

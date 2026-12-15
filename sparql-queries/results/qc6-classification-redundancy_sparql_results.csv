@@ -1,0 +1,5 @@
+phytolith,assignedMorphotypeCount,icpnClassification,associatedTaxaAndPathways
+http://purl.org/wdomingues/phytoliths-ontology/data#phyto_cro_01,1,CRO,"Panicoideae [SubfamilySpecific, C4]"
+http://purl.org/wdomingues/phytoliths-ontology/data#phyto_elo_inter_01,2,ELO_ENT / ELO_SIN,"Poaceae [NonDiagnostic, C4]"
+http://purl.org/wdomingues/phytoliths-ontology/data#phyto_sph_ech_01,1,SPH_ECH,"Arecaceae [FamilySpecific, C3]; Bromeliaceae [FamilySpecific, CAM]"
+http://purl.org/wdomingues/phytoliths-ontology/data#phyto_wtr_01,1,CUS_ZEA_GLU_RON,"Zea mays [SpeciesSpecific, C4]"

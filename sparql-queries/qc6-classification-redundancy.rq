@@ -1,0 +1,27 @@
+# QC6 — Pure and Intermediate Classifications (0..2), Taxonomic Redundancy, and Photosynthetic Pathways
+# Evaluates phytolith classifications (including ICPN 2.0 intermediate forms), diagnostic specificity,
+# taxonomic redundancy (e.g., SPH_ECH in Arecaceae C3 and Bromeliaceae CAM), and photosynthetic pathways.
+
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data: <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT ?phytolith
+       (COUNT(DISTINCT ?mc) AS ?assignedMorphotypeCount)
+       (GROUP_CONCAT(DISTINCT REPLACE(STR(?code), "^.*#", ""); SEPARATOR=" / ") AS ?icpnClassification)
+       (GROUP_CONCAT(DISTINCT CONCAT(?taxonName, " [", REPLACE(STR(?spec), "^.*#", ""),
+                     ", ", REPLACE(STR(?pathway), "^.*#", ""), "]"); SEPARATOR="; ") AS ?associatedTaxaAndPathways)
+WHERE {
+  ?classif a phytoliths:MorphotypeClassification ;
+           phytoliths:classifiesPhytolith ?phytolith ;
+           phytoliths:assignsMorphotype ?mc .
+  ?mc phytoliths:icpnCode ?code .
+
+  ?tpa a phytoliths:TaxonomicProductionAssociation ;
+       phytoliths:involvesMorphotype ?mc ;
+       phytoliths:involvesTaxon ?tc ;
+       phytoliths:diagnosticSpecificity ?spec .
+  ?tc phytoliths:scientificName ?taxonName ;
+      phytoliths:photosyntheticPathway ?pathway .
+}
+GROUP BY ?phytolith
+ORDER BY ?phytolith

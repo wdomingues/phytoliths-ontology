@@ -1,0 +1,175 @@
+{
+  "head": {
+    "vars": [
+      "process",
+      "processType",
+      "mineralPhase",
+      "organismName",
+      "precursorFormula",
+      "compartmentType",
+      "structureType"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "process": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#min_abiot_01"
+        },
+        "processType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#AbioticMineralization"
+        },
+        "mineralPhase": {
+          "type": "literal",
+          "value": "Crystalline Quartz (SiO2)"
+        }
+      },
+      {
+        "process": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#biosilic_sf_01"
+        },
+        "processType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Biosilicification"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Dictyocha speculum"
+        },
+        "precursorFormula": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicoflagellateSkeleton"
+        }
+      },
+      {
+        "process": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#biosilic_rad_01"
+        },
+        "processType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Biosilicification"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Hexacontium asteracanthion"
+        },
+        "precursorFormula": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#RadiolarianEndoskeleton"
+        }
+      },
+      {
+        "process": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#biosilic_spg_01"
+        },
+        "processType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Biosilicification"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Suberites domuncula"
+        },
+        "precursorFormula": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Silicasome"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SpongeSpicule"
+        }
+      },
+      {
+        "process": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#biosilic_dia_01"
+        },
+        "processType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Biosilicification"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Thalassiosira pseudonana"
+        },
+        "precursorFormula": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule"
+        }
+      },
+      {
+        "process": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#biosilic_zea_01"
+        },
+        "processType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Biosilicification"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Zea mays"
+        },
+        "precursorFormula": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#PlantSilicificationLocus"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith"
+        }
+      },
+      {
+        "process": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#biomin_calox_01"
+        },
+        "processType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#NonSiliceousBiomineralization"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Zea mays"
+        }
+      }
+    ]
+  }
+}

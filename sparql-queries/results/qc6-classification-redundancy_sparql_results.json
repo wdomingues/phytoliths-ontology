@@ -1,0 +1,90 @@
+{
+  "head": {
+    "vars": [
+      "phytolith",
+      "assignedMorphotypeCount",
+      "icpnClassification",
+      "associatedTaxaAndPathways"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "phytolith": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#phyto_cro_01"
+        },
+        "assignedMorphotypeCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "icpnClassification": {
+          "type": "literal",
+          "value": "CRO"
+        },
+        "associatedTaxaAndPathways": {
+          "type": "literal",
+          "value": "Panicoideae [SubfamilySpecific, C4]"
+        }
+      },
+      {
+        "phytolith": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#phyto_elo_inter_01"
+        },
+        "assignedMorphotypeCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        },
+        "icpnClassification": {
+          "type": "literal",
+          "value": "ELO_ENT / ELO_SIN"
+        },
+        "associatedTaxaAndPathways": {
+          "type": "literal",
+          "value": "Poaceae [NonDiagnostic, C4]"
+        }
+      },
+      {
+        "phytolith": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#phyto_sph_ech_01"
+        },
+        "assignedMorphotypeCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "icpnClassification": {
+          "type": "literal",
+          "value": "SPH_ECH"
+        },
+        "associatedTaxaAndPathways": {
+          "type": "literal",
+          "value": "Arecaceae [FamilySpecific, C3]; Bromeliaceae [FamilySpecific, CAM]"
+        }
+      },
+      {
+        "phytolith": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/data#phyto_wtr_01"
+        },
+        "assignedMorphotypeCount": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "icpnClassification": {
+          "type": "literal",
+          "value": "CUS_ZEA_GLU_RON"
+        },
+        "associatedTaxaAndPathways": {
+          "type": "literal",
+          "value": "Zea mays [SpeciesSpecific, C4]"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,486 @@
+@prefix phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#> .
+@prefix data:       <http://purl.org/wdomingues/phytoliths-ontology/data#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================================
+# MODULE A -- ABIOTIC AND NON-SILICEOUS MINERALIZATION (QC1)
+# ============================================================================
+
+data:min_abiot_01 a phytoliths:AbioticMineralization ;
+    phytoliths:briefDescription "Inorganic hydrothermal precipitation of crystalline silicon dioxide without biological mediation." ;
+    phytoliths:mineralPhase "Crystalline Quartz (SiO2)" .
+
+data:biomin_calox_01 a phytoliths:NonSiliceousBiomineralization ;
+    phytoliths:briefDescription "Biologically controlled precipitation of calcium oxalate crystals inside plant idioblasts." .
+
+# ============================================================================
+# MODULE A + B -- 1. EMBRYOPHYTA: ZEA MAYS
+# ============================================================================
+
+data:plant_zea_01 a phytoliths:Embryophyta ;
+    phytoliths:scientificName "Zea mays" ;
+    phytoliths:accumulationStrategy phytoliths:ActiveAccumulator ;
+    phytoliths:siliconDryMassPercent "2.8"^^xsd:decimal ;
+    phytoliths:performs data:biosilic_zea_01, data:biomin_calox_01 ;
+    phytoliths:performsBiosilicification data:biosilic_zea_01 ;
+    phytoliths:hasOrgan data:bract_zea_01, data:leaf_zea_01 .
+
+data:af_mech_zea a phytoliths:MechanicalSupport ;
+    gufo:inheresIn data:plant_zea_01 ;
+    phytoliths:briefDescription "Increases culm and leaf blade rigidity, preventing lodging." .
+
+data:af_herb_zea a phytoliths:AntiHerbivoryDefense ;
+    gufo:inheresIn data:plant_zea_01 ;
+    phytoliths:briefDescription "Epidermal silica abrasiveness deters chewing insects and grazers." .
+
+data:acid_zea_01 a phytoliths:MonosilicicAcid ;
+    phytoliths:chemicalFormula "H4SiO4" ;
+    phytoliths:concentrationMm "2.5"^^xsd:decimal ;
+    phytoliths:consumedInBiosilicification data:biosilic_zea_01 .
+
+data:biosilic_zea_01 a phytoliths:Biosilicification ;
+    phytoliths:briefDescription "Active silicon uptake and controlled opal-A polymerization in Zea mays." ;
+    phytoliths:hasUptakeStage data:uptake_zea_01 ;
+    phytoliths:hasPolymerizationStage data:poly_zea_01 .
+
+data:uptake_zea_01 a phytoliths:SiliconUptake .
+
+data:poly_zea_01 a phytoliths:SilicaPolymerization ;
+    phytoliths:dependsOnUptake data:uptake_zea_01 .
+
+data:lsi1_zea a phytoliths:SiliconTransporterProtein ;
+    phytoliths:agentName "Lsi1" ;
+    phytoliths:briefDescription "Root influx NIP aquaporin channel for monosilicic acid." ;
+    phytoliths:mediatesUptake data:uptake_zea_01 .
+
+data:lsi2_zea a phytoliths:SiliconTransporterProtein ;
+    phytoliths:agentName "Lsi2" ;
+    phytoliths:briefDescription "Active efflux transporter loading monosilicic acid toward xylem." ;
+    phytoliths:mediatesUptake data:uptake_zea_01 .
+
+data:slp1_zea a phytoliths:SilicaPrecipitationProtein ;
+    phytoliths:agentName "Siliplant1 (Slp1)" ;
+    phytoliths:briefDescription "Silica-precipitating protein templating deposition in grass silica cells." ;
+    phytoliths:catalyzesPolymerization data:poly_zea_01 .
+
+data:callose_zea a phytoliths:NonProteicMediator ;
+    phytoliths:agentName "Callose" ;
+    phytoliths:briefDescription "Cell-wall polysaccharide modulating biogenic silica deposition." ;
+    phytoliths:modulatesPolymerization data:poly_zea_01 .
+
+data:locus_lumen_zea a phytoliths:PlantSilicificationLocus ;
+    phytoliths:compartmentType phytoliths:PlantSilicificationLocus ;
+    phytoliths:locusType phytoliths:CellLumen ;
+    phytoliths:hostsPolymerization data:poly_zea_01 .
+
+data:locus_wall_zea a phytoliths:PlantSilicificationLocus ;
+    phytoliths:compartmentType phytoliths:PlantSilicificationLocus ;
+    phytoliths:locusType phytoliths:CellWall ;
+    phytoliths:hostsPolymerization data:poly_zea_01 .
+
+data:bract_zea_01 a phytoliths:PlantOrgan ;
+    phytoliths:organType phytoliths:Bract ;
+    phytoliths:composedOfTissue data:epid_bract_zea .
+
+data:epid_bract_zea a phytoliths:PlantTissue ;
+    phytoliths:tissueType phytoliths:Epidermis ;
+    phytoliths:composedOfCell data:scell_bract_zea .
+
+data:scell_bract_zea a phytoliths:PlantCell ;
+    phytoliths:cellType phytoliths:ShortSilicaCell .
+
+data:leaf_zea_01 a phytoliths:PlantOrgan ;
+    phytoliths:organType phytoliths:Leaf ;
+    phytoliths:composedOfTissue data:epid_leaf_zea .
+
+data:epid_leaf_zea a phytoliths:PlantTissue ;
+    phytoliths:tissueType phytoliths:Epidermis ;
+    phytoliths:composedOfCell data:scell_leaf_zea, data:lcell_leaf_zea .
+
+data:scell_leaf_zea a phytoliths:PlantCell ;
+    phytoliths:cellType phytoliths:ShortSilicaCell .
+
+data:lcell_leaf_zea a phytoliths:PlantCell ;
+    phytoliths:cellType phytoliths:LongEpidermalCell .
+
+# ============================================================================
+# MODULE A -- 2. SILICEOUS SPONGE (PORIFERA)
+# ============================================================================
+
+data:sponge_01 a phytoliths:SiliceousSponge ;
+    phytoliths:scientificName "Suberites domuncula" ;
+    phytoliths:performs data:biosilic_spg_01 ;
+    phytoliths:performsBiosilicification data:biosilic_spg_01 .
+
+data:acid_spg_01 a phytoliths:MonosilicicAcid ;
+    phytoliths:chemicalFormula "H4SiO4" ;
+    phytoliths:consumedInBiosilicification data:biosilic_spg_01 .
+
+data:biosilic_spg_01 a phytoliths:Biosilicification ;
+    phytoliths:hasUptakeStage data:uptake_spg_01 ;
+    phytoliths:hasPolymerizationStage data:poly_spg_01 .
+
+data:uptake_spg_01 a phytoliths:SiliconUptake .
+data:poly_spg_01 a phytoliths:SilicaPolymerization ;
+    phytoliths:dependsOnUptake data:uptake_spg_01 .
+
+data:silicatein_spg a phytoliths:SilicaPrecipitationProtein ;
+    phytoliths:agentName "Silicatein" ;
+    phytoliths:briefDescription "Cathepsin-like enzyme catalyzing axial filament biosilicification." ;
+    phytoliths:catalyzesPolymerization data:poly_spg_01 .
+
+data:silintaphin_spg a phytoliths:SilicaPrecipitationProtein ;
+    phytoliths:agentName "Silintaphin" ;
+    phytoliths:briefDescription "Structural scaffold protein interacting with silicateins." ;
+    phytoliths:catalyzesPolymerization data:poly_spg_01 .
+
+data:silicasome_spg a phytoliths:SilicificationCompartment ;
+    phytoliths:compartmentType phytoliths:Silicasome ;
+    phytoliths:hostsPolymerization data:poly_spg_01 .
+
+data:spicule_01 a phytoliths:BiogenicSilicaStructure ;
+    phytoliths:structureType phytoliths:SpongeSpicule ;
+    phytoliths:isOpticallyIsotropic true ;
+    phytoliths:createdIn data:poly_spg_01 .
+
+# ============================================================================
+# MODULE A -- 3. DIATOM (BACILLARIOPHYTA)
+# ============================================================================
+
+data:diatom_01 a phytoliths:Diatom ;
+    phytoliths:scientificName "Thalassiosira pseudonana" ;
+    phytoliths:performs data:biosilic_dia_01 ;
+    phytoliths:performsBiosilicification data:biosilic_dia_01 .
+
+data:acid_dia_01 a phytoliths:MonosilicicAcid ;
+    phytoliths:chemicalFormula "H4SiO4" ;
+    phytoliths:consumedInBiosilicification data:biosilic_dia_01 .
+
+data:biosilic_dia_01 a phytoliths:Biosilicification ;
+    phytoliths:hasUptakeStage data:uptake_dia_01 ;
+    phytoliths:hasPolymerizationStage data:poly_dia_01 .
+
+data:uptake_dia_01 a phytoliths:SiliconUptake .
+data:poly_dia_01 a phytoliths:SilicaPolymerization ;
+    phytoliths:dependsOnUptake data:uptake_dia_01 .
+
+data:sit_dia a phytoliths:SiliconTransporterProtein ;
+    phytoliths:agentName "SIT" ;
+    phytoliths:briefDescription "Silicic acid transporter mediating active uptake in diatoms." ;
+    phytoliths:mediatesUptake data:uptake_dia_01 .
+
+data:silaffin_dia a phytoliths:SilicaPrecipitationProtein ;
+    phytoliths:agentName "Silaffin" ;
+    phytoliths:catalyzesPolymerization data:poly_dia_01 .
+
+data:silacidin_dia a phytoliths:SilicaPrecipitationProtein ;
+    phytoliths:agentName "Silacidin" ;
+    phytoliths:catalyzesPolymerization data:poly_dia_01 .
+
+data:cingulin_dia a phytoliths:SilicaPrecipitationProtein ;
+    phytoliths:agentName "Cingulin" ;
+    phytoliths:catalyzesPolymerization data:poly_dia_01 .
+
+data:lcpa_dia a phytoliths:NonProteicMediator ;
+    phytoliths:agentName "LCPA" ;
+    phytoliths:briefDescription "Long-chain polyamines modulating diatom biosilica morphogenesis." ;
+    phytoliths:modulatesPolymerization data:poly_dia_01 .
+
+data:sdv_dia a phytoliths:SilicificationCompartment ;
+    phytoliths:compartmentType phytoliths:SilicaDepositionVesicle ;
+    phytoliths:hostsPolymerization data:poly_dia_01 .
+
+data:frustule_01 a phytoliths:BiogenicSilicaStructure ;
+    phytoliths:structureType phytoliths:DiatomFrustule ;
+    phytoliths:isOpticallyIsotropic true ;
+    phytoliths:createdIn data:poly_dia_01 .
+
+# ============================================================================
+# MODULE A -- 4. SILICOFLAGELLATE (DICTYOCHOPHYCEAE)
+# ============================================================================
+
+data:silicoflag_01 a phytoliths:Silicoflagellate ;
+    phytoliths:scientificName "Dictyocha speculum" ;
+    phytoliths:performs data:biosilic_sf_01 ;
+    phytoliths:performsBiosilicification data:biosilic_sf_01 .
+
+data:acid_sf_01 a phytoliths:MonosilicicAcid ;
+    phytoliths:chemicalFormula "H4SiO4" ;
+    phytoliths:consumedInBiosilicification data:biosilic_sf_01 .
+
+data:biosilic_sf_01 a phytoliths:Biosilicification ;
+    phytoliths:hasUptakeStage data:uptake_sf_01 ;
+    phytoliths:hasPolymerizationStage data:poly_sf_01 .
+
+data:uptake_sf_01 a phytoliths:SiliconUptake .
+data:poly_sf_01 a phytoliths:SilicaPolymerization ;
+    phytoliths:dependsOnUptake data:uptake_sf_01 .
+
+data:sit_sf a phytoliths:SiliconTransporterProtein ;
+    phytoliths:agentName "SIT" ;
+    phytoliths:mediatesUptake data:uptake_sf_01 .
+
+data:lcpa_sf a phytoliths:NonProteicMediator ;
+    phytoliths:agentName "LCPA" ;
+    phytoliths:modulatesPolymerization data:poly_sf_01 .
+
+data:sdv_sf a phytoliths:SilicificationCompartment ;
+    phytoliths:compartmentType phytoliths:SilicaDepositionVesicle ;
+    phytoliths:hostsPolymerization data:poly_sf_01 .
+
+data:sf_skel_01 a phytoliths:BiogenicSilicaStructure ;
+    phytoliths:structureType phytoliths:SilicoflagellateSkeleton ;
+    phytoliths:isOpticallyIsotropic true ;
+    phytoliths:createdIn data:poly_sf_01 .
+
+# ============================================================================
+# MODULE A -- 5. RADIOLARIAN (RADIOZOA)
+# ============================================================================
+
+data:radio_01 a phytoliths:Radiolarian ;
+    phytoliths:scientificName "Hexacontium asteracanthion" ;
+    phytoliths:performs data:biosilic_rad_01 ;
+    phytoliths:performsBiosilicification data:biosilic_rad_01 .
+
+data:acid_rad_01 a phytoliths:MonosilicicAcid ;
+    phytoliths:chemicalFormula "H4SiO4" ;
+    phytoliths:consumedInBiosilicification data:biosilic_rad_01 .
+
+data:biosilic_rad_01 a phytoliths:Biosilicification ;
+    phytoliths:hasUptakeStage data:uptake_rad_01 ;
+    phytoliths:hasPolymerizationStage data:poly_rad_01 .
+
+data:uptake_rad_01 a phytoliths:SiliconUptake .
+data:poly_rad_01 a phytoliths:SilicaPolymerization ;
+    phytoliths:dependsOnUptake data:uptake_rad_01 .
+
+data:sitl_rad a phytoliths:SiliconTransporterProtein ;
+    phytoliths:agentName "SIT-L" ;
+    phytoliths:briefDescription "SIT-like silicon transporter identified in radiolarians." ;
+    phytoliths:mediatesUptake data:uptake_rad_01 .
+
+data:unchar_rad a phytoliths:SilicaPrecipitationProtein ;
+    phytoliths:agentName "UncharacterizedSilicifyingProtein" ;
+    phytoliths:briefDescription "Putative silica-precipitating protein not yet isolated due to culturing limitations." ;
+    phytoliths:catalyzesPolymerization data:poly_rad_01 .
+
+data:sdv_rad a phytoliths:SilicificationCompartment ;
+    phytoliths:compartmentType phytoliths:SilicaDepositionVesicle ;
+    phytoliths:hostsPolymerization data:poly_rad_01 .
+
+data:rad_skel_01 a phytoliths:BiogenicSilicaStructure ;
+    phytoliths:structureType phytoliths:RadiolarianEndoskeleton ;
+    phytoliths:isOpticallyIsotropic true ;
+    phytoliths:createdIn data:poly_rad_01 .
+
+# ============================================================================
+# MODULE C -- OBSERVED PHYTOLITHS, ICPN 2.0 CONCEPTS, AND TAXONOMIC CATALOG
+# ============================================================================
+
+data:phyto_wtr_01 a phytoliths:SpecializedDiagnosticPhytolith ;
+    phytoliths:structureType phytoliths:Phytolith ;
+    phytoliths:isOpticallyIsotropic true ;
+    phytoliths:shape3D phytoliths:Conical ;
+    phytoliths:marginType phytoliths:Sinuate ;
+    phytoliths:surfaceTexture phytoliths:Psilate ;
+    phytoliths:lengthUm "18.5"^^xsd:decimal ;
+    phytoliths:widthUm "14.2"^^xsd:decimal ;
+    phytoliths:createdIn data:poly_zea_01 ;
+    phytoliths:formedInLocus data:locus_lumen_zea ;
+    phytoliths:originatesFromCell data:scell_bract_zea ;
+    phytoliths:classifiedAs data:mc_zea_glu_ron .
+
+data:phyto_cro_01 a phytoliths:GSSCPPhytolith ;
+    phytoliths:structureType phytoliths:Phytolith ;
+    phytoliths:isOpticallyIsotropic true ;
+    phytoliths:shape3D phytoliths:Cross ;
+    phytoliths:marginType phytoliths:Entire ;
+    phytoliths:surfaceTexture phytoliths:Psilate ;
+    phytoliths:epidermalOrientation phytoliths:Transverse ;
+    phytoliths:lengthUm "19.0"^^xsd:decimal ;
+    phytoliths:widthUm "17.4"^^xsd:decimal ;
+    phytoliths:createdIn data:poly_zea_01 ;
+    phytoliths:formedInLocus data:locus_lumen_zea ;
+    phytoliths:originatesFromCell data:scell_leaf_zea ;
+    phytoliths:classifiedAs data:mc_cro .
+
+data:phyto_elo_inter_01 a phytoliths:GeneralMorphotypePhytolith ;
+    phytoliths:structureType phytoliths:Phytolith ;
+    phytoliths:isOpticallyIsotropic true ;
+    phytoliths:shape3D phytoliths:Elongate ;
+    phytoliths:marginType phytoliths:Sinuate ;
+    phytoliths:surfaceTexture phytoliths:Psilate ;
+    phytoliths:lengthUm "62.0"^^xsd:decimal ;
+    phytoliths:widthUm "12.5"^^xsd:decimal ;
+    phytoliths:createdIn data:poly_zea_01 ;
+    phytoliths:formedInLocus data:locus_wall_zea ;
+    phytoliths:originatesFromCell data:lcell_leaf_zea ;
+    phytoliths:classifiedAs data:mc_elo_ent, data:mc_elo_sin .
+
+data:phyto_sph_ech_01 a phytoliths:GeneralMorphotypePhytolith ;
+    phytoliths:structureType phytoliths:Phytolith ;
+    phytoliths:isOpticallyIsotropic true ;
+    phytoliths:shape3D phytoliths:Spheroid ;
+    phytoliths:surfaceTexture phytoliths:Echinate ;
+    phytoliths:lengthUm "11.0"^^xsd:decimal ;
+    phytoliths:widthUm "10.8"^^xsd:decimal ;
+    phytoliths:classifiedAs data:mc_sph_ech .
+
+data:mc_zea_glu_ron a phytoliths:MorphotypeConcept ;
+    phytoliths:icpnCode phytoliths:CUS_ZEA_GLU_RON ;
+    phytoliths:canonicalName phytoliths:ZeaGlumeRondel ;
+    phytoliths:isDiagnostic true ;
+    phytoliths:producedByTaxon data:tc_zea_mays .
+
+data:mc_cro a phytoliths:MorphotypeConcept ;
+    phytoliths:icpnCode phytoliths:CRO ;
+    phytoliths:canonicalName phytoliths:Cross ;
+    phytoliths:isDiagnostic true ;
+    phytoliths:producedByTaxon data:tc_panicoideae .
+
+data:mc_bil a phytoliths:MorphotypeConcept ;
+    phytoliths:icpnCode phytoliths:BIL ;
+    phytoliths:canonicalName phytoliths:Bilobate ;
+    phytoliths:isDiagnostic true ;
+    phytoliths:producedByTaxon data:tc_panicoideae .
+
+data:mc_sad a phytoliths:MorphotypeConcept ;
+    phytoliths:icpnCode phytoliths:SAD ;
+    phytoliths:canonicalName phytoliths:Saddle ;
+    phytoliths:isDiagnostic true ;
+    phytoliths:producedByTaxon data:tc_chloridoideae .
+
+data:mc_sph_ech a phytoliths:MorphotypeConcept ;
+    phytoliths:icpnCode phytoliths:SPH_ECH ;
+    phytoliths:canonicalName phytoliths:SpheroidEchinate ;
+    phytoliths:isDiagnostic true ;
+    phytoliths:producedByTaxon data:tc_arecaceae, data:tc_bromeliaceae .
+
+data:mc_elo_ent a phytoliths:MorphotypeConcept ;
+    phytoliths:icpnCode phytoliths:ELO_ENT ;
+    phytoliths:canonicalName phytoliths:ElongateEntire ;
+    phytoliths:isDiagnostic false ;
+    phytoliths:producedByTaxon data:tc_poaceae .
+
+data:mc_elo_sin a phytoliths:MorphotypeConcept ;
+    phytoliths:icpnCode phytoliths:ELO_SIN ;
+    phytoliths:canonicalName phytoliths:ElongateSinuate ;
+    phytoliths:isDiagnostic false ;
+    phytoliths:producedByTaxon data:tc_poaceae .
+
+data:tc_zea_mays a phytoliths:TaxonConcept ;
+    phytoliths:scientificName "Zea mays" ;
+    phytoliths:taxonomicRank "Species" ;
+    phytoliths:photosyntheticPathway phytoliths:C4 .
+
+data:tc_panicoideae a phytoliths:TaxonConcept ;
+    phytoliths:scientificName "Panicoideae" ;
+    phytoliths:taxonomicRank "Subfamily" ;
+    phytoliths:photosyntheticPathway phytoliths:C4 .
+
+data:tc_chloridoideae a phytoliths:TaxonConcept ;
+    phytoliths:scientificName "Chloridoideae" ;
+    phytoliths:taxonomicRank "Subfamily" ;
+    phytoliths:photosyntheticPathway phytoliths:C4 .
+
+data:tc_poaceae a phytoliths:TaxonConcept ;
+    phytoliths:scientificName "Poaceae" ;
+    phytoliths:taxonomicRank "Family" ;
+    phytoliths:photosyntheticPathway phytoliths:C4 .
+
+data:tc_arecaceae a phytoliths:TaxonConcept ;
+    phytoliths:scientificName "Arecaceae" ;
+    phytoliths:taxonomicRank "Family" ;
+    phytoliths:photosyntheticPathway phytoliths:C3 .
+
+data:tc_bromeliaceae a phytoliths:TaxonConcept ;
+    phytoliths:scientificName "Bromeliaceae" ;
+    phytoliths:taxonomicRank "Family" ;
+    phytoliths:photosyntheticPathway phytoliths:CAM .
+
+data:classif_wtr_01 a phytoliths:MorphotypeClassification ;
+    phytoliths:classifiesPhytolith data:phyto_wtr_01 ;
+    phytoliths:assignsMorphotype data:mc_zea_glu_ron .
+
+data:classif_cro_01 a phytoliths:MorphotypeClassification ;
+    phytoliths:classifiesPhytolith data:phyto_cro_01 ;
+    phytoliths:assignsMorphotype data:mc_cro .
+
+data:classif_inter_a a phytoliths:MorphotypeClassification ;
+    phytoliths:classifiesPhytolith data:phyto_elo_inter_01 ;
+    phytoliths:assignsMorphotype data:mc_elo_ent .
+
+data:classif_inter_b a phytoliths:MorphotypeClassification ;
+    phytoliths:classifiesPhytolith data:phyto_elo_inter_01 ;
+    phytoliths:assignsMorphotype data:mc_elo_sin .
+
+data:classif_sph_ech_01 a phytoliths:MorphotypeClassification ;
+    phytoliths:classifiesPhytolith data:phyto_sph_ech_01 ;
+    phytoliths:assignsMorphotype data:mc_sph_ech .
+
+data:tpa_zea_wtr a phytoliths:TaxonomicProductionAssociation ;
+    phytoliths:diagnosticSpecificity phytoliths:SpeciesSpecific ;
+    phytoliths:associatedOrganType phytoliths:Bract ;
+    phytoliths:associatedTissueType phytoliths:Epidermis ;
+    phytoliths:associatedCellType phytoliths:ShortSilicaCell ;
+    phytoliths:involvesMorphotype data:mc_zea_glu_ron ;
+    phytoliths:involvesTaxon data:tc_zea_mays .
+
+data:tpa_panic_cro a phytoliths:TaxonomicProductionAssociation ;
+    phytoliths:diagnosticSpecificity phytoliths:SubfamilySpecific ;
+    phytoliths:associatedOrganType phytoliths:Leaf ;
+    phytoliths:associatedTissueType phytoliths:Epidermis ;
+    phytoliths:associatedCellType phytoliths:ShortSilicaCell ;
+    phytoliths:involvesMorphotype data:mc_cro ;
+    phytoliths:involvesTaxon data:tc_panicoideae .
+
+data:tpa_panic_bil a phytoliths:TaxonomicProductionAssociation ;
+    phytoliths:diagnosticSpecificity phytoliths:SubfamilySpecific ;
+    phytoliths:associatedOrganType phytoliths:Leaf ;
+    phytoliths:associatedTissueType phytoliths:Epidermis ;
+    phytoliths:associatedCellType phytoliths:ShortSilicaCell ;
+    phytoliths:involvesMorphotype data:mc_bil ;
+    phytoliths:involvesTaxon data:tc_panicoideae .
+
+data:tpa_chlor_sad a phytoliths:TaxonomicProductionAssociation ;
+    phytoliths:diagnosticSpecificity phytoliths:SubfamilySpecific ;
+    phytoliths:associatedOrganType phytoliths:Leaf ;
+    phytoliths:associatedTissueType phytoliths:Epidermis ;
+    phytoliths:associatedCellType phytoliths:ShortSilicaCell ;
+    phytoliths:involvesMorphotype data:mc_sad ;
+    phytoliths:involvesTaxon data:tc_chloridoideae .
+
+data:tpa_arec_ech a phytoliths:TaxonomicProductionAssociation ;
+    phytoliths:diagnosticSpecificity phytoliths:FamilySpecific ;
+    phytoliths:associatedOrganType phytoliths:Leaf ;
+    phytoliths:associatedTissueType phytoliths:Parenchyma ;
+    phytoliths:associatedCellType phytoliths:StegmataCell ;
+    phytoliths:involvesMorphotype data:mc_sph_ech ;
+    phytoliths:involvesTaxon data:tc_arecaceae .
+
+data:tpa_brom_ech a phytoliths:TaxonomicProductionAssociation ;
+    phytoliths:diagnosticSpecificity phytoliths:FamilySpecific ;
+    phytoliths:associatedOrganType phytoliths:Leaf ;
+    phytoliths:associatedTissueType phytoliths:Parenchyma ;
+    phytoliths:associatedCellType phytoliths:StegmataCell ;
+    phytoliths:involvesMorphotype data:mc_sph_ech ;
+    phytoliths:involvesTaxon data:tc_bromeliaceae .
+
+data:tpa_poa_elo_ent a phytoliths:TaxonomicProductionAssociation ;
+    phytoliths:diagnosticSpecificity phytoliths:NonDiagnostic ;
+    phytoliths:associatedOrganType phytoliths:Leaf ;
+    phytoliths:associatedTissueType phytoliths:Epidermis ;
+    phytoliths:associatedCellType phytoliths:LongEpidermalCell ;
+    phytoliths:involvesMorphotype data:mc_elo_ent ;
+    phytoliths:involvesTaxon data:tc_poaceae .
+
+data:tpa_poa_elo_sin a phytoliths:TaxonomicProductionAssociation ;
+    phytoliths:diagnosticSpecificity phytoliths:NonDiagnostic ;
+    phytoliths:associatedOrganType phytoliths:Leaf ;
+    phytoliths:associatedTissueType phytoliths:Epidermis ;
+    phytoliths:associatedCellType phytoliths:LongEpidermalCell ;
+    phytoliths:involvesMorphotype data:mc_elo_sin ;
+    phytoliths:involvesTaxon data:tc_poaceae .

@@ -1,0 +1,44 @@
+# QC5 — Diagnostic Phytolith Morphotypes, Taxa, and Anatomical Origin
+# Retrieves diagnostic morphotypes (General, GSSCP, and Specialized/CUS_), their producing taxa,
+# cataloged anatomical origin, and observed PlantOrgan -> PlantTissue -> PlantCell + Locus chains.
+
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data: <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT DISTINCT ?icpnCode ?canonicalName ?taxonName ?specificity
+                ?catalogOrgan ?catalogTissue ?catalogCell
+                ?observedGroup ?observedOrgan ?observedTissue ?observedCell ?observedLocus
+WHERE {
+  ?tpa a phytoliths:TaxonomicProductionAssociation ;
+       phytoliths:diagnosticSpecificity ?specificity ;
+       phytoliths:involvesMorphotype ?mc ;
+       phytoliths:involvesTaxon ?tc .
+  OPTIONAL { ?tpa phytoliths:associatedOrganType ?catalogOrgan . }
+  OPTIONAL { ?tpa phytoliths:associatedTissueType ?catalogTissue . }
+  OPTIONAL { ?tpa phytoliths:associatedCellType ?catalogCell . }
+
+  ?mc a phytoliths:MorphotypeConcept ;
+      phytoliths:icpnCode ?icpnCode ;
+      phytoliths:canonicalName ?canonicalName ;
+      phytoliths:isDiagnostic true .
+  ?tc a phytoliths:TaxonConcept ;
+      phytoliths:scientificName ?taxonName .
+
+  OPTIONAL {
+    ?ph a ?observedGroup ;
+        phytoliths:classifiedAs ?mc ;
+        phytoliths:formedInLocus/phytoliths:locusType ?observedLocus ;
+        phytoliths:originatesFromCell ?cell .
+    FILTER(?observedGroup IN (
+      phytoliths:GeneralMorphotypePhytolith,
+      phytoliths:GSSCPPhytolith,
+      phytoliths:SpecializedDiagnosticPhytolith
+    ))
+    ?cell phytoliths:cellType ?observedCell .
+    ?tissue phytoliths:composedOfCell ?cell ;
+            phytoliths:tissueType ?observedTissue .
+    ?organ phytoliths:composedOfTissue ?tissue ;
+           phytoliths:organType ?observedOrgan .
+  }
+}
+ORDER BY ?icpnCode ?taxonName

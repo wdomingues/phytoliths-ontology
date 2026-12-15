@@ -1,0 +1,19 @@
+# Integrity Audit — ICPN 2.0 Intermediate Morphotype Cardinality Limit (0..2)
+# Returns `false` for a consistent ABox, verifying that no phytolith specimen is assigned
+# to more than 2 standardized MorphotypeConcept instances.
+
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+ASK {
+  {
+    SELECT ?phytolith (COUNT(DISTINCT ?mc) AS ?k)
+    WHERE {
+      ?classif a phytoliths:MorphotypeClassification ;
+               phytoliths:classifiesPhytolith ?phytolith ;
+               phytoliths:assignsMorphotype ?mc .
+    }
+    GROUP BY ?phytolith
+    HAVING (COUNT(DISTINCT ?mc) > 2)
+  }
+}

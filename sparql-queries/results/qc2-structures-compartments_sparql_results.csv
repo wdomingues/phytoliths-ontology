@@ -1,0 +1,6 @@
+eukaryoteGroup,organismName,precursor,compartmentType,structureType,isIsotropic
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom,Thalassiosira pseudonana,H4SiO4,http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle,http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule,true
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta,Zea mays,H4SiO4,http://purl.org/wdomingues/phytoliths-ontology/ttl#PlantSilicificationLocus,http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith,true
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Radiolarian,Hexacontium asteracanthion,H4SiO4,http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle,http://purl.org/wdomingues/phytoliths-ontology/ttl#RadiolarianEndoskeleton,true
+http://purl.org/wdomingues/phytoliths-ontology/ttl#SiliceousSponge,Suberites domuncula,H4SiO4,http://purl.org/wdomingues/phytoliths-ontology/ttl#Silicasome,http://purl.org/wdomingues/phytoliths-ontology/ttl#SpongeSpicule,true
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Silicoflagellate,Dictyocha speculum,H4SiO4,http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle,http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicoflagellateSkeleton,true

@@ -1,0 +1,34 @@
+# QC1 — Abiotic Mineralization vs. Biomineralization (Biosilicification and Non-Siliceous)
+# Contrasts abiotic mineralization, non-siliceous biomineralization, and biosilicification
+# with respect to living organism mediation, H4SiO4 consumption, compartments, and silica structures.
+
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT DISTINCT ?process ?processType ?mineralPhase ?organismName
+                ?precursorFormula ?compartmentType ?structureType
+WHERE {
+  ?process a ?processType .
+  FILTER(?processType IN (
+    phytoliths:AbioticMineralization,
+    phytoliths:NonSiliceousBiomineralization,
+    phytoliths:Biosilicification
+  ))
+  OPTIONAL { ?process phytoliths:mineralPhase ?mineralPhase . }
+  OPTIONAL {
+    ?org phytoliths:performs ?process ;
+         phytoliths:scientificName ?organismName .
+  }
+  OPTIONAL {
+    ?acid phytoliths:consumedInBiosilicification ?process ;
+          phytoliths:chemicalFormula ?precursorFormula .
+  }
+  OPTIONAL {
+    ?process phytoliths:hasPolymerizationStage ?poly .
+    ?comp phytoliths:hostsPolymerization ?poly ;
+          phytoliths:compartmentType ?compartmentType .
+    ?struct phytoliths:createdIn ?poly ;
+            phytoliths:structureType ?structureType .
+  }
+}
+ORDER BY ?processType ?organismName

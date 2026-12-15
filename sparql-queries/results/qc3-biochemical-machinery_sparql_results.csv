@@ -1,0 +1,12 @@
+eukaryoteGroup,structureType,stage,agentCategory,agentName
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom,http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule,SilicaPolymerization,NonProteicMediator,LCPA
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom,http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule,SilicaPolymerization,SilicaPrecipitationProtein,Cingulin
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom,http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule,SilicaPolymerization,SilicaPrecipitationProtein,Silacidin
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom,http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule,SilicaPolymerization,SilicaPrecipitationProtein,Silaffin
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom,http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule,SiliconUptake,SiliconTransporterProtein,SIT
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta,http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith,SilicaPolymerization,NonProteicMediator,Callose
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta,http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith,SilicaPolymerization,SilicaPrecipitationProtein,Siliplant1 (Slp1)
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta,http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith,SiliconUptake,SiliconTransporterProtein,Lsi1
+http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta,http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith,SiliconUptake,SiliconTransporterProtein,Lsi2
+http://purl.org/wdomingues/phytoliths-ontology/ttl#SiliceousSponge,http://purl.org/wdomingues/phytoliths-ontology/ttl#SpongeSpicule,SilicaPolymerization,SilicaPrecipitationProtein,Silicatein
+http://purl.org/wdomingues/phytoliths-ontology/ttl#SiliceousSponge,http://purl.org/wdomingues/phytoliths-ontology/ttl#SpongeSpicule,SilicaPolymerization,SilicaPrecipitationProtein,Silintaphin

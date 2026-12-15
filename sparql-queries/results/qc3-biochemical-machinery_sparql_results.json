@@ -1,0 +1,257 @@
+{
+  "head": {
+    "vars": [
+      "eukaryoteGroup",
+      "structureType",
+      "stage",
+      "agentCategory",
+      "agentName"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SilicaPolymerization"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "NonProteicMediator"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "LCPA"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SilicaPolymerization"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SilicaPrecipitationProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Cingulin"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SilicaPolymerization"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SilicaPrecipitationProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Silacidin"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SilicaPolymerization"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SilicaPrecipitationProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Silaffin"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SiliconUptake"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SiliconTransporterProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "SIT"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SilicaPolymerization"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "NonProteicMediator"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Callose"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SilicaPolymerization"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SilicaPrecipitationProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Siliplant1 (Slp1)"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SiliconUptake"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SiliconTransporterProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Lsi1"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SiliconUptake"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SiliconTransporterProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Lsi2"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SiliceousSponge"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SpongeSpicule"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SilicaPolymerization"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SilicaPrecipitationProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Silicatein"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SiliceousSponge"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SpongeSpicule"
+        },
+        "stage": {
+          "type": "literal",
+          "value": "SilicaPolymerization"
+        },
+        "agentCategory": {
+          "type": "literal",
+          "value": "SilicaPrecipitationProtein"
+        },
+        "agentName": {
+          "type": "literal",
+          "value": "Silintaphin"
+        }
+      }
+    ]
+  }
+}

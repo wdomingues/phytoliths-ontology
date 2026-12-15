@@ -1,0 +1,151 @@
+{
+  "head": {
+    "vars": [
+      "eukaryoteGroup",
+      "organismName",
+      "precursor",
+      "compartmentType",
+      "structureType",
+      "isIsotropic"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Diatom"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Thalassiosira pseudonana"
+        },
+        "precursor": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#DiatomFrustule"
+        },
+        "isIsotropic": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Embryophyta"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Zea mays"
+        },
+        "precursor": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#PlantSilicificationLocus"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Phytolith"
+        },
+        "isIsotropic": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Radiolarian"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Hexacontium asteracanthion"
+        },
+        "precursor": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#RadiolarianEndoskeleton"
+        },
+        "isIsotropic": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SiliceousSponge"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Suberites domuncula"
+        },
+        "precursor": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Silicasome"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SpongeSpicule"
+        },
+        "isIsotropic": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      },
+      {
+        "eukaryoteGroup": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#Silicoflagellate"
+        },
+        "organismName": {
+          "type": "literal",
+          "value": "Dictyocha speculum"
+        },
+        "precursor": {
+          "type": "literal",
+          "value": "H4SiO4"
+        },
+        "compartmentType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicaDepositionVesicle"
+        },
+        "structureType": {
+          "type": "uri",
+          "value": "http://purl.org/wdomingues/phytoliths-ontology/ttl#SilicoflagellateSkeleton"
+        },
+        "isIsotropic": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+          "type": "literal",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+# QC4 — Shared Biochemical Mediators and Deposition Compartments across Lineages
+# Identifies transporter families (SIT/SIT-L), non-proteic mediators (LCPAs), and
+# deposition compartments (SilicaDepositionVesicle) shared by more than one eukaryotic lineage.
+
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+
+SELECT ?sharedFeatureType ?sharedFeature
+       (COUNT(DISTINCT ?eukaryoteGroup) AS ?groupCount)
+       (GROUP_CONCAT(DISTINCT REPLACE(STR(?eukaryoteGroup), "^.*#", ""); SEPARATOR=", ") AS ?sharingGroups)
+WHERE {
+  ?org a ?eukaryoteGroup ;
+       phytoliths:performsBiosilicification ?bio .
+  FILTER(?eukaryoteGroup IN (
+    phytoliths:Embryophyta,
+    phytoliths:SiliceousSponge,
+    phytoliths:Diatom,
+    phytoliths:Silicoflagellate,
+    phytoliths:Radiolarian
+  ))
+  {
+    ?bio phytoliths:hasUptakeStage ?up .
+    ?agent a phytoliths:SiliconTransporterProtein ;
+           phytoliths:agentName ?rawName ;
+           phytoliths:mediatesUptake ?up .
+    BIND(IF(STRSTARTS(?rawName, "SIT"), "SIT / SIT-L Transporter Family", ?rawName) AS ?sharedFeature)
+    BIND("SiliconTransporterProtein" AS ?sharedFeatureType)
+  }
+  UNION
+  {
+    ?bio phytoliths:hasPolymerizationStage ?poly .
+    ?agent a phytoliths:NonProteicMediator ;
+           phytoliths:agentName ?sharedFeature ;
+           phytoliths:modulatesPolymerization ?poly .
+    BIND("NonProteicMediator" AS ?sharedFeatureType)
+  }
+  UNION
+  {
+    ?bio phytoliths:hasPolymerizationStage ?poly .
+    ?comp phytoliths:hostsPolymerization ?poly ;
+          phytoliths:compartmentType ?compUri .
+    BIND(REPLACE(STR(?compUri), "^.*#", "") AS ?sharedFeature)
+    BIND("SilicificationCompartment" AS ?sharedFeatureType)
+  }
+}
+GROUP BY ?sharedFeatureType ?sharedFeature
+HAVING (COUNT(DISTINCT ?eukaryoteGroup) > 1)
+ORDER BY ?sharedFeatureType ?sharedFeature

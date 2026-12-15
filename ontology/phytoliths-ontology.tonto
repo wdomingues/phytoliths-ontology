@@ -1,0 +1,952 @@
+/// Domain Ontology of Phytoliths (v0.4.6 — SABiO 2.0 / UFO / OntoUML).
+/// Structured into 3 modules (41 classes, 19 primary associations, 4 named mediations):
+///   - Module A: Comparative Biomineralization, Taxonomy, and Biochemistry (23 classes)
+///   - Module B: Embryophyte Anatomy, Silicification Loci, and Adaptive Functions (10 classes)
+///   - Module C: ICPN 2.0 Morphology and Taxonomic Reference (8 classes)
+/// @label Phytolith Domain Ontology
+/// @label:pt-br Ontologia de Domínio de Fitólitos
+/// @pt-br Ontologia de domínio de fitólitos (v0.4.6), conduzida segundo o método SABiO 2.0 e fundamentada em UFO/OntoUML (Tonto), abrangendo biomineralização comparada com decomposição estrutural de eventos e filogenia de eucariotos silicificadores (Módulo A), anatomia e funções adaptativas de embriófitas (Módulo B) e morfologia ICPN 2.0 e taxonomia (Módulo C).
+/// @author Winne Pereira Ignacio Domingues - wdomingues.sci@gmail.com
+/// Planned Ontology URI: http://purl.org/wdomingues/phytoliths-ontology/ttl#
+/// Planned Version IRI: http://purl.org/wdomingues/phytoliths-ontology/0.4.6/ttl#
+/// Planned Tonto Source URI: http://purl.org/wdomingues/phytoliths-ontology/tonto
+/// @namespace http://purl.org/wdomingues/phytoliths-ontology/ttl#
+ontology phytoliths
+
+// ============================================================================
+// 0. QUALITY SPACES — ENUMERATIONS / ESPAÇOS DE QUALIDADE — ENUMERAÇÕES
+// ============================================================================
+
+/// Types of biogenic amorphous silica structures produced by biosilicifying eukaryotes.
+/// @label Biogenic Structure Type
+/// @label:pt-br Tipo de Estrutura Biogênica
+/// @pt-br Enumeração dos principais tipos de estruturas sólidas de sílica amorfa biogênica produzidas pelos grupos taxonômicos estudados (fitólito, espícula de esponja, frústula de diatomácea, esqueleto de silicoflagelado e endoesqueleto de radiolário).
+enum BiogenicStructureType {
+    Phytolith,
+    SpongeSpicule,
+    DiatomFrustule,
+    SilicoflagellateSkeleton,
+    RadiolarianEndoskeleton
+}
+
+/// Cellular or anatomical compartment types where silica polymerization occurs.
+/// @label Compartment Type
+/// @label:pt-br Tipo de Compartimento
+/// @pt-br Enumeração dos tipos de compartimentos celulares ou subcelulares que hospedam a deposição de biossílica: lócus vegetal de silicificação, vesícula de deposição de sílica (SDV) e silicassomo.
+enum CompartmentType {
+    PlantSilicificationLocus,
+    SilicaDepositionVesicle,
+    Silicasome
+}
+
+/// Physiological silicon accumulation strategies observed across embryophyte taxa (Hodson et al., 2005).
+/// @label Silicon Accumulation Strategy
+/// @label:pt-br Estratégia de Acúmulo de Silício
+/// @pt-br Enumeração das estratégias fisiológicas de acumulação de silício em embriófitas: acumulador ativo (> 1% de Si na massa seca), intermediário passivo (0,5% a 1%) e baixo acumulador/excludente (< 0,5%).
+enum SiliconAccumulationStrategy {
+    ActiveAccumulator,
+    IntermediatePassive,
+    LowExcluder
+}
+
+/// Subcellular anatomical deposition loci for silica within embryophyte tissues.
+/// @label Plant Locus Type
+/// @label:pt-br Tipo de Lócus Vegetal
+/// @pt-br Enumeração dos sítios subcelulares de silicificação em tecidos de embriófitas: lúmen celular, parede celular, espaço intercelular (apoplasto) e camada subcuticular.
+enum PlantLocusType {
+    CellLumen,
+    CellWall,
+    IntercellularSpace,
+    SubCuticularLayer
+}
+
+/// Macroscopic embryophyte organ categories associated with phytolith formation.
+/// @label Plant Organ Type
+/// @label:pt-br Tipo de Órgão Vegetal
+/// @pt-br Enumeração das principais categorias de órgãos de embriófitas onde ocorrem tecidos produtores de fitólitos: folha, colmo, inflorescência, bráctea, fruto, semente e madeira.
+enum PlantOrganType {
+    Leaf,
+    Culm,
+    Inflorescence,
+    Bract,
+    Fruit,
+    Seed,
+    Wood
+}
+
+/// Embryophyte tissue system categories associated with silica deposition.
+/// @label Plant Tissue Type
+/// @label:pt-br Tipo de Tecido Vegetal
+/// @pt-br Enumeração dos principais sistemas teciduais vegetais associados à deposição de sílica: epiderme, bainha vascular, parênquima, esclerênquima e xilema.
+enum PlantTissueType {
+    Epidermis,
+    VascularSheath,
+    Parenchyma,
+    Sclerenchyma,
+    Xylem
+}
+
+/// Embryophyte cell types acting as biological molds for phytolith deposition.
+/// @label Plant Cell Type
+/// @label:pt-br Tipo de Célula Vegetal
+/// @pt-br Enumeração dos principais tipos celulares vegetais que moldam fitólitos: célula curta silicosa, célula longa epidérmica, célula buliforme, tricoma, elemento traqueal, célula estegmata e esclereíde.
+enum PlantCellType {
+    ShortSilicaCell,
+    LongEpidermalCell,
+    BulliformCell,
+    Trichome,
+    TrachearyElement,
+    StegmataCell,
+    SclereidCell
+}
+
+/// Standardized three-dimensional reference shapes for phytoliths according to ICPN 2.0.
+/// @label 3D Shape
+/// @label:pt-br Forma Tridimensional
+/// @pt-br Enumeração das principais formas geométricas tridimensionais de referência utilizadas na descrição morfológica de fitólitos segundo o ICPN 2.0.
+enum Shape3D {
+    Spheroid,
+    Conical,
+    Blocky,
+    Bilobate,
+    Polylobate,
+    Cross,
+    Saddle,
+    Flabellate,
+    Elongate,
+    Polyhedral,
+    Jigsaw
+}
+
+/// Standardized peripheral margin types for phytoliths according to ICPN 2.0.
+/// @label Margin Type
+/// @label:pt-br Tipo de Margem
+/// @pt-br Enumeração dos principais padrões de contorno marginal de fitólitos padronizados pelo código ICPN 2.0: crenado, dendrítico, dentado, inteiro e sinuoso.
+enum MarginType {
+    Crenate,
+    Dendritic,
+    Dentate,
+    Entire,
+    Sinuate
+}
+
+/// Standardized surface texture and ornamentation patterns according to ICPN 2.0.
+/// @label Surface Texture
+/// @label:pt-br Textura Superficial
+/// @pt-br Enumeração dos principais padrões de ornamentação e textura superficial de fitólitos segundo o ICPN 2.0: equinado, facetado, granulado, ornamentado, papilado, psilado (liso) e estriado.
+enum SurfaceTexture {
+    Echinate,
+    Facetate,
+    Granulate,
+    Ornate,
+    Papillar,
+    Psilate,
+    Striate
+}
+
+/// Orientation of a grass silica short cell phytolith (GSSCP) relative to the leaf longitudinal axis.
+/// @label Epidermal Orientation
+/// @label:pt-br Orientação Epidérmica
+/// @pt-br Enumeração da orientação espacial de uma célula curta silicosa de gramínea (GSSCP) em relação ao eixo longitudinal da folha: longitudinal, transversal ou oblíqua.
+enum EpidermalOrientation {
+    Longitudinal,
+    Transverse,
+    Oblique
+}
+
+/// Dominant photosynthetic carbon fixation pathway (C3, C4, or CAM).
+/// @label Photosynthetic Pathway
+/// @label:pt-br Via Fotossintética
+/// @pt-br Enumeração das principais vias fotossintéticas de fixação de CO2 em embriófitas: C3 (climas amenos/úmidos, sem separação espacial ou temporal), C4 (climas quentes e ensolarados, com separação espacial entre mesófilo e bainha vascular) e CAM (climas áridos/secos, com separação temporal e abertura estomática noturna).
+enum PhotosyntheticPathway {
+    C3,
+    C4,
+    CAM
+}
+
+/// Degree of taxonomic exclusivity of a morphotype-to-taxon association.
+/// @label Diagnostic Specificity
+/// @label:pt-br Especificidade Diagnóstica
+/// @pt-br Enumeração do grau de resolução taxonômica de uma associação entre morfotipo e táxon vegetal, variando de espécie-específico até não diagnóstico.
+enum DiagnosticSpecificity {
+    SpeciesSpecific,
+    GenusSpecific,
+    SubfamilySpecific,
+    FamilySpecific,
+    FunctionalGroup,
+    NonDiagnostic
+}
+
+/// Canonical phytolith morphotype names: 12 general morphotypes and 7 GSSCPs from ICPN 2.0,
+/// plus 8 specialized diagnostic morphotypes named following ICPN 2.0 hierarchy
+/// (Taxon -> Anatomy -> Morphology, up to three words).
+/// @label Morphotype Canonical Name
+/// @label:pt-br Nome Canônico do Morfotipo
+/// @pt-br Enumeração dos 27 nomes canônicos de morfotipos contemplados na ontologia: os 12 morfotipos gerais e os 7 GSSCP oficiais do ICPN 2.0, acrescidos de 8 morfotipos diagnósticos especializados nomeados conforme a recomendação do ICPN 2.0 (hierarquia Táxon -> Anatomia -> Morfologia, máximo de três palavras).
+enum MorphotypeCanonicalName {
+    // --- ICPN 2.0 General Morphotypes (12) ---
+    SpheroidPsilate,
+    SpheroidEchinate,
+    SpheroidOrnate,
+    AcuteBulbosus,
+    Blocky,
+    BulliformFlabellate,
+    ElongateEntire,
+    ElongateSinuate,
+    ElongateDentate,
+    ElongateDendritic,
+    Papillate,
+    Tracheary,
+
+    // --- ICPN 2.0 Grass Silica Short Cell Phytoliths — GSSCP (7) ---
+    Bilobate,
+    Polylobate,
+    Cross,
+    Saddle,
+    Rondel,
+    Trapezoid,
+    Crenate,
+
+    // --- Specialized Diagnostic Morphotypes (8 — extension outside the core 19) ---
+    ZeaGlumeRondel,           // WavyTopRondel (glumas de Zea mays)
+    OryzaGlumeBipeaked,       // DoublePeakedGlume (glumas de Oryza sativa)
+    CucurbitaEpicarpSpheroid, // ScallopedSphere (epicarpo de Cucurbita)
+    MusaSeedVolcaniform,      // VolcaniformPhytolith (sementes de Musa)
+    StegmataConicalHat,       // HatShapedPhytolith (estegmatas de Arecaceae/Orchidaceae)
+    DicotEpidermisJigsaw,     // JigsawPhytolith (epiderme foliar sinuosa de eudicotiledôneas)
+    DicotEpidermisPolyhedral, // PolyhedralPhytolith (epiderme foliar poliédrica)
+    SclereidElongateFacetate  // FacetedElongate (esclereídes/madeira facetados)
+}
+
+/// Standardized morphotype codes: official ICPN 2.0 codes for the 19 core morphotypes and
+/// customized 'CUS_' prefixed codes derived from Taxon -> Anatomy -> Morphology initials
+/// for the 8 specialized diagnostic morphotypes.
+/// @label Morphotype ICPN Code
+/// @label:pt-br Código ICPN do Morfotipo
+/// @pt-br Enumeração dos 27 códigos padronizados de morfotipos: os 19 códigos oficiais do ICPN 2.0 e os 8 códigos customizados com prefixo 'CUS_' gerados a partir das iniciais da hierarquia Táxon -> Anatomia -> Morfologia.
+enum MorphotypeICPNCode {
+    // --- ICPN 2.0 General Codes (12) ---
+    SPH_PSI,
+    SPH_ECH,
+    SPH_ORN,
+    ACU_BUL,
+    BLO,
+    BUL_FLA,
+    ELO_ENT,
+    ELO_SIN,
+    ELO_DET,
+    ELO_DEN,
+    PAP,
+    TRA,
+
+    // --- ICPN 2.0 GSSCP Codes (7) ---
+    BIL,
+    POL,
+    CRO,
+    SAD,
+    RON,
+    TRZ,
+    CRE,
+
+    // --- Custom Codes for Specialized Morphotypes (8) ---
+    CUS_ZEA_GLU_RON, // ZeaGlumeRondel (WavyTopRondel)
+    CUS_ORY_GLU_BIP, // OryzaGlumeBipeaked (DoublePeakedGlume)
+    CUS_CUC_EPI_SPH, // CucurbitaEpicarpSpheroid (ScallopedSphere)
+    CUS_MUS_SEE_VOL, // MusaSeedVolcaniform (VolcaniformPhytolith)
+    CUS_STE_CON_HAT, // StegmataConicalHat (HatShapedPhytolith)
+    CUS_DIC_EPI_JIG, // DicotEpidermisJigsaw (JigsawPhytolith)
+    CUS_DIC_EPI_POL, // DicotEpidermisPolyhedral (PolyhedralPhytolith)
+    CUS_SCL_ELO_FAC  // SclereidElongateFacetate (FacetedElongate)
+}
+
+// ============================================================================
+// MODULE A — COMPARATIVE BIOMINERALIZATION, TAXONOMY, AND BIOCHEMISTRY (23 CLASSES)
+// MÓDULO A — BIOMINERALIZAÇÃO COMPARADA, TAXONOMIA E BIOQUÍMICA (23 CLASSES)
+// ============================================================================
+
+/// Complex durative event (UFO-B) representing a physical-chemical process producing a solid
+/// mineral phase from dissolved or molten precursors; serves as the ultimate sortal topping
+/// the mineralization event taxonomy.
+/// @label Mineralization Process
+/// @label:pt-br Processo de Mineralização
+/// @pt-br Evento complexo (UFO-B) que representa o processo físico-químico no qual precursores dissolvidos ou fundidos precipitam formando uma fase mineral sólida; atua como sortal último (ultimate sortal) no topo da taxonomia de processos de mineralização.
+event MineralizationProcess {
+    /// Immutable textual summary describing the mineralization process.
+    /// @label Brief Description
+    /// @label:pt-br Descrição Breve
+    /// @pt-br Descrição textual resumida e imutável do processo de mineralização.
+    briefDescription: const string [0..1]
+}
+
+/// Rigid event subkind representing geological or inorganic formation of solid minerals
+/// without mediation by living organisms.
+/// @label Abiotic Mineralization
+/// @label:pt-br Mineralização Abiótica
+/// @pt-br Subtipo rígido de evento de mineralização correspondente à precipitação geológica ou inorgânica de fases minerais sólidas (como quartzo ou vidro vulcânico) sem mediação de organismos vivos.
+subkind AbioticMineralization specializes MineralizationProcess {
+    /// Immutable name of the resulting abiotic mineral phase (e.g., quartz, volcanic glass, inorganic opal).
+    /// @label Mineral Phase
+    /// @label:pt-br Fase Mineral
+    /// @pt-br Nome da fase mineral inorgânica formada no processo abiótico (por exemplo, quartzo, tefra ou opala inorgânica).
+    mineralPhase: const string [0..1]
+}
+
+/// Rigid event subkind representing mineral formation controlled or induced by living organisms.
+/// @label Biomineralization
+/// @label:pt-br Biomineralização
+/// @pt-br Subtipo rígido de evento de mineralização correspondente ao processo biológico pelo qual organismos vivos controlam ou induzem a precipitação de minerais sólidos em seus tecidos, paredes ou compartimentos celulares.
+subkind Biomineralization specializes MineralizationProcess
+
+/// Complete disjoint partition of mineralization events by abiotic versus biological origin.
+/// @label Mineralization Origin Partition
+/// @label:pt-br Partição por Origem da Mineralização
+/// @pt-br Partição disjunta e completa que divide os eventos de mineralização entre mineralização abiótica e biomineralização.
+disjoint complete genset MineralizationOrigin {
+    general MineralizationProcess
+    specifics AbioticMineralization, Biomineralization
+}
+
+/// Sub-event of biosilicification representing cellular or root uptake and transmembrane
+/// transport of silicon in the form of dissolved monosilicic acid.
+/// @label Silicon Uptake
+/// @label:pt-br Absorção de Silício
+/// @pt-br Subevento estrutural da biossilicificação correspondente à captação e ao transporte transmembrana de silício na forma solúvel de ácido monossilícico, podendo ocorrer de forma passiva ou mediada por proteínas transportadoras de silício.
+event SiliconUptake
+
+/// Sub-event of biosilicification representing polymerization and solidification of supersaturated
+/// monosilicic acid into hydrated amorphous silica (biogenic opal-A).
+/// @label Silica Polymerization
+/// @label:pt-br Polimerização de Sílica
+/// @pt-br Subevento estrutural da biossilicificação no qual o ácido monossilícico concentrado em um compartimento celular ou anatômico polimeriza-se e solidifica-se em sílica amorfa hidratada (opala-A biogênica), originando a estrutura silicosa final.
+event SilicaPolymerization
+
+/// Rigid event subkind representing the complex biological process of hydrated amorphous silica
+/// (biogenic opal-A) formation from dissolved monosilicic acid, structurally decomposed into
+/// silicon uptake and silica polymerization sub-events.
+/// @label Biosilicification
+/// @label:pt-br Biossilicificação
+/// @pt-br Subtipo rígido de biomineralização representando o processo complexo no qual organismos consomem ácido monossilícico dissolvido e polimerizam sílica amorfa hidratada (opala-A biogênica), decomposto estruturalmente nas etapas de absorção de silício e polimerização de sílica.
+subkind Biosilicification specializes Biomineralization {
+    /// Structural parthood linking a biosilicification process to its silicon uptake sub-event(s).
+    /// @label has uptake stage
+    /// @label:pt-br possui etapa de absorção
+    /// @pt-br Relação parte-todo estrutural que decompõe o evento complexo de biossilicificação em sua(s) etapa(s) de absorção e transporte de silício.
+    @structural (const) [1] <>-- hasUptakeStage -- [1..*] (const) SiliconUptake
+
+    /// Structural parthood linking a biosilicification process to its silica polymerization sub-event(s).
+    /// @label has polymerization stage
+    /// @label:pt-br possui etapa de polimerização
+    /// @pt-br Relação parte-todo estrutural que decompõe o evento complexo de biossilicificação em sua(s) etapa(s) de polimerização e deposição de sílica.
+    @structural (const) [1] <>-- hasPolymerizationStage -- [1..*] (const) SilicaPolymerization
+}
+
+/// Rigid event subkind representing biomineralization of non-siliceous minerals such as
+/// calcium oxalate, calcium carbonate, or phosphates.
+/// @label Non-Siliceous Biomineralization
+/// @label:pt-br Biomineralização Não Siliciosa
+/// @pt-br Subtipo rígido de biomineralização que precipita minerais não silicosos, como cristais de oxalato de cálcio, cistólitos de carbonato de cálcio ou fosfatos biogênicos.
+subkind NonSiliceousBiomineralization specializes Biomineralization
+
+/// Complete disjoint partition of biomineralization events by siliceous versus non-siliceous chemistry.
+/// @label Biomineralization Chemical Type Partition
+/// @label:pt-br Partição por Natureza Química da Biomineralização
+/// @pt-br Partição disjunta e completa que separa a biomineralização em biossilicificação e biomineralização não siliciosa.
+disjoint complete genset BiomineralizationChemicalType {
+    general Biomineralization
+    specifics Biosilicification, NonSiliceousBiomineralization
+}
+
+/// Dissolved monosilicic acid (H4SiO4), the universal bioavailable silicon precursor of biosilicification.
+/// @label Monosilicic Acid
+/// @label:pt-br Ácido Monossilícico
+/// @pt-br Porção de ácido monossilícico dissolvido (H4SiO4), molécula eletricamente neutra em pH fisiológico que atua como precursor químico universal da biossilicificação.
+quantity MonosilicicAcid {
+    /// Chemical formula representing monosilicic acid (H4SiO4 or Si(OH)4).
+    /// @label Chemical Formula
+    /// @label:pt-br Fórmula Química
+    /// @pt-br Fórmula química imutável do precursor (tipicamente H4SiO4 ou Si(OH)4).
+    chemicalFormula: const string [1]
+
+    /// Dissolved concentration in millimolar (mM); polymerization typically initiates above ~2 mM at 25 C.
+    /// @label Concentration (mM)
+    /// @label:pt-br Concentração (mM)
+    /// @pt-br Concentração dissolvida em milimolar (mM), sendo cerca de 2 mM a 25 °C o limite típico de solubilidade para polimerização.
+    concentrationMm: number [0..1]
+}
+
+/// Any living biological organism across the domains of life (Bacteria, Archaea, and Eukarya).
+/// @label Organism
+/// @label:pt-br Organismo
+/// @pt-br Categoria geral de complexos funcionais que engloba todos os seres vivos nos grandes domínios da vida (Bacteria, Archaea e Eukarya), servindo de topo da hierarquia taxonômica da ontologia.
+category Organism of functional-complexes {
+    /// Scientific name of the organism or taxon instance (e.g., Zea mays, Thalassiosira pseudonana).
+    /// @label Scientific Name
+    /// @label:pt-br Nome Científico
+    /// @pt-br Nome científico da espécie ou táxon representado pela instância do organismo.
+    scientificName: string [0..1]
+}
+
+/// Eukaryotic organism (Domain Eukarya) characterized by a membrane-bound nucleus and organelles (Judd et al., 2002).
+/// @label Eukaryote
+/// @label:pt-br Eucarioto
+/// @pt-br Categoria de organismos pertencentes ao domínio Eukarya, caracterizados por célula eucariótica com núcleo delimitado por membrana e organelas, abrangendo todas as linhagens produtoras de estruturas de biossílica mapeadas nesta ontologia.
+category Eukaryote of functional-complexes specializes Organism
+
+/// Green plant clade (Viridiplantae) characterized by chlorophyll b, starch storage, stellate flagellar structure, and chloroplast-to-nucleus gene transfer;
+/// comprises green algae (Chlorophyta) and Streptophyta (Judd et al., 2002).
+/// @label Viridiplantae (Green Plants)
+/// @label:pt-br Viridiplantae (Plantas Verdes)
+/// @pt-br Clado das plantas verdes (Viridiplantae), definido pela presença de clorofila b, armazenamento de amido, estrutura flagelar estrelada e transferência de genes do cloroplasto para o genoma nuclear; inclui tanto algas verdes (Chlorophyta) quanto Streptophyta, razão pela qual o foco dos fitólitos restringe-se apenas ao seu subgrupo interno das embriófitas.
+category Viridiplantae of functional-complexes specializes Eukaryote
+
+/// Streptophyte clade within Viridiplantae defined by a multilayered flagellar and cytoskeletal structure, comprising charophyte green algae and land plants (Embryophyta) (Judd et al., 2002).
+/// @label Streptophyta
+/// @label:pt-br Streptophyta
+/// @pt-br Clado contido em Viridiplantae definido pela estrutura do flagelo e citoesqueleto com muitas camadas, reunindo as algas carófitas (nas quais emergem sucessivamente crescimento filamentoso, fragmoplasto, crescimento apical, oogamia e plasmodesmos) e as embriófitas (foco central do domínio de fitólitos).
+category Streptophyta of functional-complexes specializes Viridiplantae
+
+/// Siliceous sponge belonging to Kingdom Animalia, Phylum Porifera, producing siliceous spicules.
+/// @label Siliceous Sponge (Porifera)
+/// @label:pt-br Esponja Silicosa (Porifera)
+/// @pt-br Organismo multicelular do Reino Animalia, Filo Porifera, capaz de realizar biossilicificação em silicassomos mediados por silicateínas e silintafinas para formar espículas silicosas.
+kind SiliceousSponge specializes Eukaryote
+
+/// Unicellular siliceous microalga belonging to SAR / Stramenopiles / Phylum Bacillariophyta, producing frustules.
+/// @label Diatom (Bacillariophyta)
+/// @label:pt-br Diatomácea (Bacillariophyta)
+/// @pt-br Microalga eucariótica unicelular do supergrupo SAR (Stramenopiles, Filo Bacillariophyta) que realiza biossilicificação em SDVs utilizando transportadores SITs, silafinas, silacidinas, cingulinas e poliaminas para formar frústulas.
+kind Diatom specializes Eukaryote
+
+/// Flagellated siliceous microalga belonging to SAR / Stramenopiles / Class Dictyochophyceae, producing internal tubular skeletons.
+/// @label Silicoflagellate (Dictyochophyceae)
+/// @label:pt-br Silicoflagelado (Dictyochophyceae)
+/// @pt-br Microalga flagelada marinha do supergrupo SAR (Stramenopiles, Classe Dictyochophyceae) que sintetiza esqueletos internos tubulares de sílica em SDVs com participação de transportadores SITs, poliaminas e proteínas precipitadoras.
+kind Silicoflagellate specializes Eukaryote
+
+/// Unicellular marine protist belonging to SAR / Rhizaria / Phylum Radiozoa, producing cellular siliceous endoskeletons.
+/// @label Radiolarian (Radiozoa)
+/// @label:pt-br Radiolário (Radiozoa)
+/// @pt-br Eucarioto unicelular marinho (protista) do supergrupo SAR (Rhizaria, Filo Radiozoa) que constrói endoesqueletos celulares silicosos em SDVs com transportadores SIT-L e proteínas precipitadoras ainda pouco caracterizadas devido à dificuldade de cultivo em laboratório.
+kind Radiolarian specializes Eukaryote
+
+/// Open disjoint partition of major eukaryotic lineages relevant to biosilicification
+/// (intentionally incomplete to accommodate Fungi, Rhodophyta, Glaucophyta, and other eukaryotes).
+/// @label Eukaryote Lineage Partition
+/// @label:pt-br Partição de Linhagens de Eucariotos
+/// @pt-br Partição disjunta (e aberta/incompleta, pois exclui outros grupos eucariotos como fungos e algas vermelhas) separando Viridiplantae e os quatro grupos comparativos produtores de estruturas de biossílica.
+disjoint genset EukaryoteLineage {
+    general Eukaryote
+    specifics Viridiplantae, SiliceousSponge, Diatom, Silicoflagellate, Radiolarian
+}
+
+/// Solid hydrated amorphous silica structure produced as the material output of biosilicification.
+/// @label Biogenic Silica Structure
+/// @label:pt-br Estrutura de Sílica Biogênica
+/// @pt-br Corpo sólido composto por sílica amorfa hidratada (opala-A biogênica) produzido por um processo de biossilicificação, englobando fitólitos, espículas, frústulas e esqueletos silicosos.
+kind BiogenicSilicaStructure {
+    /// Category of biogenic silica structure formed (phytolith, spicule, frustule, or skeleton).
+    /// @label Structure Type
+    /// @label:pt-br Tipo de Estrutura
+    /// @pt-br Tipo morfoestrutural da estrutura de biossílica produzida.
+    structureType: BiogenicStructureType [1]
+
+    /// True when the amorphous opal-A structure exhibits dark optical isotropy under cross-polarized light.
+    /// @label Optically Isotropic
+    /// @label:pt-br Opticamente Isotrópico
+    /// @pt-br Indica se a estrutura apresenta isotropia óptica (extinção escura sob luz polarizada cruzada), característica da sílica amorfa que a diferencia do quartzo cristalino.
+    isOpticallyIsotropic: boolean [0..1]
+}
+
+/// Cellular or anatomical micro-compartment hosting silica polymerization during biosilicification.
+/// @label Silicification Compartment
+/// @label:pt-br Compartimento de Silicificação
+/// @pt-br Compartimento celular, organelar ou anatômico no qual ocorre a polimerização e solidificação da opala-A biogênica (lócus vegetal, SDV ou silicassomo).
+kind SilicificationCompartment {
+    /// Type of cellular or anatomical compartment hosting silica deposition.
+    /// @label Compartment Type
+    /// @label:pt-br Tipo de Compartimento
+    /// @pt-br Categoria do compartimento onde ocorre a biossilicificação.
+    compartmentType: CompartmentType [1]
+}
+
+/// Organic biochemical agent mediating transmembrane silicon transport or silica precipitation.
+/// @label Silicification Agent
+/// @label:pt-br Agente de Silicificação
+/// @pt-br Categoria geral de complexos funcionais bioquímicos orgânicos que participam da absorção/transporte de silício (como ácido monossilícico) ou da nucleação, catálise e molde da precipitação de sílica.
+category SilicificationAgent of functional-complexes {
+    /// Canonical biochemical name of the agent (e.g., Lsi1, Lsi2, Siliplant1, Silicatein, Silaffin, LCPA).
+    /// @label Agent Name
+    /// @label:pt-br Nome do Agente
+    /// @pt-br Nome bioquímico consagrado do agente molecular (por exemplo, Lsi1, Lsi2, Siliplant1, Silicatein, Silaffin ou LCPA).
+    agentName: string [1]
+
+    /// Concise summary of the biochemical role of the agent.
+    /// @label Brief Description
+    /// @label:pt-br Descrição Breve
+    /// @pt-br Descrição sucinta da função bioquímica desempenhada pelo agente na biossilicificação.
+    briefDescription: string [0..1]
+}
+
+/// Protein or enzyme mediating silicon transport or biogenic silica polymerization.
+/// @label Proteic Mediator
+/// @label:pt-br Mediador Proteico
+/// @pt-br Agente de natureza proteica (proteína transportadora, enzima ou proteína estrutural) envolvido na biossilicificação.
+kind ProteicMediator specializes SilicificationAgent
+
+/// Non-protein organic polymer modulating silica deposition (e.g., long-chain polyamines LCPAs, callose, hemicellulose).
+/// @label Non-Proteic Mediator
+/// @label:pt-br Mediador Não Proteico
+/// @pt-br Polímero orgânico de natureza não proteica que atua como modulador ou molde da deposição de sílica, como poliaminas de cadeia longa (LCPAs) em microalgas e polissacarídeos parietais (calose, hemicelulose) em embriófitas.
+kind NonProteicMediator specializes SilicificationAgent
+
+/// Complete disjoint partition of silicification agents by proteic versus non-proteic biochemical nature.
+/// @label Silicification Agent Kind Partition
+/// @label:pt-br Partição por Natureza do Agente de Silicificação
+/// @pt-br Partição disjunta e completa que divide os agentes bioquímicos da silicificação em mediadores proteicos e mediadores não proteicos.
+disjoint complete genset SilicificationAgentKind {
+    general SilicificationAgent
+    specifics ProteicMediator, NonProteicMediator
+}
+
+/// Transmembrane protein mediating uptake, efflux, or transport of silicon as dissolved monosilicic acid
+/// (e.g., Lsi1, Lsi2, Lsi6 in embryophytes; SIT and SIT-L in diatoms, silicoflagellates, and radiolarians).
+/// @label Silicon Transporter Protein
+/// @label:pt-br Proteína Transportadora de Silício
+/// @pt-br Proteína transmembrana responsável pela absorção e transporte de silício na forma solúvel de ácido monossilícico através de membranas celulares (ex.: Lsi1, Lsi2, Lsi6, SIT e SIT-L).
+subkind SiliconTransporterProtein specializes ProteicMediator
+
+/// Catalytic, nucleating, or structural templating protein driving amorphous silica precipitation
+/// (e.g., Siliplant1/Slp1, Silicatein, Silintaphin, Silaffin, Silacidin, Cingulin).
+/// @label Silica Precipitation Protein
+/// @label:pt-br Proteína Precipitadora de Sílica
+/// @pt-br Proteína enzimática, nucleadora ou de molde estrutural que catalisa ou direciona a polimerização e precipitação da sílica amorfa a partir do ácido monossilícico (ex.: Siliplant1/Slp1, Silicatein, Silintaphin, Silaffin, Silacidin e Cingulin).
+subkind SilicaPrecipitationProtein specializes ProteicMediator
+
+/// Complete disjoint partition of proteic mediators by silicon transport versus silica precipitation function.
+/// @label Proteic Mediator Function Partition
+/// @label:pt-br Partição por Função do Mediador Proteico
+/// @pt-br Partição disjunta e completa que separa os mediadores proteicos em proteínas transportadoras de silício e proteínas precipitadoras de sílica.
+disjoint complete genset ProteicMediatorKind {
+    general ProteicMediator
+    specifics SiliconTransporterProtein, SilicaPrecipitationProtein
+}
+
+// --- Causal Ordering, Participations & Creation (Module A) ---
+
+/// Historical dependence expressing that silica polymerization depends on prior silicon uptake.
+/// @label depends on uptake
+/// @label:pt-br depende da absorção
+/// @pt-br Dependência histórica (causal/temporal) indicando que a polimerização da sílica só ocorre mediante a absorção prévia de silício como ácido monossilícico.
+@historicalDependence relation SilicaPolymerization (const) [0..*] -- dependsOnUptake -- [1..*] (const) SiliconUptake
+
+/// Links any living organism to a biomineralization event it performs.
+/// @label performs
+/// @label:pt-br realiza
+/// @pt-br Relação de participação que vincula um organismo vivo ao evento de biomineralização que ele executa.
+@participation relation Organism (const) [1] -- performs -- [0..*] (addOnly) Biomineralization
+
+/// Links a eukaryotic organism (Embryophyta, SiliceousSponge, Diatom, Silicoflagellate, or Radiolarian)
+/// specifically to a biosilicification event it performs.
+/// @label performs biosilicification
+/// @label:pt-br realiza biossilicificação
+/// @pt-br Relação de participação que conecta um eucarioto (embriófitas, esponjas, diatomáceas, silicoflagelados e radiolários) ao evento de biossilicificação que ele realiza.
+@participation relation Eukaryote (const) [1] -- performsBiosilicification -- [0..*] (addOnly) Biosilicification
+
+/// Links dissolved monosilicic acid consumed as chemical precursor in a biosilicification event.
+/// @label consumed in biosilicification
+/// @label:pt-br consumido na biossilicificação
+/// @pt-br Relação de participação material que liga o ácido monossilícico consumido como substrato ao processo de biossilicificação.
+@participation relation MonosilicicAcid (const) [1..*] -- consumedInBiosilicification -- [0..*] (addOnly) Biosilicification
+
+/// Links a silicon transporter protein mediating transmembrane silicon uptake (e.g., Lsi1, Lsi2, SIT, SIT-L).
+/// @label mediates uptake
+/// @label:pt-br medeia absorção
+/// @pt-br Relação de participação que vincula uma proteína transportadora de silício à etapa de absorção de silício que ela medeia.
+@participation relation SiliconTransporterProtein (const) [0..*] -- mediatesUptake -- [0..*] (addOnly) SiliconUptake
+
+/// Links a silica precipitation protein catalyzing or templating amorphous silica polymerization.
+/// @label catalyzes polymerization
+/// @label:pt-br catalisa polimerização
+/// @pt-br Relação de participação que vincula uma proteína precipitadora de sílica (ex.: Siliplant1, Silicatein, Silaffin) à etapa de polimerização que ela catalisa ou molda.
+@participation relation SilicaPrecipitationProtein (const) [0..*] -- catalyzesPolymerization -- [0..*] (addOnly) SilicaPolymerization
+
+/// Links a non-proteic organic mediator modulating silica polymerization (e.g., LCPAs, callose).
+/// @label modulates polymerization
+/// @label:pt-br modula polimerização
+/// @pt-br Relação de participação que vincula um mediador orgânico não proteico (poliaminas LCPAs ou polissacarídeos parietais) à etapa de polimerização que ele modula.
+@participation relation NonProteicMediator (const) [0..*] -- modulatesPolymerization -- [0..*] (addOnly) SilicaPolymerization
+
+/// Links a cellular or anatomical compartment hosting silica polymerization.
+/// @label hosts polymerization
+/// @label:pt-br hospeda polimerização
+/// @pt-br Relação de participação espacial que liga o compartimento celular ou anatômico à etapa de polimerização de sílica que ocorre em seu interior.
+@participation relation SilicificationCompartment (const) [1..*] -- hostsPolymerization -- [0..*] (addOnly) SilicaPolymerization
+
+/// Creation relation linking a biogenic silica structure (functional-complex) to the silica
+/// polymerization sub-event (event) that brings it into existence.
+/// @label created in
+/// @label:pt-br criado em
+/// @pt-br Relação de criação (Endurante -> Evento) que conecta uma estrutura sólida de sílica biogênica ao sub-evento de polimerização de sílica que a trouxe à existência.
+@creation relation BiogenicSilicaStructure (const) [1..*] -- createdIn -- [1] (const) SilicaPolymerization
+
+// ============================================================================
+// MODULE B — EMBRYOPHYTE ANATOMY, SILICIFICATION LOCI, AND ADAPTIVE FUNCTIONS (10 CLASSES)
+// MÓDULO B — ANATOMIA DE EMBRIÓFITAS, SÍTIOS DE SILICIFICAÇÃO E FUNÇÕES ADAPTATIVAS (10 CLASSES)
+// ============================================================================
+
+/// Land plant belonging to clade Embryophyta (within Streptophyta / Viridiplantae), characterized by
+/// multicellular sporophyte, embryo, gametangia, sporangium, and cuticle (Judd et al., 2002);
+/// primary biological producer of phytoliths.
+/// @label Embryophyta (Land Plant)
+/// @label:pt-br Embriófita (Planta Terrestre)
+/// @pt-br Planta terrestre pertencente ao clado Embryophyta (subgrupo de Streptophyta em Viridiplantae), caracterizada por esporófito multicelular, embrião, gametângios, esporângio e cutícula; constitui o grupo produtor de fitólitos que é foco central desta ontologia.
+kind Embryophyta specializes Streptophyta {
+    /// Physiological silicon accumulation strategy of the embryophyte (active, intermediate, or low excluder).
+    /// @label Accumulation Strategy
+    /// @label:pt-br Estratégia de Acúmulo
+    /// @pt-br Estratégia fisiológica de acúmulo de silício exibida pela embriófita (acumulador ativo, intermediário passivo ou baixo excludente).
+    accumulationStrategy: SiliconAccumulationStrategy [0..1]
+
+    /// Dry-mass silicon percentage measured in aerial plant tissues (% Si by dry weight).
+    /// @label Silicon Dry Mass (%)
+    /// @label:pt-br Teor de Silício na Massa Seca (%)
+    /// @pt-br Percentual de silício na massa seca dos tecidos aéreos da embriófita.
+    siliconDryMassPercent: number [0..1]
+}
+
+/// Macroscopic organ of an embryophyte (leaf, culm, inflorescence, bract, fruit, seed, or wood)
+/// existentially dependent on the plant organism.
+/// @label Plant Organ
+/// @label:pt-br Órgão Vegetal
+/// @pt-br Órgão macroscópico componente de uma embriófita (folha, colmo, inflorescência, bráctea, fruto, semente ou madeira) onde ocorrem tecidos passíveis de silicificação.
+kind PlantOrgan {
+    /// Standardized organ category.
+    /// @label Organ Type
+    /// @label:pt-br Tipo de Órgão
+    /// @pt-br Categoria morfológica do órgão vegetal.
+    organType: PlantOrganType [1]
+}
+
+/// Functional plant tissue system composing a plant organ (epidermis, vascular sheath, parenchyma,
+/// sclerenchyma, or xylem).
+/// @label Plant Tissue
+/// @label:pt-br Tecido Vegetal
+/// @pt-br Sistema tecidual componente de um órgão de embriófita (epiderme, bainha vascular, parênquima, esclerênquima ou xilema) no qual se organizam as células silicificadas.
+kind PlantTissue {
+    /// Standardized tissue system category.
+    /// @label Tissue Type
+    /// @label:pt-br Tipo de Tecido
+    /// @pt-br Categoria histológica do tecido vegetal.
+    tissueType: PlantTissueType [1]
+}
+
+/// Individual plant cell composing a plant tissue and serving as a biological mold for phytolith formation.
+/// @label Plant Cell
+/// @label:pt-br Célula Vegetal
+/// @pt-br Unidade celular componente de um tecido vegetal que serve de molde anatômico ou sítio fisiológico para a deposição de um fitólito.
+kind PlantCell {
+    /// Standardized plant cell category.
+    /// @label Cell Type
+    /// @label:pt-br Tipo de Célula
+    /// @pt-br Categoria citológica da célula vegetal produtora.
+    cellType: PlantCellType [1]
+}
+
+/// Subcellular anatomical locus of silica deposition within embryophyte tissues
+/// (cell lumen, cell wall, intercellular space, or sub-cuticular layer).
+/// @label Plant Silicification Locus
+/// @label:pt-br Lócus Vegetal de Silicificação
+/// @pt-br Especialização de compartimento de silicificação correspondente ao sítio subcelular específico onde a sílica precipita na embriófita (lúmen celular, parede celular, espaço intercelular ou camada subcuticular).
+subkind PlantSilicificationLocus specializes SilicificationCompartment {
+    /// Subcellular deposition locus category.
+    /// @label Locus Type
+    /// @label:pt-br Tipo de Lócus
+    /// @pt-br Tipo do sítio subcelular de deposição de sílica no tecido vegetal.
+    locusType: PlantLocusType [1]
+}
+
+/// Adaptive biological disposition (intrinsic mode) conferred by biosilicification upon a living
+/// embryophyte; serves as the ultimate sortal topping the adaptive function hierarchy.
+/// @label Adaptive Function
+/// @label:pt-br Função Adaptativa
+/// @pt-br Disposição biológica adaptativa (modo intrínseco) inerente a uma embriófita viva resultante da incorporação de sílica em seus tecidos; atua como sortal último da hierarquia de funções adaptativas.
+intrinsicMode AdaptiveFunction {
+    /// Detailed explanation of the adaptive benefit conferred to the plant.
+    /// @label Brief Description
+    /// @label:pt-br Descrição Breve
+    /// @pt-br Descrição detalhada do benefício adaptativo conferido pela silicificação à planta viva.
+    briefDescription: string [0..1]
+
+    /// Inherence relation characterizing a living embryophyte with an adaptive function.
+    /// @label characterizes embryophyte
+    /// @label:pt-br caracteriza embriófita
+    /// @pt-br Relação de caracterização (inerência) que vincula a disposição adaptativa à embriófita viva portadora.
+    @characterization [0..*] -- [1] (const) Embryophyta
+}
+
+/// Rigid intrinsic-mode subkind: mechanical rigidity of culms and leaf blades improving light
+/// interception and preventing lodging.
+/// @label Mechanical Support
+/// @label:pt-br Suporte Mecânico
+/// @pt-br Subtipo rígido de função adaptativa pela qual a silicificação aumenta a rigidez estrutural de colmos e folhas, reduzindo o acamamento e otimizando a arquitetura de captação luminosa.
+subkind MechanicalSupport specializes AdaptiveFunction
+
+/// Rigid intrinsic-mode subkind: tissue abrasiveness deterring insect and mammalian herbivores
+/// (co-evolved with mammalian hypsodonty).
+/// @label Anti-Herbivory Defense
+/// @label:pt-br Defesa contra Herbivoria
+/// @pt-br Subtipo rígido de função adaptativa conferida pela abrasividade dos fitólitos, desgastando o aparelho bucal de insetos e o esmalte dentário de mamíferos herbívoros.
+subkind AntiHerbivoryDefense specializes AdaptiveFunction
+
+/// Rigid intrinsic-mode subkind: physical silicified barrier restricting penetration by fungal
+/// hyphae and microbial pathogens.
+/// @label Pathogen Barrier
+/// @label:pt-br Barreira contra Patógenos
+/// @pt-br Subtipo rígido de função adaptativa de proteção física na qual camadas e corpos silicosos dificultam a penetração de hifas fúngicas e outros microrganismos patogênicos.
+subkind PathogenBarrier specializes AdaptiveFunction
+
+/// Rigid intrinsic-mode subkind: mitigation of drought transpiration loss, aluminum/heavy-metal
+/// toxicity, salinity, and UV stress.
+/// @label Abiotic Stress Mitigation
+/// @label:pt-br Mitigação de Estresses Abióticos
+/// @pt-br Subtipo rígido de função adaptativa que reduz a perda de água por transpiração cuticular sob seca e atenua a toxicidade de alumínio, manganês, metais pesados, salinidade e radiação UV.
+subkind AbioticStressMitigation specializes AdaptiveFunction
+
+/// Disjoint partition of adaptive functions conferred by silicification upon living embryophytes.
+/// @label Adaptive Function Kind Partition
+/// @label:pt-br Partição de Tipos de Função Adaptativa
+/// @pt-br Partição disjunta que organiza as principais funções adaptativas da silicificação vegetal em suporte mecânico, defesa contra herbivoria, barreira contra patógenos e mitigação de estresses abióticos.
+disjoint genset AdaptiveFunctionKind {
+    general AdaptiveFunction
+    specifics MechanicalSupport, AntiHerbivoryDefense, PathogenBarrier, AbioticStressMitigation
+}
+
+/// Strong part-whole composition linking an embryophyte to its constituent organs.
+/// @label has organ
+/// @label:pt-br possui órgão
+/// @pt-br Relação de composição forte parte-todo que liga uma embriófita aos seus órgãos constituintes.
+@componenthood relation Embryophyta (const) [1] <>-- hasOrgan -- [1..*] PlantOrgan
+
+/// Strong part-whole composition linking a plant organ to its constituent tissues.
+/// @label composed of tissue
+/// @label:pt-br composto por tecido
+/// @pt-br Relação de composição forte parte-todo que liga um órgão vegetal aos seus sistemas teciduais constituintes.
+@componenthood relation PlantOrgan (const) [1] <>-- composedOfTissue -- [1..*] PlantTissue
+
+/// Strong part-whole composition linking a plant tissue to its constituent cells.
+/// @label composed of cell
+/// @label:pt-br composto por célula
+/// @pt-br Relação de composição forte parte-todo que liga um tecido vegetal às suas células constituintes.
+@componenthood relation PlantTissue (const) [1] <>-- composedOfCell -- [1..*] PlantCell
+
+// ============================================================================
+// MODULE C — MORPHOLOGY (ICPN 2.0) AND TAXONOMY (8 CLASSES)
+// MÓDULO C — MORFOLOGIA (ICPN 2.0) E TAXONOMIA (8 CLASSES)
+// ============================================================================
+
+/// Microscopic hydrated amorphous silica body (silicophytolith) formed within or between cells
+/// of an embryophyte (Piperno, 2006; ICPT, 2019).
+/// @label Phytolith
+/// @label:pt-br Fitólito
+/// @pt-br Corpo microscópico de sílica amorfa hidratada (silicofitólito) formado no interior ou entre as células de uma embriófita, constituindo uma réplica mineral da arquitetura celular vegetal.
+subkind Phytolith specializes BiogenicSilicaStructure {
+    /// Three-dimensional geometric reference shape (ICPN 2.0).
+    /// @label 3D Shape
+    /// @label:pt-br Forma 3D
+    /// @pt-br Forma geométrica tridimensional de referência do fitólito.
+    shape3D: Shape3D [0..1]
+
+    /// Peripheral margin pattern (ICPN 2.0).
+    /// @label Margin Type
+    /// @label:pt-br Tipo de Margem
+    /// @pt-br Tipo de contorno marginal do fitólito segundo o ICPN 2.0.
+    marginType: MarginType [0..1]
+
+    /// Surface ornamentation or texture pattern (ICPN 2.0).
+    /// @label Surface Texture
+    /// @label:pt-br Textura Superficial
+    /// @pt-br Padrão de ornamentação ou textura superficial segundo o ICPN 2.0.
+    surfaceTexture: SurfaceTexture [0..1]
+
+    /// Maximum linear length measured in micrometers (um).
+    /// @label Length (um)
+    /// @label:pt-br Comprimento (µm)
+    /// @pt-br Comprimento linear máximo do fitólito medido em micrômetros (µm).
+    lengthUm: number [0..1]
+
+    /// Maximum linear width measured in micrometers (um).
+    /// @label Width (um)
+    /// @label:pt-br Largura (µm)
+    /// @pt-br Largura linear máxima do fitólito medida em micrômetros (µm).
+    widthUm: number [0..1]
+}
+
+/// Phytolith belonging to the 12 general morphotypes standardized by ICPN 2.0.
+/// @label General Morphotype Phytolith
+/// @label:pt-br Fitólito de Morfotipo Geral
+/// @pt-br Fitólito pertencente ao grupo dos 12 morfotipos gerais padronizados pelo código ICPN 2.0 (esferoides, agudo bulboso, em bloco, buliforme flabelado, alongados, papilado e traqueal).
+subkind GeneralMorphotypePhytolith specializes Phytolith
+
+/// Grass silica short cell phytolith (7 GSSCP morphotypes standardized by ICPN 2.0),
+/// requiring epidermal orientation relative to the leaf axis for formal diagnosis.
+/// @label Grass Silica Short Cell Phytolith (GSSCP)
+/// @label:pt-br Fitólito de Célula Curta Silicosa de Gramínea (GSSCP)
+/// @pt-br Fitólito pertencente ao grupo das 7 células curtas silicosas de gramíneas (Poaceae) padronizadas pelo ICPN 2.0 (Bilobate, Polylobate, Cross, Saddle, Rondel, Trapezoid e Crenate), cuja diagnose exige o registro da orientação epidérmica.
+subkind GSSCPPhytolith specializes Phytolith {
+    /// Orientation of the short silica cell relative to the longitudinal axis of the grass leaf.
+    /// @label Epidermal Orientation
+    /// @label:pt-br Orientação Epidérmica
+    /// @pt-br Orientação da célula curta silicosa em relação ao eixo longitudinal da folha de gramínea.
+    epidermalOrientation: EpidermalOrientation [1]
+}
+
+/// Specialized diagnostic phytolith outside the core 19 ICPN 2.0 morphotypes, named following
+/// ICPN 2.0 hierarchy (Taxon -> Anatomy -> Morphology) with customized 'CUS_' codes.
+/// @label Specialized Diagnostic Phytolith
+/// @label:pt-br Fitólito Diagnóstico Especializado
+/// @pt-br Fitólito pertencente a morfotipos altamente diagnósticos fora do núcleo básico dos 19 do ICPN 2.0 (ex.: glumas de milho e arroz, epicarpo de abóbora, sementes de bananeira e epidermes de dicotiledôneas), codificados com o prefixo customizado 'CUS_'.
+subkind SpecializedDiagnosticPhytolith specializes Phytolith
+
+/// Complete disjoint partition of phytoliths into ICPN 2.0 general, GSSCP, and specialized diagnostic groups.
+/// @label Phytolith Morphotype Group Partition
+/// @label:pt-br Partição por Grupo Morfotípico de Fitólito
+/// @pt-br Partição disjunta e completa que classifica os fitólitos em morfotipos gerais (ICPN 2.0), células curtas silicosas de gramíneas (GSSCP) e morfotipos diagnósticos especializados.
+disjoint complete genset PhytolithMorphotypeGroup {
+    general Phytolith
+    specifics GeneralMorphotypePhytolith, GSSCPPhytolith, SpecializedDiagnosticPhytolith
+}
+
+/// Catalog entry representing a standardized phytolith morphotype in ICPN 2.0 and its 'CUS_' extension.
+/// @label Morphotype Concept
+/// @label:pt-br Conceito de Morfotipo
+/// @pt-br Registro catalográfico de um morfotipo padronizado segundo o ICPN 2.0 (ou sua extensão customizada 'CUS_'), reunindo código, nome canônico e indicação de valor diagnóstico.
+kind MorphotypeConcept {
+    /// Standardized ICPN 2.0 or 'CUS_' morphotype code.
+    /// @label ICPN Code
+    /// @label:pt-br Código ICPN
+    /// @pt-br Código padronizado do morfotipo (oficial do ICPN 2.0 ou customizado com prefixo 'CUS_').
+    icpnCode: MorphotypeICPNCode [1]
+
+    /// Standardized canonical morphotype name.
+    /// @label Canonical Name
+    /// @label:pt-br Nome Canônico
+    /// @pt-br Nome canônico padronizado do morfotipo segundo a hierarquia do ICPN 2.0.
+    canonicalName: MorphotypeCanonicalName [1]
+
+    /// True when the morphotype carries diagnostic value for taxonomic or ecological interpretation.
+    /// @label Is Diagnostic
+    /// @label:pt-br É Diagnóstico
+    /// @pt-br Indica se o morfotipo possui valor diagnóstico para interpretações taxonômicas ou ecológicas.
+    isDiagnostic: boolean [1]
+}
+
+/// Catalog entry representing a botanical taxon lineage and its dominant photosynthetic pathway.
+/// @label Taxon Concept
+/// @label:pt-br Conceito de Táxon
+/// @pt-br Registro catalográfico de uma linhagem botânica de embriófitas (Família, Subfamília, Gênero ou Espécie) e de sua via fotossintética predominante (C3, C4 ou CAM).
+kind TaxonConcept {
+    /// Accepted botanical scientific name (e.g., Poaceae, Panicoideae, Zea mays).
+    /// @label Scientific Name
+    /// @label:pt-br Nome Científico
+    /// @pt-br Nome científico botânico aceito do táxon (por exemplo, Poaceae, Panicoideae ou Zea mays).
+    scientificName: string [1]
+
+    /// Taxonomic rank of the botanical entry (e.g., Family, Subfamily, Genus, Species).
+    /// @label Taxonomic Rank
+    /// @label:pt-br Categoria Taxonômica
+    /// @pt-br Nível hierárquico do táxon registrado (Família, Subfamília, Gênero ou Espécie).
+    taxonomicRank: string [1]
+
+    /// Dominant carbon fixation pathway (C3, C4, or CAM) associated with the taxon.
+    /// @label Photosynthetic Pathway
+    /// @label:pt-br Via Fotossintética
+    /// @pt-br Via fotossintética predominante associada ao táxon (C3, C4 ou CAM).
+    photosyntheticPathway: PhotosyntheticPathway [0..1]
+}
+
+/// Relator assigning a phytolith specimen to 1 or up to 2 morphotype concepts
+/// (accommodating intermediate forms defined by ICPN 2.0, such as Elongate entire/sinuate).
+/// @label Morphotype Classification
+/// @label:pt-br Classificação Morfotípica
+/// @pt-br Relator que formaliza a atribuição classificatória de um fitólito a um ou até dois conceitos de morfotipo, permitindo representar formas intermediárias previstas no código ICPN 2.0.
+relator MorphotypeClassification {
+    /// Mediation linking the classification record to the classified phytolith (max 2 per phytolith).
+    /// @label classifies phytolith
+    /// @label:pt-br classifica fitólito
+    /// @pt-br Mediação que vincula o registro de classificação ao fitólito classificado (limite máximo de 2 classificações para acomodar formas intermediárias do ICPN 2.0).
+    @mediation [0..2] -- classifiesPhytolith -- [1] (const) Phytolith
+
+    /// Mediation linking the classification record to the assigned ICPN 2.0 morphotype concept.
+    /// @label assigns morphotype
+    /// @label:pt-br atribui morfotipo
+    /// @pt-br Mediação que vincula o registro de classificação ao conceito de morfotipo padronizado atribuído.
+    @mediation [0..*] -- assignsMorphotype -- [1] (const) MorphotypeConcept
+}
+
+/// Reified N:M association between a morphotype concept and a botanical taxon concept, explicitly
+/// modeling multiplicity, taxonomic redundancy, diagnostic specificity, and anatomical origin
+/// (organ, tissue, and cell type).
+/// @label Taxonomic Production Association
+/// @label:pt-br Associação de Produção Taxonômica
+/// @pt-br Relator que reifica a relação muitos-para-muitos (N:M) entre conceitos de morfotipo e táxons vegetais, capturando explicitamente multiplicidade, redundância taxonômica, especificidade diagnóstica e origem anatômica (órgão, tecido e célula).
+relator TaxonomicProductionAssociation {
+    /// Degree of taxonomic exclusivity of this morphotype-to-taxon association.
+    /// @label Diagnostic Specificity
+    /// @label:pt-br Especificidade Diagnóstica
+    /// @pt-br Grau de especificidade diagnóstica da associação entre o morfotipo e o táxon vegetal.
+    diagnosticSpecificity: DiagnosticSpecificity [1]
+
+    /// Producing plant organ category documented for this association.
+    /// @label Associated Organ Type
+    /// @label:pt-br Tipo de Órgão Associado
+    /// @pt-br Categoria de órgão vegetal em que o táxon produz o morfotipo associado.
+    associatedOrganType: PlantOrganType [0..1]
+
+    /// Producing plant tissue category documented for this association.
+    /// @label Associated Tissue Type
+    /// @label:pt-br Tipo de Tecido Associado
+    /// @pt-br Categoria de tecido anatômico vegetal em que o morfotipo é formado.
+    associatedTissueType: PlantTissueType [0..1]
+
+    /// Producing plant cell category documented for this association.
+    /// @label Associated Cell Type
+    /// @label:pt-br Tipo de Célula Associado
+    /// @pt-br Categoria de célula vegetal em que ocorre a moldagem do morfotipo associado.
+    associatedCellType: PlantCellType [0..1]
+
+    /// Mediation linking the taxonomic production association to the produced morphotype concept.
+    /// @label involves morphotype
+    /// @label:pt-br envolve morfotipo
+    /// @pt-br Mediação que liga a associação de produção taxonômica ao conceito de morfotipo produzido.
+    @mediation [0..*] -- involvesMorphotype -- [1] (const) MorphotypeConcept
+
+    /// Mediation linking the taxonomic production association to the producing plant taxon concept.
+    /// @label involves taxon
+    /// @label:pt-br envolve táxon
+    /// @pt-br Mediação que liga a associação de produção taxonômica ao conceito de táxon botânico produtor.
+    @mediation [0..*] -- involvesTaxon -- [1] (const) TaxonConcept
+}
+
+/// Historical dependence linking a phytolith to the subcellular plant locus where it formed.
+/// @label formed in locus
+/// @label:pt-br formado no lócus
+/// @pt-br Relação de dependência histórica que conecta um fitólito ao sítio subcelular vegetal (lúmen, parede, espaço intercelular ou subcutícula) onde ocorreu sua deposição.
+@historicalDependence relation Phytolith (addOnly) [0..*] -- formedInLocus -- [1..*] (const) PlantSilicificationLocus
+
+/// Historical dependence linking a phytolith to the individual plant cell that molded its shape.
+/// @label originates from cell
+/// @label:pt-br origina-se da célula
+/// @pt-br Relação de dependência histórica que conecta um fitólito à célula vegetal que serviu de molde para sua formação.
+@historicalDependence relation Phytolith (addOnly) [0..*] -- originatesFromCell -- [0..1] (const) PlantCell
+
+/// Derived material relation linking a phytolith to its 1 or up to 2 assigned morphotype concepts.
+/// @label classified as
+/// @label:pt-br classificado como
+/// @pt-br Relação material derivada de MorphotypeClassification que associa um fitólito a um ou até dois conceitos morfotípicos padronizados.
+@material relation Phytolith [0..*] -- classifiedAs -- [0..2] MorphotypeConcept derivedFrom MorphotypeClassification
+
+/// Derived N:M material relation linking a morphotype concept to the botanical taxa that produce it.
+/// @label produced by taxon
+/// @label:pt-br produzido pelo táxon
+/// @pt-br Relação material N:M derivada de TaxonomicProductionAssociation que vincula um conceito de morfotipo aos táxons vegetais que o produzem.
+@material relation MorphotypeConcept [0..*] -- producedByTaxon -- [0..*] TaxonConcept derivedFrom TaxonomicProductionAssociation
