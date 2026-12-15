@@ -1,0 +1,871 @@
+%% The first command in your LaTeX source must be the \documentclass command.
+%%
+%% Options:
+%% twocolumn : Two column layout. Do not use twocolumn for papers submitted to CEUR-WS!
+%% hf: enable header and footer. Do not use hf for papers submitted to CEUR-WS!
+\documentclass[
+% twocolumn,
+% hf,
+]{ceurart}
+
+%%
+%% One can fix some overfulls
+\sloppy
+
+%%
+%% Brazilian Portuguese hyphenation / localized labels (UTF-8 is native in modern LaTeX)
+\usepackage[brazilian]{babel}
+
+%%
+%% Float barriers to prevent tables/figures from interrupting longtables or listings across pages
+\usepackage{placeins}
+
+%%
+%% Code listings support (SPARQL, Turtle, Tonto)
+\usepackage{listings}
+\lstset{
+  breaklines=true,
+  breakatwhitespace=false,
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!2},
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  extendedchars=true,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1
+    {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
+    {ó}{{\'o}}1 {õ}{{\~o}}1 {ô}{{\^o}}1
+    {ú}{{\'u}}1 {ç}{{\c{c}}}1
+    {Á}{{\'A}}1 {À}{{\`A}}1 {Ã}{{\~A}}1 {Â}{{\^A}}1
+    {É}{{\'E}}1 {Ê}{{\^E}}1 {Í}{{\'I}}1
+    {Ó}{{\'O}}1 {Õ}{{\~O}}1 {Ô}{{\^O}}1
+    {Ú}{{\'U}}1 {Ç}{{\c{C}}}1
+    {—}{{---}}1 {–}{{--}}1 {µ}{{$\mu$}}1 {°}{{$^\circ$}}1
+}
+
+%%
+%% Multi-page tables compatible with booktabs (loaded by ceurart)
+\usepackage{longtable}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+%%
+%% Editable vector conceptual and instantiation diagrams (TikZ)
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.multipart}
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+
+%%
+%% Rights management information.
+%% CC-BY is default license.
+\copyrightyear{2026}
+\copyrightclause{Copyright for this paper by its authors.
+  Use permitted under Creative Commons License Attribution 4.0
+  International (CC BY 4.0).}
+
+%%
+%% Conference / Academic Course information
+\conference{PPGI/UFES -- Disciplina: Ontologias e Grafos de Conhecimento - PINF6112 (Prof. Dr. João Paulo Andrade Almeida), Período 2026/2, Vitória, ES, Brasil}
+
+%%
+%% The "title" command (plain UTF-8 without line breaks or markup, required by pdfx)
+\title{Ontologia de Domínio de Fitólitos: Modelagem em Tonto/OntoUML, Geração OWL/gUFO e Avaliação via SPARQL}
+
+\tnotemark[1]
+\tnotetext[1]{Relatório técnico de projeto da disciplina Ontologias e Grafos de Conhecimento (PPGI/UFES).}
+
+%%
+%% Author and affiliation
+\author[1]{Winne Pereira Ignacio Domingues}[%
+    orcid=0000-0003-2871-9589,
+    email=wdomingues.sci@gmail.com,
+    url=https://busca-cv-lattes.cnpq.br/curriculo/2092130056204277
+]
+\cormark[1]
+\address[1]{Programa de Pós-Graduação em Informática (PPGI), Universidade Federal do Espírito Santo (UFES), Av. Fernando Ferrari, 514, Goiabeiras, Vitória, ES, 29075-910, Brasil}
+
+%% Footnotes
+\cortext[1]{Autor correspondente.}
+
+%%
+%% Abstract
+\begin{abstract}
+Este relatório documenta o desenvolvimento da \textbf{Ontologia de Domínio de Fitólitos} (\texttt{phytoliths}), uma ontologia fundamentada na \textit{Unified Foundational Ontology} e implementada em Tonto/OntoUML, seguida de sua geração automática em OWL~2/gUFO, instanciação de um grafo de conhecimento e verificação operacional por meio de consultas \texttt{SPARQL}. O modelo integra conhecimentos historicamente fragmentados entre os subcampos de pesquisa sobre silício (Si) em plantas (bioquímica da biomineralização, fisiologia vegetal e agronomia) e pesquisa em fitólitos (taxonomia e anatomia vegetal, arqueobotânica e paleoecologia), articulando a filogenia de eucariotos silicificadores, a anatomia vegetal de embriófitas e a classificação morfotípica padronizada. A arquitetura consolidada compreende três módulos, 41 classes, sete conjuntos de generalização, 19 associações principais (acrescidas de quatro mediações nomeadas) e 15 espaços de qualidade enumerados, respondendo integralmente às seis Questões de Competência (QC1--QC6) estabelecidas no escopo. Todos os artefatos digitais da ontologia estão disponíveis publicamente em repositório GitHub.
+\end{abstract}
+
+%%
+%% Keywords (separated by \sep, per CEUR-WS rules)
+\begin{keywords}
+  Fitólitos \sep
+  Botânica \sep
+  Ontologia \sep
+  Engenharia do Conhecimento \sep
+  Tonto \sep
+  gUFO \sep
+  UFO \sep
+  OntoUML \sep
+  OWL~2 \sep
+  SPARQL \sep
+  SABiO~2.0 \sep
+  ICPN~2.0
+\end{keywords}
+
+%%
+%% Build front matter
+\maketitle
+
+%% ============================================================================
+\section{Introdução e Justificativa do Domínio}
+\label{sec:introducao}
+
+A precipitação biológica de sílica amorfa hidratada (biossilicificação) desempenha papel central na evolução de diversas linhagens eucarióticas e na regulação do ciclo biogeoquímico global do silício~\cite{Epstein1994TheAO,10.1093/aob/mci255,2026PlSoi.528.1135H}. Nas plantas terrestres (\textit{Embryophyta}), a absorção de silício na forma solúvel de ácido monossilícico ($\mathrm{H_4SiO_4}$) e sua posterior polimerização intra e extracelular --- em lúmens celulares, paredes celulares e espaços intercelulares --- originam os \textbf{fitólitos} (silicofitólitos), corpos microscópicos de sílica opalina biogênica que são moldados à arquitetura das células vegetais~\cite{Piperno2006Phytoliths,Neumann2019InternationalCF,2026PlSoi.528.1135H}. Em vida, essa deposição confere rigidez mecânica, defesa contra herbivoria, barreira contra patógenos e mitigação de estresses abióticos; após a senescência e a decomposição orgânica, a elevada durabilidade físico-química da sílica preserva esses microvestígios em solos e sedimentos por centenas a milhares (e até milhões) de anos~\cite{Piperno2006Phytoliths,FalconLang2007PIPERNODR,wang1993phytolith,2026PlSoi.528.1135H}.
+
+Conforme demonstra a revisão histórica de 45 anos conduzida por Hodson~\cite{2026PlSoi.528.1135H}, essa área encontra-se estruturalmente dividida em \textbf{dois subcampos que raramente interagem}: (i)~a \textit{pesquisa em silício vegetal}, tradicionalmente vinculada à \textit{International Conference on Silicon in Agriculture} (ICSA), concentrada em agricultura, bioquímica, biogeoquímica, ecologia, fertilizantes, fitopatologia, fisiologia e ciência do solo; e (ii)~a \textit{pesquisa em fitólitos}, congregada no \textit{International Meeting on Phytolith Research} (IMPR), voltada majoritariamente à arqueologia e à paleoecologia --- a ponto de apenas três cientistas terem participado simultaneamente do 14\textsuperscript{o}~IMPR (Barcelona) e da 9\textsuperscript{a}~ICSA (Belgrado) em 2025~\cite{2026PlSoi.528.1135H}. Ainda assim, existe uma zona crítica de sobreposição entre ambos os subcampos, abrangendo o uso taxonômico e o desenvolvimento celular dos fitólitos, a dependência de sua composição química em relação ao ambiente fisiológico de formação e sua dissolução pós-deposicional no ciclo do silício~\cite{2026PlSoi.528.1135H}.
+
+Somam-se a essa fragmentação disciplinar ambiguidades terminológicas acumuladas ao longo de décadas: antes da publicação do ICPN~1.0 em 2005 e de sua atualização no ICPN~2.0~\cite{Neumann2019InternationalCF}, a proliferação de nomenclaturas incompatíveis dificultava a comparação de estudos~\cite{2026PlSoi.528.1135H}, o que se reflete inclusive na transição de descritores empregados em coleções modernas brasileiras (como \textit{Globular granulate}, \textit{Acicular} e \textit{Bulliform cuneiform} em estudos da Caatinga~\cite{Coe_Ricardo_Sousa_Dias_2017}) para o padrão contemporâneo do ICPN~2.0. Diante desse cenário, a construção de uma ontologia de referência bem fundamentada na \textit{Unified Foundational Ontology} (UFO)~\cite{Guizzardi2005OntologicalFF,GuizzardiRSS2015Toff} e especificada em OntoUML/Tonto~\cite{doi:10.3233/FAIA241308}, com geração operacional em OWL~2/gUFO~\cite{almeida2019gufo,almeida2026gufo}, estabelece um vocabulário formal compartilhado que integra explicitamente a dimensão bioquímica/fisiológica (eixo ICSA) à dimensão morfotípica/taxonômica (eixo IMPR), viabilizando consultas interoperáveis via \texttt{SPARQL}~\cite{Falbo2014SABiO}.
+
+%% ============================================================================
+\section{Definição de Escopo, Metodologia (SABiO~2.0) e Refinamentos Iterativos}
+\label{sec:escopo}
+
+\subsection{Escopo da Ontologia}
+
+A ontologia \texttt{phytoliths} delimita o domínio da biomineralização siliciosa e dos fitólitos em \textbf{três módulos complementares}:
+
+\begin{itemize}
+  \item \textbf{Módulo A --- Biomineralização Comparada, Taxonomia e Bioquímica (23 classes):} distingue a mineralização abiótica da biomineralização (biossilicificação \textit{versus} biomineralização não siliciosa), decompõe estruturalmente a biossilicificação nos subeventos \texttt{SiliconUptake} e \texttt{SilicaPolymerization}, estabelece a espinha filogenética de \texttt{Organism} até \texttt{Streptophyta} e mapeia os cinco grupos eucariotos produtores de estruturas de biossílica (\texttt{Embryophyta}, \texttt{SiliceousSponge}, \texttt{Diatom}, \texttt{Silicoflagellate} e \texttt{Radiolarian}), seus compartimentos de deposição e seus agentes bioquímicos (\texttt{ProteicMediator} --- subdividido em transportadores de silício e precipitadores de sílica --- e \texttt{NonProteicMediator}).
+  \item \textbf{Módulo B --- Anatomia de Embriófitas, Sítios de Silicificação e Funções Adaptativas (10 classes):} especializa o ramo vegetal em \texttt{Embryophyta} (plantas terrestres), detalhando estratégias fisiológicas de acúmulo de silício, composição anatômica (\texttt{PlantOrgan} $\rightarrow$ \texttt{PlantTissue} $\rightarrow$ \texttt{PlantCell}), sítios subcelulares de deposição (\texttt{PlantSilicificationLocus}) --- refletindo os dois principais modos de deposição documentados na literatura recente: no lúmen celular e na parede celular sobre matriz de carboidratos~\cite{2026PlSoi.528.1135H} --- e disposições adaptativas inerentes à planta viva (\texttt{AdaptiveFunction} e seus quatro subtipos).
+  \item \textbf{Módulo C --- Morfologia (ICPN~2.0) e Referência Taxonômica (8 classes):} especializa \texttt{Phytolith} nos grupos \texttt{GeneralMorphotypePhytolith} (12 morfotipos gerais do ICPN~2.0), \texttt{GSSCPPhytolith} (7 células curtas silicosas de gramíneas) e \texttt{SpecializedDiagnosticPhytolith} (8 morfotipos diagnósticos especializados codificados com prefixo \texttt{CUS\_}), formalizando ainda a classificação de formas puras e intermediárias (\texttt{MorphotypeClassification}, cardinalidade \texttt{0..2}) e a reificação N:M entre morfotipos e táxons vegetais (\texttt{TaxonomicProductionAssociation}, capturando multiplicidade, redundância, especificidade diagnóstica e origem anatômica)~\cite{Neumann2019InternationalCF}.
+\end{itemize}
+
+\subsection{Refinamentos de Escopo frente à Proposta Preliminar}
+
+Seguindo o caráter iterativo do método SABiO~\cite{Falbo2014SABiO}, quatro refinamentos estruturais foram conduzidos entre a proposta preliminar e a versão consolidada \texttt{0.4.6}:
+
+\begin{enumerate}
+  \item \textbf{Delimitação filogenética rigorosa de \textit{Embryophyta}:} com base nos cladogramas sistemáticos de Judd et al.~\cite{Judd2002PlantSystematics,Olmstead2004PlantSA}, a noção informal de ``Plantas'' e os rótulos parafiléticos ``Algae'' e ``Protozoa'' do esboço preliminar foram refinados para a cadeia evolutiva \texttt{Organism} $\rightarrow$ \texttt{Eukaryote} $\rightarrow$ \texttt{Viridiplantae} $\rightarrow$ \texttt{Streptophyta} $\rightarrow$ \texttt{Embryophyta} --- explicitando que \textit{Viridiplantae} ainda abrange as algas verdes (\textit{Chlorophyta}) e que \textit{Streptophyta} inclui as algas carófitas antes da divergência das embriófitas ---, acompanhada pelos quatro grupos eucariotos comparativos (\texttt{SiliceousSponge}, \texttt{Diatom}, \texttt{Silicoflagellate}, \texttt{Radiolarian}).
+  \item \textbf{Modelagem rigorosa de processos como eventos complexos (UFO-B):} em vez de modelar processos apenas como associações estáticas, a mineralização foi estruturada sob o \textit{ultimate sortal} \texttt{event MineralizationProcess}, com decomposição estrutural (\texttt{@structural}) de \texttt{Biosilicification} em \texttt{SiliconUptake} e \texttt{SilicaPolymerization}, ligados por dependência histórica (\texttt{dependsOnUptake}) e participações com mutabilidade explícita (\texttt{const} e \texttt{addOnly})~\cite{10.1007/978-3-642-41924-9_27,Almeida2019Events}.
+  \item \textbf{Recorte de tafonomia, matrizes amostrais e índices quantitativos para trabalhos futuros:} elementos inicialmente cogitados na proposta (como matrizes deposicionais de solo/sedimento, granulometria, protocolos laboratoriais de extração e métricas estatísticas de assembleias~\cite{Coe_Ricardo_Sousa_Dias_2017}) foram removidos do núcleo da versão \texttt{0.4.6} para manter a ontologia coesa e auditável classe a classe neste relatório, preservando o vínculo ecológico via \texttt{photosyntheticPathway} ($\mathrm{C_3}$, $\mathrm{C_4}$, CAM) em \texttt{TaxonConcept}.
+  \item \textbf{Rigor terminológico bioquímico:} separou-se explicitamente a \textbf{absorção/transporte de silício} (na forma de ácido monossilícico dissolvido por \texttt{SiliconTransporterProtein}, como Lsi1/Lsi2 em embriófitas e SIT/SIT-L em microalgas/radiolários) da \textbf{precipitação/polimerização de sílica} (por \texttt{SilicaPrecipitationProtein}, como Siliplant1/Slp1, Silicatein e Silaffin, e por \texttt{NonProteicMediator}, como calose e LCPAs)~\cite{2026PlSoi.528.1135H}, removendo-se também relações circulares imprecisas de homologia entre proteínas precipitadoras de linhagens evolutivamente convergentes.
+\end{enumerate}
+
+\subsection{Condução Metodológica (SABiO~2.0)}
+
+O projeto seguiu o ciclo de atividades do \textbf{SABiO} (\textit{Systematic Approach for Building Ontologies})~\cite{Falbo2014SABiO}: (i)~\textbf{Identificação de Propósito e Elicitação de Requisitos}, definindo usuários, usos e Questões de Competência; (ii)~\textbf{Captura e Formalização da Ontologia de Referência}, construindo e validando o código Tonto em tempo real na extensão Tonto para VS Code~\cite{doi:10.3233/FAIA241308}, cuja verificação sintática motivada semanticamente assegura conformidade aos axiomas da UFO; (iii)~\textbf{Projeto e Implementação Operacional}, utilizando a transformação nativa de Tonto para geração automática em OWL~2/gUFO~\cite{doi:10.3233/FAIA241308,almeida2019gufo,almeida2026gufo}; e (iv)~\textbf{Teste Operacional}, feito no serviço online \href{https://cloud.stardog.com/u/0/studio/}{\textit{Stardog Studio}} (um ambiente de desenvolvimento integrado (IDE) voltado para a criação, consultas e gerenciamento de knowledge graphs), populando o ABox com instâncias representativas dos cinco grupos taxonômicos e executando consultas \texttt{SPARQL} para verificar a cobertura das QC1--QC6 e restrições de integridade. Todos os artefatos resultantes (código Tonto, OWL em Turtle e ABox de instâncias) estão disponibilizados no repositório GitHub listado no Apêndice~\ref{app:recursos}.
+
+%% ============================================================================
+\section{Potenciais Usos, Usuários e Domínios de Aplicação}
+\label{sec:usos}
+
+\subsection{Usuários-Alvo}
+
+Os principais usuários-alvo da ontologia incluem pesquisadores, curadores de coleções de referência e estudantes de Botânica, Fisiologia Vegetal, Biologia Molecular, Arqueobotânica, Paleoecologia, Geociências, Agronomia e Engenharia do Conhecimento.
+
+\subsection{Potenciais Usos e Domínios de Aplicação Científica}
+
+\begin{itemize}
+  \item \textbf{Ponte conceitual entre os subcampos enfatizados pelos eventos científicos ICSA e IMPR:} fornece um vocabulário formal compartilhado que conecta bioquímica da biossilicificação, fisiologia, fitopatologia e agronomia (eixo ICSA) à morfologia ICPN~2.0, arqueobotânica e paleoecologia (eixo IMPR), endereçando diretamente a lacuna de comunicação apontada por Hodson~\cite{2026PlSoi.528.1135H}.
+  \item \textbf{Integração de bases moleculares e catálogos morfotípicos:} permite consultar em um mesmo grafo de conhecimento quais proteínas transportadoras e precipitadoras atuam em cada linhagem eucariota e quais táxons vegetais produzem determinados códigos ICPN~2.0 e \texttt{CUS\_} (prefixo sugerido pelo autor, neste trabalho, para facilitar a identificação de morfotipos customizados/não padronizados).
+  \item \textbf{Apoio a interpretações paleoambientais e arqueobotânicas:} explicita a relação N:M entre morfotipo e táxon (\texttt{TaxonomicProductionAssociation}), prevenindo erros decorrentes de redundância taxonômica e vinculando morfotipos diagnósticos (como \texttt{CUS\_ZEA\_GLU\_RON} em \textit{Zea mays} ou GSSCP de gramíneas $\mathrm{C_3}$/$\mathrm{C_4}$) às respectivas vias fotossintéticas e origens anatômicas~\cite{Piperno2006Phytoliths,Neumann2019InternationalCF,Coe_Ricardo_Sousa_Dias_2017}.
+  \item \textbf{Subsídio à Agronomia e Fisiologia Vegetal:} estrutura a ligação entre variação filogenética no acúmulo de silício~\cite{10.1093/aob/mci255} (\texttt{ActiveAccumulator}, \texttt{IntermediatePassive}, \texttt{LowExcluder}), sítios subcelulares (\texttt{PlantSilicificationLocus}) e benefícios adaptativos contra estresses bióticos e abióticos~\cite{Epstein1994TheAO,2026PlSoi.528.1135H}.
+\end{itemize}
+
+%% ============================================================================
+\section{Questões de Competência (QC1--QC6)}
+\label{sec:qcs}
+
+As seis Questões de Competência (QCs) a seguir delimitam os requisitos funcionais da ontologia e orientam a verificação operacional em \texttt{SPARQL}:
+
+\begin{enumerate}
+  \item \textbf{QC1 (Módulo A --- Mineralização Abiótica \textit{vs.}\ Biomineralização):} \textit{Qual é a diferença entre a mineralização abiótica e a biomineralização (distinguindo biossilicificação e biomineralizações não silicosas) quanto à mediação por organismos vivos, ao consumo de ácido monossilícico ($\mathrm{H_4SiO_4}$), aos compartimentos celulares e às estruturas formadas?}
+  \item \textbf{QC2 (Módulo A --- Estruturas Silicosas e Compartimentos por Grupo Eucarioto):} \textit{Quais estruturas silicosas biogênicas são formadas a partir do ácido monossilícico e em quais compartimentos celulares ou anatômicos elas se depositam em cada grupo taxonômico eucarioto (\texttt{Embryophyta}, \texttt{SiliceousSponge}, \texttt{Diatom}, \texttt{Silicoflagellate} e \texttt{Radiolarian})?}
+  \item \textbf{QC3 (Módulo A --- Maquinaria Bioquímica Comparada):} \textit{Quais agentes bioquímicos --- diferenciando mediadores proteicos (proteínas transportadoras de silício \textit{versus} proteínas precipitadoras de sílica) e mediadores não proteicos --- participam especificamente da formação de fitólitos em embriófitas em comparação às espículas de esponjas e às frústulas de diatomáceas?}
+  \item \textbf{QC4 (Módulo A --- Compartilhamento de Mediadores e Compartimentos entre Linhagens):} \textit{Quais grupos taxonômicos compartilham determinados tipos ou famílias de mediadores proteicos (como transportadores da família SIT/SIT-L), mediadores não proteicos (como poliaminas LCPAs) ou o mesmo tipo de compartimento de deposição (\texttt{SilicaDepositionVesicle}) em seus processos de biossilicificação?}
+  \item \textbf{QC5 (Módulos B e C --- Morfotipos Diagnósticos e Origem Anatômica):} \textit{Quais morfotipos de fitólitos --- pertencentes aos grupos Gerais (12), GSSCP (7) ou Diagnósticos Especializados (8) --- são diagnósticos de determinadas famílias, subfamílias ou espécies de embriófitas, e em qual hierarquia anatômica (\texttt{PlantOrgan} $\rightarrow$ \texttt{PlantTissue} $\rightarrow$ \texttt{PlantCell}) e sítio subcelular (\texttt{PlantSilicificationLocus}) eles se formam?}
+  \item \textbf{QC6 (Módulo C --- Classificação Pura/Intermediária, Redundância e Via Fotossintética):} \textit{Dado um fitólito classificado em um ou até dois conceitos morfotípicos (incluindo formas intermediárias do ICPN~2.0), a quais táxons vegetais, graus de especificidade diagnóstica e vias fotossintéticas ($\mathrm{C_3}$, $\mathrm{C_4}$ ou CAM) ele está associado?}
+\end{enumerate}
+
+%% ============================================================================
+\section{Fontes de Conhecimento, Especialistas e Elementos Reusados}
+\label{sec:fontes}
+
+\begin{itemize}
+  \item \textbf{Especialista de domínio e esboço conceitual inicial:} o núcleo da ontologia foi estruturado a partir de esboço conceitual elaborado com suporte de conhecimento especializado em botânica e biomineralização através da consultoria, supervisão e revisão da pesquisadora Sarah Fricks Ricardo Domingues\footnote{\faIcon[regular]{envelope-open}~\href{mailto:sarah.fricks@gmail.com}{\nolinkurl{sarah.fricks@gmail.com}}; \faIcon{orcid}~\href{https://orcid.org/0000-0001-6586-0202}{0000-0001-6586-0202}; \faIcon{globe}~\url{https://busca-cv-lattes.cnpq.br/curriculo/5319602846889223}}, Mestre e Doutoranda em Botânica pelo Museu Nacional/UFRJ, a qual atua neste domínio desde 2013, mapeando os grandes grupos produtores (\textit{Plantae}, \textit{Porifera}, diatomáceas, silicoflagelados e radiolários), suas estruturas silicosas e sua maquinaria proteica.
+  \item \textbf{Padrões nomenclaturais e literatura científica de domínio:}
+  \begin{itemize}
+    \item Coe et al.~\cite{Coe_Ricardo_Sousa_Dias_2017} (artigo derivado da monografia de conclusão de graduação em Ciências Biológicas da pesquisadora Sarah F. R. Domingues, especialista de domínio neste trabalho): estudo pioneiro de caracterização de fitólitos em 33 espécies vegetais (16 famílias) e cinco assembleias modernas de solo da Caatinga (Depressão Sertaneja Setentrional), empregado como base empírica para a harmonização ICPN~1.0 $\rightarrow$ ICPN~2.0 e para o caso de teste de redundância taxonômica (\texttt{SPH\_ECH} em Arecaceae e Bromeliaceae).
+    \item \textit{International Code for Phytolith Nomenclature (ICPN~2.0)}~\cite{Neumann2019InternationalCF}: fonte primária dos 19 morfotipos principais (12 gerais + 7 GSSCP), seus códigos oficiais, os descritores de forma/margem/textura, o tratamento de formas intermediárias e a convenção \textit{Táxon $\rightarrow$ Anatomia $\rightarrow$ Morfologia} aplicada aos oito morfotipos \texttt{CUS\_}.
+    \item Judd et al.~\cite{Judd2002PlantSystematics} (cf.\ avaliação sistemática em~\cite{Olmstead2004PlantSA}): base dos cladogramas de \textit{Eukarya}, \textit{Viridiplantae}, \textit{Streptophyta} e \textit{Embryophyta} adotados nos Módulos A e B.
+    \item Piperno~\cite{Piperno2006Phytoliths} (cf.\ resenha crítica em~\cite{FalconLang2007PIPERNODR}) e Wang \& Lu~\cite{wang1993phytolith}: obras seminais de referência em arqueobotânica, paleoecologia e diagnóstico taxonômico de fitólitos.
+    \item Epstein~\cite{Epstein1994TheAO}, Hodson et al.~\cite{10.1093/aob/mci255} e a revisão retrospectiva de 45 anos de Hodson~\cite{2026PlSoi.528.1135H}: fundamentos sobre bioquímica do silício, variação filogenética do acúmulo em plantas, descoberta de transportadores (\textit{Lsi1}, \textit{Lsi2}) e precipitadores (\textit{Siliplant1}), mecanismos de deposição em lúmen e parede celular e agenda contemporânea de pesquisa.
+  \end{itemize}
+  \item \textbf{Elementos ontológicos reusados:}
+  \begin{itemize}
+    \item \textbf{UFO (UFO-A e UFO-B), OntoUML~2.0, Tonto e gUFO:} fundamentação integral nas teorias de endurantes, tipos, relações e eventos da UFO~\cite{Guizzardi2005OntologicalFF,10.1007/978-3-642-41924-9_27,GuizzardiRSS2015Toff,10.1007/978-3-030-00847-5_12,10.1007/978-3-030-33223-5_4,Almeida2019Events}, codificados textualmente em Tonto~\cite{doi:10.3233/FAIA241308} e operacionalizados em OWL~2 sobre a implementação leve gUFO~\cite{almeida2019gufo,almeida2026gufo,dagstuhl-artifact-28361}.
+  \end{itemize}
+\end{itemize}
+
+%% ============================================================================
+\section{Ontologia de Referência em UFO/OntoUML (\texttt{phytoliths})}
+\label{sec:ontologia}
+
+\subsection{Visão Geral Arquitetural, Fundamentação Filogenética e Sinergia Textual--Diagramática}
+
+Em consonância com a teoria de processamento em canal duplo (\textit{Dual-Channel Processing}) destacada por Coutinho et al.~\cite{doi:10.3233/FAIA241308}, a elaboração desta ontologia combinou a especificação textual em \textbf{Tonto} (propiciando edição ágil e validação em tempo real na IDE VS Code suplementada pelas suas extensões \textit{Tonto} e \textit{Tonto Visualizer}) com a representação visual em \textbf{OntoUML}.
+
+Para delimitar com precisão o universo biológico de interesse, a Figura~\ref{fig:filogenia} reproduz os dois cladogramas baseados em Judd et al.~\cite{Judd2002PlantSystematics,Olmstead2004PlantSA} que governam o recorte taxonômico dos Módulos A e B. O painel~(a) situa o surgimento da \textbf{célula eucariótica} (núcleo delimitado por membrana e organelas) na origem de \textit{Eukarya}, distinguindo o grande conjunto não-\textit{Viridiplantae} (que abriga animais, fungos, ``protistas'' e outras linhagens de algas --- onde se encontram \texttt{SiliceousSponge}, \texttt{Diatom}, \texttt{Silicoflagellate} e \texttt{Radiolarian}), da linhagem \textit{Glaucophyta}, seguida pela \textit{Rhodophyta} e, enfim, das ``plantas verdes'' (\textit{Viridiplantae}). O painel~(b) evidencia por que ``plantas verdes'' (\textit{Viridiplantae}) não equivale a plantas produtoras de fitólitos: o clado bifurca-se em \textit{Chlorophyta} (\textit{Chlorophyceae}, \textit{Trebouxiophyceae}, \textit{Ulvophyceae}) e \textit{Streptophyta}, no interior do qual situam-se as algas carófitas (\textit{Mesostigma}, \textit{Chlorokybus}, \textit{Klebsormidiales}, \textit{Zygnematales}, \textit{Coleochaetales} e \textit{Charales}), antecedendo a emergência das \textbf{Embriófitas} (\texttt{Embryophyta}), diagnosticadas pelas sinapomorfias \textbf{esporófito multicelular, embrião, gametângios, esporângio e cutícula}~\cite{Judd2002PlantSystematics}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/filogenia-vida-plantas-verdes.png}
+    \par\footnotesize (a) Grandes grupos de seres vivos até \textit{Viridiplantae}.
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/viridiplantae-embriofitas.png}
+    \par\footnotesize (b) Divisão interna de \textit{Viridiplantae} até \textit{Embryophyta}.
+  \end{minipage}
+  \caption{Cladogramas filogenéticos de referência adaptados de Judd et al.~\cite{Judd2002PlantSystematics}: (a)~posicionamento de \textit{Eukarya} e \textit{Viridiplantae} na árvore da vida, evidenciando o ramo de outros eucariotos (animais e protistas silicificadores); (b)~delimitação das \textit{Embryophyta} (foco central dos fitólitos) dentro de \textit{Streptophyta}, separando-as das algas verdes (\textit{Chlorophyta}) e das algas carófitas.}
+  \label{fig:filogenia}
+\end{figure}
+
+Refletindo diretamente esse recorte, o diagrama conceitual vetorial (Figura~\ref{fig:diagrama-conceitual}) mapeia fielmente o código Tonto consolidado, organizando as \textbf{41 classes} em três blocos cromáticos correspondentes aos Módulos A, B e C, conectados por três especializações intermodulares (\texttt{Embryophyta} especializa \texttt{Streptophyta}; \texttt{PlantSilicificationLocus} especializa \texttt{SilicificationCompartment}; e \texttt{Phytolith} especializa \texttt{BiogenicSilicaStructure}) e por duas dependências históricas entre o Módulo C e o Módulo B (\texttt{formedInLocus} e \texttt{originatesFromCell}). O código-fonte integral em Tonto encontra-se disponível na subpasta \texttt{ontology/} do repositório GitHub do projeto (Apêndice~\ref{app:recursos}).
+
+\begin{figure}[p]
+  \centering
+  \input{figures/conceptual-diagram.tex}
+  \caption{Diagrama conceitual modular da Ontologia de Fitólitos (\texttt{phytoliths}) em UFO/OntoUML, mapeado estritamente a partir da especificação Tonto e estruturado nos Módulos A (Biomineralização Comparada, Taxonomia e Bioquímica), B (Anatomia de Embriófitas, Sítios e Funções Adaptativas) e C (Morfologia ICPN~2.0 e Referência Taxonômica).}
+  \label{fig:diagrama-conceitual}
+\end{figure}
+
+\subsection{Módulo A --- Biomineralização Comparada, Taxonomia e Bioquímica}
+
+Este módulo concentra duas decisões centrais de análise ontológica:
+
+\paragraph{Tratamento de processos como eventos complexos em UFO-B.}
+Na teoria de eventos da UFO-B~\cite{10.1007/978-3-642-41924-9_27} e em sua extensão para OntoUML~\cite{Almeida2019Events}, processos durativos do domínio são modelados como \textbf{eventos} (\texttt{event} / \texttt{gufo:Event}). Por consequência, eventos são classificados rigidamente e todas as suas propriedades são modalmente imutáveis. Logo, \texttt{MineralizationProcess}, um \texttt{event}, é por conseguinte um \textit{ultimate sortal}, sendo especializado exclusivamente por \texttt{subkind}s rígidos (\texttt{AbioticMineralization}, \texttt{Biomineralization}, \texttt{Biosilicification}, \texttt{NonSiliceousBiomineralization}).
+
+Para decompor \texttt{Biosilicification} nos dois subeventos bioquímicos universais (\texttt{SiliconUptake} e \texttt{SilicaPolymerization}), adotou-se a \textbf{decomposição estrutural} (os estágios são partes dependentes da estrutura do evento~\cite{Almeida2019Events}): na gramática atual do Tonto ela é explicitada pela anotação \texttt{@structural}. Além disso, o modelo satisfaz explicitamente o \textbf{princípio da suplementação fraca}: a soma dos limites inferiores das partes de \texttt{Biosilicification} (\texttt{[1..*]} em \texttt{hasUptakeStage} + \texttt{[1..*]} em \texttt{hasPolymerizationStage}) é igual a $2 \ge 2$. A relação \texttt{@historicalDependence} (\texttt{SilicaPolymerization} \texttt{-- dependsOnUptake -->} \texttt{SiliconUptake}) captura formalmente a condição de dependência histórica necessária (embora não isoladamente suficiente, visto que a polimerização também requer supersaturação e agentes/compartimentos)~\cite{Almeida2019Events}.
+
+Quanto à mutabilidade e à direcionalidade das relações~\cite{10.1007/978-3-030-33223-5_4,Almeida2019Events}: (i)~atributos em eventos (\texttt{briefDescription}, \texttt{mineralPhase}) e o composto químico de \texttt{MonosilicicAcid} são marcados como \texttt{const}; (ii)~nas relações \texttt{@participation} a extremidade do endurante recebe \texttt{(const)} (os participantes de um evento ocorrido não mudam), enquanto a extremidade do evento recebe \texttt{(addOnly)} (um endurante pode acumular novas participações, mas participações passadas nunca são revogadas); e (iii)~em \texttt{@creation} (\texttt{BiogenicSilicaStructure} \texttt{-- createdIn -->} \texttt{SilicaPolymerization}), a direção parte do endurante criado para o evento criador, com \texttt{(const)} em ambas as extremidades. Optou-se ainda por manter \texttt{Organism}/\texttt{Eukaryote} diretamente ligados a \texttt{Biomineralization}/\texttt{Biosilicification} com multiplicidade \texttt{[0..*]}, evitando o uso de classes \texttt{historicalRole} (como \textit{BiosilicifyingOrganism})~\cite{Almeida2019Events}, dado que nem todo organismo executa biomineralização.
+
+\paragraph{Espinha filogenética enxuta e agentes bioquímicos.}
+Fundamentando-se na distinção entre sortais fornecedores de identidade (\texttt{kind}) e não-sortais rígidos (\texttt{category}) da UFO-A~\cite{Guizzardi2005OntologicalFF,10.1007/978-3-030-00847-5_12}, a cadeia \texttt{Organism} $\rightarrow$ \texttt{Eukaryote} $\rightarrow$ \texttt{Viridiplantae} $\rightarrow$ \texttt{Streptophyta} é modelada por categorias de complexos funcionais (\texttt{of functional-complexes}), alinhadas à Figura~\ref{fig:filogenia}~\cite{Judd2002PlantSystematics}. A partição aberta \texttt{\{disjoint\}} \texttt{EukaryoteLineage} acomoda os quatro grupos eucariotos comparativos (\texttt{SiliceousSponge}, \texttt{Diatom}, \texttt{Silicoflagellate}, \texttt{Radiolarian}) sem fechar artificialmente o domínio \textit{Eukarya} (que inclui fungos, \textit{Glaucophyta} e \textit{Rhodophyta}). Por fim, \texttt{SilicificationAgent} particiona-se de modo \texttt{\{disjoint, complete\}} em \texttt{ProteicMediator} (\texttt{SiliconTransporterProtein} $\times$ \texttt{SilicaPrecipitationProtein}) e \texttt{NonProteicMediator}, conectando cada agente precisamente ao subevento em que atua (\texttt{mediatesUptake}, \texttt{catalyzesPolymerization}, \texttt{modulatesPolymerization}) e contemplando inclusive a ocorrência de biomineralizações não siliciosas em plantas (como cistólitos de carbonato de cálcio observados em \textit{Cordia oncocalyx} na Caatinga~\cite{Coe_Ricardo_Sousa_Dias_2017} e cristais de oxalato de cálcio).
+
+\subsection{Módulo B --- Anatomia de Embriófitas, Sítios e Funções Adaptativas}
+
+O Módulo B ancora o foco em \texttt{Embryophyta} (\texttt{kind} que fornece princípio de identidade ao clado das plantas terrestres), registrando sua estratégia fisiológica de acumulação (\texttt{accumulationStrategy}) e teor de silício na massa seca (\texttt{siliconDryMassPercent}). Conforme a meta-análise filogenética de Hodson et al.~\cite{10.1093/aob/mci255}, o elevado acúmulo de silício na parte aérea não é um traço uniforme de todas as monocotiledôneas: plantas avasculares (briófitas) e cavalinhas acumulam em média mais silício do que samambaias, gimnospermas e angiospermas, destacando-se dentro destas últimas as ordens comelinídeas \textit{Poales} e \textit{Arecales}.
+
+A anatomia vegetal segue uma cadeia linear de composição funcional (\texttt{@componenthood}) com imutabilidade na ponta do todo (\texttt{(const)}): \texttt{Embryophyta} $\rightarrow$ \texttt{PlantOrgan} $\rightarrow$ \texttt{PlantTissue} $\rightarrow$ \texttt{PlantCell}. O compartimento especializado \texttt{PlantSilicificationLocus} (\texttt{subkind} de \texttt{SilicificationCompartment}) reflete os sítios subcelulares consolidados na literatura~\cite{2026PlSoi.528.1135H}, destacando a distinção mecanística entre deposição no \textbf{lúmen celular} (mediada por proteínas como \textit{Siliplant1} em células silicosas) e na \textbf{parede celular} (sobre matriz de carboidratos predeterminada pela arquitetura parietal). Por fim, em consonância com o conceito de disposição na UFO-B~\cite{10.1007/978-3-642-41924-9_27}, as vantagens adaptativas conferidas pela silicificação à planta viva são modeladas pelo \textit{ultimate sortal} \texttt{intrinsicMode AdaptiveFunction}, inerente a \texttt{Embryophyta} via \texttt{@characterization} (\texttt{[0..*]} para \texttt{[1] (const)}) e especializado de forma disjunta nos quatro \texttt{subkind}s rígidos \texttt{MechanicalSupport}, \texttt{AntiHerbivoryDefense}, \texttt{PathogenBarrier} e \texttt{AbioticStressMitigation}.
+
+\subsection{Módulo C --- Morfologia (ICPN~2.0) e Referência Taxonômica}
+
+O Módulo C especializa \texttt{BiogenicSilicaStructure} em \texttt{Phytolith}, registrando descritores morfológicos (forma 3D, margem, textura, comprimento e largura em $\mu\mathrm{m}$) e particionando-o de modo \texttt{\{disjoint, complete\}} em três subtipos: \texttt{GeneralMorphotypePhytolith} (12 morfotipos gerais do ICPN~2.0), \texttt{GSSCPPhytolith} (7 células curtas silicosas de gramíneas, com atributo obrigatório \texttt{epidermalOrientation}) e \texttt{SpecializedDiagnosticPhytolith} (8 morfotipos diagnósticos fora do núcleo básico, codificados com prefixo \texttt{CUS\_} segundo a recomendação \textit{Táxon $\rightarrow$ Anatomia $\rightarrow$ Morfologia} do ICPN~2.0)~\cite{Neumann2019InternationalCF}. Essa estrutura permite harmonizar diretamente registros de referência publicados sob o ICPN~1.0 --- a exemplo do levantamento da Caatinga por Coe et al.~\cite{Coe_Ricardo_Sousa_Dias_2017}, onde \textit{Globular granulate}, \textit{Globular echinate}, \textit{Acicular} (tricomas de \textit{Licania rigida}), \textit{Bulliform cuneiform}, \textit{Poliédricos} e \textit{Elongate faceted} (\textit{Croton}~sp.) mapeiam-se de forma unívoca para \texttt{SPH\_ORN}, \texttt{SPH\_ECH}, \texttt{ACU\_BUL}, \texttt{BUL\_FLA}, \texttt{CUS\_DIC\_EPI\_POL} e \texttt{CUS\_SCL\_ELO\_FAC}.
+
+Cada fitólito mantém dependência histórica do sítio (\texttt{formedInLocus}) e da célula moldadora (\texttt{originatesFromCell}). Empregam-se, ainda, dois relatores para separar espécimes físicos de entradas de catálogo e capturar \textbf{formas intermediárias} e \textbf{multiplicidade/redundância taxonômica}:
+
+\begin{itemize}
+  \item \texttt{MorphotypeClassification} (\texttt{relator}): permite atribuir a um \texttt{Phytolith} um ou até dois \texttt{MorphotypeConcept} (\texttt{[0..2]}), viabilizando formas intermediárias previstas no ICPN~2.0 (como \textit{Elongate entire/sinuate}, \texttt{ELO\_ENT / ELO\_SIN}) e fundamentando a relação material derivada \texttt{classifiedAs}.
+  \item \texttt{TaxonomicProductionAssociation} (\texttt{relator}): reifica a relação N:M entre \texttt{MorphotypeConcept} e \texttt{TaxonConcept}, registrando \texttt{diagnosticSpecificity}, \texttt{associatedOrganType}, \texttt{associatedTissueType} e \texttt{associatedCellType}, fundamentando a relação material derivada \texttt{producedByTaxon}.
+\end{itemize}
+
+\subsection{Catálogo Completo de Classes, Gensets, Associações e Enumerações}
+
+As Tabelas~\ref{tab:classes}, \ref{tab:gensets}, \ref{tab:associacoes} e \ref{tab:enums} descrevem individualmente todas as 41 classes, sete conjuntos de generalização, 19 associações principais (mais quatro mediações nomeadas) e 15 espaços de qualidade da versão \texttt{0.4.6} de \texttt{phytoliths}. Cabe registrar que a sintaxe utilizada no código-fonte Tonto (disponível na subpasta \texttt{ontology/} do repositório GitHub indicado no Apêndice~\ref{app:recursos}) segue a gramática atualizada da extensão Tonto para VS Code (ex.: declaração de cabeçalho \texttt{ontology}, natureza de categorias via \texttt{of functional-complexes}, modificador \texttt{const} precedendo tipos de atributos, \texttt{@componenthood}, \texttt{@structural} e \texttt{(addOnly)}), evoluída em relação à especificação inicial apresentada em Coutinho et al.~\cite{doi:10.3233/FAIA241308}.
+
+\FloatBarrier
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{longtable}{@{}r c P{2.65cm} P{1.75cm} P{2.05cm} P{2.30cm} P{3.85cm}@{}}
+\caption{Catálogo completo das 41 classes da ontologia \texttt{phytoliths}.}
+\label{tab:classes}\\
+\toprule
+\textbf{\#} & \textbf{Mód.} & \textbf{Classe} & \textbf{Estereótipo} & \textbf{Superclasse} & \textbf{Atributos} & \textbf{Descrição} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small\itshape Tabela~\ref{tab:classes} (continuação)}\\
+\toprule
+\textbf{\#} & \textbf{Mód.} & \textbf{Classe} & \textbf{Estereótipo} & \textbf{Superclasse} & \textbf{Atributos} & \textbf{Descrição} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r@{}}{\small\itshape Continua na próxima página}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & A & \texttt{Mineralization\-Process} & \texttt{event} & --- & \texttt{briefDescription: const string [0..1]} & Processo físico-químico durativo produtor de fase mineral sólida; \textit{ultimate sortal} da hierarquia de eventos. \\
+2 & A & \texttt{Abiotic\-Mineralization} & \texttt{subkind} & \texttt{Mineralization\-Process} & \texttt{mineralPhase: const string [0..1]} & Precipitação geológica ou inorgânica sem mediação de organismos vivos (ex.: quartzo, vidro vulcânico). \\
+3 & A & \texttt{Biomineralization} & \texttt{subkind} & \texttt{Mineralization\-Process} & --- & Formação mineral controlada ou induzida por organismos vivos em seus tecidos ou compartimentos. \\
+4 & A & \texttt{Biosilicification} & \texttt{subkind} & \texttt{Bio\-mineralization} & --- & Biomineralização de opala-A a partir de $\mathrm{H_4SiO_4}$, decomposta estruturalmente em absorção e polimerização. \\
+5 & A & \texttt{NonSiliceous\-Biomineralization} & \texttt{subkind} & \texttt{Bio\-mineralization} & --- & Biomineralização de fases não silicosas, como oxalato de cálcio, carbonato de cálcio (cistólitos) ou fosfatos. \\
+6 & A & \texttt{SiliconUptake} & \texttt{event} & --- & --- & Subevento correspondente à captação e ao transporte transmembrana de silício como $\mathrm{H_4SiO_4}$. \\
+7 & A & \texttt{Silica\-Polymerization} & \texttt{event} & --- & --- & Subevento no qual o $\mathrm{H_4SiO_4}$ concentrado polimeriza-se e solidifica-se em opala-A biogênica. \\
+8 & A & \texttt{MonosilicicAcid} & \texttt{quantity} & --- & \texttt{chemicalFormula: const string [1]}; \texttt{concentrationMm: number [0..1]} & Porção de ácido monossilícico dissolvido ($\mathrm{H_4SiO_4}$), precursor químico biodisponível universal da biossilicificação. \\
+9 & A & \texttt{Organism} & \texttt{category} (func.-compl.) & --- & \texttt{scientificName: string [0..1]} & Categoria geral de organismos vivos nos domínios da vida (\textit{Bacteria}, \textit{Archaea}, \textit{Eukarya}). \\
+10 & A & \texttt{Eukaryote} & \texttt{category} (func.-compl.) & \texttt{Organism} & --- & Organismo eucarioto (\textit{Eukarya}, núcleo membranoso e organelas), abrangendo todas as linhagens silicificadoras mapeadas. \\
+11 & A & \texttt{Viridiplantae} & \texttt{category} (func.-compl.) & \texttt{Eukaryote} & --- & Clado das plantas verdes (clorofila \textit{b}, amido, flagelo estrelado), reunindo \textit{Chlorophyta} e \textit{Streptophyta}. \\
+12 & A & \texttt{Streptophyta} & \texttt{category} (func.-compl.) & \texttt{Viridiplantae} & --- & Clado de \textit{Viridiplantae} (estrutura flagelar/citoesqueleto multicamada), reunindo algas carófitas e \textit{Embryophyta}. \\
+13 & A & \texttt{SiliceousSponge} & \texttt{kind} & \texttt{Eukaryote} & --- & Esponja silicosa (Animalia, Porifera) produtora de espículas silicosas em silicassomos. \\
+14 & A & \texttt{Diatom} & \texttt{kind} & \texttt{Eukaryote} & --- & Microalga unicelular (SAR / Bacillariophyta) produtora de frústulas silicosas em SDVs. \\
+15 & A & \texttt{Silicoflagellate} & \texttt{kind} & \texttt{Eukaryote} & --- & Microalga flagelada marinha (Dictyochophyceae) produtora de esqueletos internos tubulares em SDVs (vesículas de deposição de sílica). \\
+16 & A & \texttt{Radiolarian} & \texttt{kind} & \texttt{Eukaryote} & --- & Protista unicelular marinho (Rhizaria / Radiozoa) produtor de endoesqueletos celulares silicosos em SDVs. \\
+17 & A & \texttt{BiogenicSilica\-Structure} & \texttt{kind} & --- & \texttt{structureType [1]}; \texttt{isOptically\-Isotropic [0..1]} & Estrutura sólida de sílica amorfa hidratada (opala-A) resultante de biossilicificação. \\
+18 & A & \texttt{Silicification\-Compartment} & \texttt{kind} & --- & \texttt{compartmentType [1]} & Microcompartimento celular, organelar ou anatômico que hospeda a polimerização (SDV, silicassomo ou lócus). \\
+19 & A & \texttt{Silicification\-Agent} & \texttt{category} (func.-compl.) & --- & \texttt{agentName [1]}; \texttt{briefDescription [0..1]} & Categoria geral de agentes bioquímicos orgânicos atuantes no transporte de silício ou na precipitação de sílica. \\
+20 & A & \texttt{ProteicMediator} & \texttt{kind} & \texttt{Silicification\-Agent} & --- & Agente de natureza proteica (transportador, enzima ou proteína estrutural) envolvido na biossilicificação. \\
+21 & A & \texttt{NonProteic\-Mediator} & \texttt{kind} & \texttt{Silicification\-Agent} & --- & Polímero orgânico não proteico modulador da deposição (ex.: poliaminas LCPAs, calose, hemicelulose). \\
+22 & A & \texttt{SiliconTransporter\-Protein} & \texttt{subkind} & \texttt{Proteic\-Mediator} & --- & Proteína transmembrana de absorção/transporte de silício como $\mathrm{H_4SiO_4}$ (ex.: Lsi1, Lsi2, Lsi6, SIT, SIT-L). \\
+23 & A & \texttt{SilicaPrecipitation\-Protein} & \texttt{subkind} & \texttt{Proteic\-Mediator} & --- & Proteína catalítica, nucleadora ou estrutural de precipitação de sílica (ex.: Slp1, Silicatein, Silaffin). \\
+24 & B & \texttt{Embryophyta} & \texttt{kind} & \texttt{Streptophyta} & \texttt{accumulation\-Strategy [0..1]}; \texttt{siliconDryMass\-Percent [0..1]} & Planta terrestre (esporófito multicelular, embrião, gametângios, esporângio, cutícula). \\
+25 & B & \texttt{PlantOrgan} & \texttt{kind} & --- & \texttt{organType [1]} & Órgão macroscópico de uma embriófita (folha, colmo, inflorescência, bráctea, fruto, semente ou madeira). \\
+26 & B & \texttt{PlantTissue} & \texttt{kind} & --- & \texttt{tissueType [1]} & Aparato tecidual componente de um órgão (epiderme, bainha vascular, parênquima, esclerênquima ou xilema). \\
+27 & B & \texttt{PlantCell} & \texttt{kind} & --- & \texttt{cellType [1]} & Unidade celular vegetal que serve de molde anatômico para a formação de um fitólito. \\
+28 & B & \texttt{PlantSilicification\-Locus} & \texttt{subkind} & \texttt{Silicification\-Compartment} & \texttt{locusType [1]} & Sítio subcelular vegetal de deposição (lúmen celular, parede celular, espaço intercelular ou subcutícula). \\
+29 & B & \texttt{AdaptiveFunction} & \texttt{intrinsic\-Mode} & --- & \texttt{briefDescription [0..1]} & Disposição adaptativa conferida pela silicificação à embriófita viva; \textit{ultimate sortal} de modo intrínseco. \\
+30 & B & \texttt{Mechanical\-Support} & \texttt{subkind} & \texttt{Adaptive\-Function} & --- & Rigidez mecânica de colmos e folhas, prevenindo acamamento e melhorando interceptação luminosa. \\
+31 & B & \texttt{AntiHerbivory\-Defense} & \texttt{subkind} & \texttt{Adaptive\-Function} & --- & Abrasividade tecidual que protege contra insetos e mamíferos herbívoros. \\
+32 & B & \texttt{PathogenBarrier} & \texttt{subkind} & \texttt{Adaptive\-Function} & --- & Barreira física silicificada que restringe a penetração de hifas fúngicas e microrganismos patogênicos. \\
+33 & B & \texttt{AbioticStress\-Mitigation} & \texttt{subkind} & \texttt{Adaptive\-Function} & --- & Redução de transpiração cuticular sob seca e mitigação de toxidez por alumínio, metais pesados, salinidade e UV. \\
+34 & C & \texttt{Phytolith} & \texttt{subkind} & \texttt{BiogenicSilica\-Structure} & \texttt{shape3D}, \texttt{marginType}, \texttt{surfaceTexture}, \texttt{lengthUm}, \texttt{widthUm} & Corpo microscópico vegetal de sílica amorfa hidratada (silicofitólito) formado em embriófitas. \\
+35 & C & \texttt{GeneralMorphotype\-Phytolith} & \texttt{subkind} & \texttt{Phytolith} & --- & Fitólito pertencente ao grupo dos 12 morfotipos gerais padronizados pelo ICPN~2.0. \\
+36 & C & \texttt{GSSCPPhytolith} & \texttt{subkind} & \texttt{Phytolith} & \texttt{epidermal\-Orientation [1]} & Célula curta silicosa de gramínea (7 morfotipos GSSCP do ICPN~2.0), exigindo orientação epidérmica. \\
+37 & C & \texttt{Specialized\-DiagnosticPhytolith} & \texttt{subkind} & \texttt{Phytolith} & --- & Fitólito diagnóstico especializado fora do núcleo básico dos 19 do ICPN~2.0 (códigos \texttt{CUS\_}). \\
+38 & C & \texttt{Morphotype\-Concept} & \texttt{kind} & --- & \texttt{icpnCode [1]}; \texttt{canonicalName [1]}; \texttt{isDiagnostic [1]} & Entrada catalográfica padronizada de um morfotipo no sistema ICPN~2.0 e sua extensão \texttt{CUS\_}. \\
+39 & C & \texttt{TaxonConcept} & \texttt{kind} & --- & \texttt{scientificName [1]}; \texttt{taxonomicRank [1]}; \texttt{photosynthetic\-Pathway [0..1]} & Entrada catalográfica de uma linhagem botânica e sua via fotossintética predominante ($\mathrm{C_3}$, $\mathrm{C_4}$ ou CAM). \\
+40 & C & \texttt{Morphotype\-Classification} & \texttt{relator} & --- & --- & Registro relacional que atribui 1 ou até 2 conceitos morfotípicos a um fitólito (formas intermediárias). \\
+41 & C & \texttt{Taxonomic\-Production\-Association} & \texttt{relator} & --- & \texttt{diagnostic\-Specificity [1]}; \texttt{associatedOrgan\-Type}; \texttt{associatedTissue\-Type}; \texttt{associatedCell\-Type} & Relator que reifica a relação N:M entre \texttt{MorphotypeConcept} e \texttt{TaxonConcept}, modelando multiplicidade, redundância e origem anatômica. \\
+\end{longtable}
+\endgroup
+\FloatBarrier
+
+\begin{table}[htbp]
+  \caption{Conjuntos de generalização (\texttt{genset}) da ontologia \texttt{phytoliths}.}
+  \label{tab:gensets}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}r c P{3.25cm} P{1.85cm} P{2.65cm} P{4.85cm}@{}}
+    \toprule
+    \textbf{\#} & \textbf{Mód.} & \textbf{Genset} & \textbf{Restrições} & \textbf{General} & \textbf{Specifics} \\
+    \midrule
+    1 & A & \texttt{MineralizationOrigin} & \texttt{disjoint complete} & \texttt{Mineralization\-Process} & \texttt{AbioticMineralization}, \texttt{Biomineralization} \\
+    2 & A & \texttt{Biomineralization\-ChemicalType} & \texttt{disjoint complete} & \texttt{Biomineralization} & \texttt{Biosilicification}, \texttt{NonSiliceousBiomineralization} \\
+    3 & A & \texttt{EukaryoteLineage} & \texttt{disjoint} (aberta) & \texttt{Eukaryote} & \texttt{Viridiplantae}, \texttt{SiliceousSponge}, \texttt{Diatom}, \texttt{Silicoflagellate}, \texttt{Radiolarian} \\
+    4 & A & \texttt{Silicification\-AgentKind} & \texttt{disjoint complete} & \texttt{Silicification\-Agent} & \texttt{ProteicMediator}, \texttt{NonProteicMediator} \\
+    5 & A & \texttt{ProteicMediatorKind} & \texttt{disjoint complete} & \texttt{ProteicMediator} & \texttt{SiliconTransporterProtein}, \texttt{SilicaPrecipitationProtein} \\
+    6 & B & \texttt{AdaptiveFunctionKind} & \texttt{disjoint} (aberta) & \texttt{AdaptiveFunction} & \texttt{MechanicalSupport}, \texttt{AntiHerbivoryDefense}, \texttt{PathogenBarrier}, \texttt{AbioticStressMitigation} \\
+    7 & C & \texttt{PhytolithMorphotype\-Group} & \texttt{disjoint complete} & \texttt{Phytolith} & \texttt{GeneralMorphotypePhytolith}, \texttt{GSSCPPhytolith}, \texttt{SpecializedDiagnosticPhytolith} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{longtable}{@{}r c P{2.35cm} P{1.90cm} P{4.55cm} P{4.00cm}@{}}
+\caption{Catálogo completo das 19 associações principais e quatro mediações nomeadas (M1--M4) de \texttt{phytoliths}.}
+\label{tab:associacoes}\\
+\toprule
+\textbf{\#} & \textbf{Mód.} & \textbf{Associação} & \textbf{Estereótipo} & \textbf{Assinatura (Extremidades e Mutabilidade)} & \textbf{Descrição Semântica} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\itshape Tabela~\ref{tab:associacoes} (continuação)}\\
+\toprule
+\textbf{\#} & \textbf{Mód.} & \textbf{Associação} & \textbf{Estereótipo} & \textbf{Assinatura (Extremidades e Mutabilidade)} & \textbf{Descrição Semântica} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r@{}}{\small\itshape Continua na próxima página}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & A & \texttt{hasUptakeStage} & \texttt{@structural} & \texttt{Biosilicification (const) [1] <>-- [1..*] (const) SiliconUptake} & Decompõe estruturalmente a biossilicificação em sua(s) etapa(s) de absorção de silício. \\
+2 & A & \texttt{hasPolymerization\-Stage} & \texttt{@structural} & \texttt{Biosilicification (const) [1] <>-- [1..*] (const) SilicaPolymerization} & Decompõe estruturalmente a biossilicificação em sua(s) etapa(s) de polimerização de sílica. \\
+3 & A & \texttt{dependsOnUptake} & \texttt{@historical\-Dependence} & \texttt{SilicaPolymerization (const) [0..*] -- [1..*] (const) SiliconUptake} & Dependência causal/histórica da polimerização em relação à absorção prévia de silício. \\
+4 & A & \texttt{performs} & \texttt{@participation} & \texttt{Organism (const) [1] -- [0..*] (addOnly) Biomineralization} & Vincula qualquer organismo vivo ao processo de biomineralização que ele executa. \\
+5 & A & \texttt{performs\-Biosilicification} & \texttt{@participation} & \texttt{Eukaryote (const) [1] -- [0..*] (addOnly) Biosilicification} & Conecta especificamente um eucarioto produtor ao evento de biossilicificação que realiza. \\
+6 & A & \texttt{consumedIn\-Biosilicification} & \texttt{@participation} & \texttt{MonosilicicAcid (const) [1..*] -- [0..*] (addOnly) Biosilicification} & Liga o ácido monossilícico consumido como substrato químico à biossilicificação. \\
+7 & A & \texttt{mediatesUptake} & \texttt{@participation} & \texttt{SiliconTransporterProtein (const) [0..*] -- [0..*] (addOnly) SiliconUptake} & Liga proteínas transportadoras (Lsi1, Lsi2, SIT, SIT-L) à etapa de absorção que medeiam. \\
+8 & A & \texttt{catalyzes\-Polymerization} & \texttt{@participation} & \texttt{SilicaPrecipitationProtein (const) [0..*] -- [0..*] (addOnly) SilicaPolymerization} & Liga proteínas precipitadoras (Slp1, Silicatein, Silaffin) à polimerização que catalisam. \\
+9 & A & \texttt{modulates\-Polymerization} & \texttt{@participation} & \texttt{NonProteicMediator (const) [0..*] -- [0..*] (addOnly) SilicaPolymerization} & Liga mediadores não proteicos (LCPAs, calose) à etapa de polimerização que modulam. \\
+10 & A & \texttt{hosts\-Polymerization} & \texttt{@participation} & \texttt{SilicificationCompartment (const) [1..*] -- [0..*] (addOnly) SilicaPolymerization} & Liga o compartimento celular ou anatômico à polimerização que ocorre em seu interior. \\
+11 & A & \texttt{createdIn} & \texttt{@creation} & \texttt{BiogenicSilicaStructure (const) [1..*] -- [1] (const) SilicaPolymerization} & Vincula a estrutura de biossílica ao subevento de polimerização que a trouxe à existência. \\
+12 & B & \textit{(caracterização)} & \texttt{@character\-ization} & \texttt{AdaptiveFunction [0..*] -- [1] (const) Embryophyta} & Liga por inerência cada função adaptativa à embriófita viva portadora. \\
+13 & B & \texttt{hasOrgan} & \texttt{@component\-hood} & \texttt{Embryophyta (const) [1] <>-- [1..*] PlantOrgan} & Relação parte-todo funcional entre a embriófita e seus órgãos constituintes. \\
+14 & B & \texttt{composedOfTissue} & \texttt{@component\-hood} & \texttt{PlantOrgan (const) [1] <>-- [1..*] PlantTissue} & Relação parte-todo funcional entre um órgão vegetal e seus tecidos constituintes. \\
+15 & B & \texttt{composedOfCell} & \texttt{@component\-hood} & \texttt{PlantTissue (const) [1] <>-- [1..*] PlantCell} & Relação parte-todo funcional entre um tecido vegetal e suas células constituintes. \\
+16 & C & \texttt{formedInLocus} & \texttt{@historical\-Dependence} & \texttt{Phytolith (addOnly) [0..*] -- [1..*] (const) PlantSilicificationLocus} & Dependência histórica entre um fitólito e o lócus subcelular vegetal onde se formou. \\
+17 & C & \texttt{originatesFromCell} & \texttt{@historical\-Dependence} & \texttt{Phytolith (addOnly) [0..*] -- [0..1] (const) PlantCell} & Dependência histórica entre um fitólito e a célula vegetal que serviu de molde. \\
+18 & C & \texttt{classifiedAs} & \texttt{@material} & \texttt{Phytolith [0..*] -- [0..2] MorphotypeConcept} (de \texttt{MorphotypeClassification}) & Relação material derivada que associa o fitólito a 1 ou até 2 conceitos morfotípicos. \\
+19 & C & \texttt{producedByTaxon} & \texttt{@material} & \texttt{MorphotypeConcept [0..*] -- [0..*] TaxonConcept} (de \texttt{TaxonomicProductionAssociation}) & Relação material N:M derivada que associa conceitos morfotípicos aos táxons produtores. \\
+M1 & C & \texttt{classifiesPhytolith} & \texttt{@mediation} & \texttt{MorphotypeClassification [0..2] -- [1] (const) Phytolith} & Mediação interna vinculando o registro de classificação ao fitólito (máximo de 2 por espécime). \\
+M2 & C & \texttt{assignsMorphotype} & \texttt{@mediation} & \texttt{MorphotypeClassification [0..*] -- [1] (const) MorphotypeConcept} & Mediação interna vinculando o registro de classificação ao conceito de morfotipo atribuído. \\
+M3 & C & \texttt{involvesMorphotype} & \texttt{@mediation} & \texttt{TaxonomicProductionAssociation [0..*] -- [1] (const) MorphotypeConcept} & Mediação interna vinculando a associação taxonômica ao conceito de morfotipo produzido. \\
+M4 & C & \texttt{involvesTaxon} & \texttt{@mediation} & \texttt{TaxonomicProductionAssociation [0..*] -- [1] (const) TaxonConcept} & Mediação interna vinculando a associação taxonômica ao táxon botânico produtor. \\
+\end{longtable}
+\endgroup
+\FloatBarrier
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{longtable}{@{}c P{3.2cm} c P{9.1cm}@{}}
+\caption{Espaços de qualidade (15 enumerações) definidos em \texttt{phytoliths}.}
+\label{tab:enums}\\
+\toprule
+\textbf{Mód.} & \textbf{Enumeração} & \textbf{Qtd.} & \textbf{Literais Padronizados} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\small\itshape Tabela~\ref{tab:enums} (continuação)}\\
+\toprule
+\textbf{Mód.} & \textbf{Enumeração} & \textbf{Qtd.} & \textbf{Literais Padronizados} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+A & \texttt{BiogenicStructureType} & 5 & \texttt{Phytolith}, \texttt{SpongeSpicule}, \texttt{DiatomFrustule}, \texttt{SilicoflagellateSkeleton}, \texttt{RadiolarianEndoskeleton}. \\
+A & \texttt{CompartmentType} & 3 & \texttt{PlantSilicificationLocus}, \texttt{SilicaDepositionVesicle}, \texttt{Silicasome}. \\
+B & \texttt{SiliconAccumulation\-Strategy} & 3 & \texttt{ActiveAccumulator}, \texttt{IntermediatePassive}, \texttt{LowExcluder}. \\
+B & \texttt{PlantLocusType} & 4 & \texttt{CellLumen}, \texttt{CellWall}, \texttt{IntercellularSpace}, \texttt{SubCuticularLayer}. \\
+B & \texttt{PlantOrganType} & 7 & \texttt{Leaf}, \texttt{Culm}, \texttt{Inflorescence}, \texttt{Bract}, \texttt{Fruit}, \texttt{Seed}, \texttt{Wood}. \\
+B & \texttt{PlantTissueType} & 5 & \texttt{Epidermis}, \texttt{VascularSheath}, \texttt{Parenchyma}, \texttt{Sclerenchyma}, \texttt{Xylem}. \\
+B & \texttt{PlantCellType} & 7 & \texttt{ShortSilicaCell}, \texttt{LongEpidermalCell}, \texttt{BulliformCell}, \texttt{Trichome}, \texttt{TrachearyElement}, \texttt{StegmataCell}, \texttt{SclereidCell}. \\
+C & \texttt{Shape3D} & 11 & \texttt{Spheroid}, \texttt{Conical}, \texttt{Blocky}, \texttt{Bilobate}, \texttt{Polylobate}, \texttt{Cross}, \texttt{Saddle}, \texttt{Flabellate}, \texttt{Elongate}, \texttt{Polyhedral}, \texttt{Jigsaw}. \\
+C & \texttt{MarginType} & 5 & \texttt{Crenate}, \texttt{Dendritic}, \texttt{Dentate}, \texttt{Entire}, \texttt{Sinuate}. \\
+C & \texttt{SurfaceTexture} & 7 & \texttt{Echinate}, \texttt{Facetate}, \texttt{Granulate}, \texttt{Ornate}, \texttt{Papillar}, \texttt{Psilate}, \texttt{Striate}. \\
+C & \texttt{EpidermalOrientation} & 3 & \texttt{Longitudinal}, \texttt{Transverse}, \texttt{Oblique}. \\
+C & \texttt{PhotosyntheticPathway} & 3 & \texttt{C3}, \texttt{C4}, \texttt{CAM}. \\
+C & \texttt{DiagnosticSpecificity} & 6 & \texttt{SpeciesSpecific}, \texttt{GenusSpecific}, \texttt{SubfamilySpecific}, \texttt{FamilySpecific}, \texttt{FunctionalGroup}, \texttt{NonDiagnostic}. \\
+C & \texttt{MorphotypeCanonical\-Name} & 27 & \textbf{12 Gerais:} \texttt{SpheroidPsilate}, \texttt{SpheroidEchinate}, \texttt{SpheroidOrnate}, \texttt{AcuteBulbosus}, \texttt{Blocky}, \texttt{BulliformFlabellate}, \texttt{ElongateEntire}, \texttt{ElongateSinuate}, \texttt{ElongateDentate}, \texttt{ElongateDendritic}, \texttt{Papillate}, \texttt{Tracheary}. \textbf{7 GSSCP:} \texttt{Bilobate}, \texttt{Polylobate}, \texttt{Cross}, \texttt{Saddle}, \texttt{Rondel}, \texttt{Trapezoid}, \texttt{Crenate}. \textbf{8 Especializados:} \texttt{ZeaGlumeRondel}, \texttt{OryzaGlumeBipeaked}, \texttt{CucurbitaEpicarpSpheroid}, \texttt{MusaSeedVolcaniform}, \texttt{StegmataConicalHat}, \texttt{DicotEpidermisJigsaw}, \texttt{DicotEpidermisPolyhedral}, \texttt{SclereidElongateFacetate}. \\
+C & \texttt{MorphotypeICPNCode} & 27 & \textbf{12 Gerais:} \texttt{SPH\_PSI}, \texttt{SPH\_ECH}, \texttt{SPH\_ORN}, \texttt{ACU\_BUL}, \texttt{BLO}, \texttt{BUL\_FLA}, \texttt{ELO\_ENT}, \texttt{ELO\_SIN}, \texttt{ELO\_DET}, \texttt{ELO\_DEN}, \texttt{PAP}, \texttt{TRA}. \textbf{7 GSSCP:} \texttt{BIL}, \texttt{POL}, \texttt{CRO}, \texttt{SAD}, \texttt{RON}, \texttt{TRZ}, \texttt{CRE}. \textbf{8 Customizados (\texttt{CUS\_}):} \texttt{CUS\_ZEA\_GLU\_RON}, \texttt{CUS\_ORY\_GLU\_BIP}, \texttt{CUS\_CUC\_EPI\_SPH}, \texttt{CUS\_MUS\_SEE\_VOL}, \texttt{CUS\_STE\_CON\_HAT}, \texttt{CUS\_DIC\_EPI\_JIG}, \texttt{CUS\_DIC\_EPI\_POL}, \texttt{CUS\_SCL\_ELO\_FAC}. \\
+\end{longtable}
+\endgroup
+\FloatBarrier
+
+%% ============================================================================
+\section{Ontologia Operacional (OWL/gUFO), Instanciação e Avaliação via \texttt{SPARQL}}
+\label{sec:operacional}
+
+\subsection{Geração Automática em OWL~2/gUFO via Tonto}
+
+A ontologia operacional em OWL~2 (serializada em Turtle e disponibilizada na subpasta \texttt{ontology/} do repositório GitHub indicado no Apêndice~\ref{app:recursos}) é derivada automaticamente a partir de \texttt{phytoliths-ontology.tonto} por meio da integração da extensão Tonto para VS Code com o ecossistema \texttt{ontouml-server}~\cite{doi:10.3233/FAIA241308}, adotando o \textit{namespace} planejado \texttt{http://purl.org/wdomingues/phytoliths-ontology/ttl\#} (versão \texttt{0.4.6}). A transformação gera artefatos alinhados à implementação leve \textbf{gUFO}~\cite{almeida2019gufo,almeida2026gufo,dagstuhl-artifact-28361}, preservando as distinções fundacionais (\texttt{gufo:Event}, \texttt{gufo:FunctionalComplex}, \texttt{gufo:Quantity}, \texttt{gufo:IntrinsicMode}, \texttt{gufo:Relator}, \texttt{gufo:inheresIn}, \texttt{gufo:mediates}, \texttt{gufo:participatedIn}, \texttt{gufo:wasCreatedIn}, \texttt{gufo:isEventProperPartOf}) e as restrições de disjunção e completude dos sete conjuntos de generalização. Como observado por Coutinho et al.~\cite{doi:10.3233/FAIA241308}, a serialização resultante em Turtle/OWL apresenta maior verbosidade devido ao uso de \textit{punning} em OWL~2 para representar a instanciação da taxonomia de tipos da UFO. Após a exportação, a consistência lógica do conjunto TBox + ABox é verificada por raciocinador automático (HermiT no Protégé) e carregada em motor \texttt{SPARQL} (Stardog Studio).
+
+\subsection{Exemplos de Instanciação com Diagramas de Grafos}
+
+O ABox de teste (disponível em formato Turtle na subpasta \texttt{ontology/} do repositório GitHub detalhado no Apêndice~\ref{app:recursos}, através do arquivo \texttt{phytoliths-ontology-instances.ttl}) instancia os três tipos de mineralização (\texttt{AbioticMineralization}, \texttt{NonSiliceousBiomineralization} e \texttt{Biosilicification}), os cinco grupos eucariotos (\textit{Zea mays}, \textit{Suberites domuncula}, \textit{Thalassiosira pseudonana}, \textit{Dictyocha speculum} e \textit{Hexacontium asteracanthion}), os três grupos morfotípicos (\texttt{General}, \texttt{GSSCP} e \texttt{Specialized/CUS\_}), uma forma intermediária ICPN~2.0 (\texttt{ELO\_ENT / ELO\_SIN}), as três vias fotossintéticas ($\mathrm{C_3}$, $\mathrm{C_4}$ e CAM) e um caso empírico de redundância taxonômica: a produção de \texttt{SPH\_ECH} (\textit{Spheroid echinate}) tanto por \textit{Arecaceae} ($\mathrm{C_3}$, ex.\ \textit{Syagrus cearensis} e \textit{Copernicia prunifera}) quanto por \textit{Bromeliaceae} (CAM, ex.\ \textit{Encholirium spectabile}), conforme documentado nas coleções de referência da Caatinga por Coe et al.~\cite{Coe_Ricardo_Sousa_Dias_2017}.
+
+A Figura~\ref{fig:grafo-zea} apresenta o primeiro diagrama de grafo de instanciação, percorrendo ponta a ponta os Módulos A, B e C em \textit{Zea mays}, enquanto a Figura~\ref{fig:grafo-inter-red} ilustra a classificação de forma intermediária (\texttt{0..2}) e a reificação da redundância taxonômica no Módulo C.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/zea-mays-graph.tex}
+  \caption{Grafo de instanciação 1: cadeia integrada ponta a ponta em \textit{Zea mays} atravessando os Módulos A (biossilicificação decomposta e agentes bioquímicos), B (anatomia de bráctea e função adaptativa) e C (classificação morfotípica \texttt{CUS\_ZEA\_GLU\_RON} e associação taxonômica).}
+  \label{fig:grafo-zea}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/redundancy-intermediate-graph.tex}
+  \caption{Grafo de instanciação 2: (a)~classificação de forma intermediária ICPN~2.0 (\texttt{ELO\_ENT / ELO\_SIN}, cardinalidade máxima \texttt{0..2}) e (b)~redundância taxonômica reificada em \texttt{TaxonomicProductionAssociation} para \texttt{SPH\_ECH} entre \textit{Arecaceae} ($\mathrm{C_3}$) e \textit{Bromeliaceae} (CAM), fundamentada em evidências empíricas da Caatinga~\cite{Coe_Ricardo_Sousa_Dias_2017}.}
+  \label{fig:grafo-inter-red}
+\end{figure}
+\FloatBarrier
+
+\subsection{Verificação e Validação via Consultas \texttt{SPARQL} (QC1--QC6)}
+
+As consultas abaixo foram projetadas sobre o prefixo \texttt{phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl\#>} (correspondente ao \texttt{@namespace} definido em \texttt{phytoliths-ontology.tonto}) e verificam integralmente as seis Questões de Competência. Inclui-se, também, ao final uma consulta \texttt{ASK} de auditoria operacional para o limite de formas intermediárias (\texttt{0..2}) do ICPN~2.0~\cite{Neumann2019InternationalCF}.
+%Além disso, como Coutinho et al.~\cite{doi:10.3233/FAIA241308} apontam que o Tonto ainda não oferece suporte nativo à especificação de invariantes e regras de derivação (recomendando linguagens complementares como \texttt{SPARQL} e SHACL), inclui-se ao final uma consulta \texttt{ASK} de auditoria operacional para o limite de formas intermediárias (\texttt{0..2}) do ICPN~2.0~\cite{Neumann2019InternationalCF}.% Inclui-se, também, ao final uma consulta \texttt{ASK} de auditoria operacional para o limite de formas intermediárias (\texttt{0..2}) do ICPN~2.0~\cite{Neumann2019InternationalCF}.
+
+\subsubsection{Verificação da QC1 (Mineralização Abiótica \textit{vs.}\ Biomineralização)}
+
+\begin{lstlisting}[caption={Consulta 	\texttt{SPARQL} para verificação da QC1.},label={lst:qc1}]
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT DISTINCT ?process ?processType ?mineralPhase ?organismName
+                ?precursorFormula ?compartmentType ?structureType
+WHERE {
+  ?process a ?processType .
+  FILTER(?processType IN (
+    phytoliths:AbioticMineralization,
+    phytoliths:NonSiliceousBiomineralization,
+    phytoliths:Biosilicification
+  ))
+  OPTIONAL { ?process phytoliths:mineralPhase ?mineralPhase . }
+  OPTIONAL { ?org phytoliths:performs ?process ; phytoliths:scientificName ?organismName . }
+  OPTIONAL { ?acid phytoliths:consumedInBiosilicification ?process ; phytoliths:chemicalFormula ?precursorFormula . }
+  OPTIONAL {
+    ?process phytoliths:hasPolymerizationStage ?poly .
+    ?comp phytoliths:hostsPolymerization ?poly ; phytoliths:compartmentType ?compartmentType .
+    ?struct phytoliths:createdIn ?poly ; phytoliths:structureType ?structureType .
+  }
+}
+ORDER BY ?processType ?organismName
+\end{lstlisting}
+
+\begin{table}[htbp]
+  \caption{Resultado validado da consulta 	\texttt{SPARQL} da QC1 sobre o ABox de teste.}
+  \label{tab:res-qc1}
+  \scriptsize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}P{2.25cm} P{2.40cm} P{1.85cm} P{2.25cm} c P{2.50cm} P{2.45cm}@{}}
+    \toprule
+    \textbf{\texttt{process}} & \textbf{\texttt{processType}} & \textbf{\texttt{mineralPhase}} & \textbf{\texttt{organismName}} & \textbf{Prec.} & \textbf{\texttt{compartmentType}} & \textbf{\texttt{structureType}} \\
+    \midrule
+    \texttt{data:min\_\-abiot\_01} & \texttt{Abiotic\-Mineralization} & Crystalline Quartz ($\mathrm{SiO_2}$) & --- & --- & --- & --- \\
+    \texttt{data:biosilic\_\-sf\_01} & \texttt{Biosilici\-fication} & --- & \textit{Dictyocha speculum} & \texttt{H4SiO4} & \texttt{Silica\-Deposition\-Vesicle} & \texttt{Silico\-flagellate\-Skeleton} \\
+    \texttt{data:biosilic\_\-rad\_01} & \texttt{Biosilici\-fication} & --- & \textit{Hexacontium asteracanthion} & \texttt{H4SiO4} & \texttt{Silica\-Deposition\-Vesicle} & \texttt{Radiolarian\-Endoskeleton} \\
+    \texttt{data:biosilic\_\-spg\_01} & \texttt{Biosilici\-fication} & --- & \textit{Suberites domuncula} & \texttt{H4SiO4} & \texttt{Silicasome} & \texttt{SpongeSpicule} \\
+    \texttt{data:biosilic\_\-dia\_01} & \texttt{Biosilici\-fication} & --- & \textit{Thalassiosira pseudonana} & \texttt{H4SiO4} & \texttt{Silica\-Deposition\-Vesicle} & \texttt{DiatomFrustule} \\
+    \texttt{data:biosilic\_\-zea\_01} & \texttt{Biosilici\-fication} & --- & \textit{Zea mays} & \texttt{H4SiO4} & \texttt{PlantSilicifi\-cationLocus} & \texttt{Phytolith} \\
+    \texttt{data:biomin\_\-calox\_01} & \texttt{NonSiliceous\-Biominera\-lization} & --- & \textit{Zea mays} & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\textbf{Resultado validado:} conforme sintetizado na Tabela~\ref{tab:res-qc1}, a consulta separa com precisão as três classes da partição de eventos de mineralização. O evento \texttt{data:min\_abiot\_01} (\texttt{AbioticMineralization}) registra apenas a fase inorgânica (\texttt{"Crystalline Quartz (SiO2)"}), sem organismo mediador, precursor $\mathrm{H_4SiO_4}$, compartimento ou estrutura biogênica; \texttt{data:biomin\_calox\_01} (\texttt{NonSiliceousBiomineralization}) evidencia a mediação biológica por \textit{Zea mays}, mas sem consumo de ácido monossilícico nem formação de biossílica; por fim, os cinco eventos de \texttt{Biosilicification} reúnem simultaneamente organismo eucarioto, consumo de $\mathrm{H_4SiO_4}$, compartimento especializado e estrutura sólida de sílica biogênica.
+
+\subsubsection{Verificação da QC2 (Estruturas Silicosas e Compartimentos por Grupo Eucarioto)}
+
+\begin{lstlisting}[caption={Consulta 	\texttt{SPARQL} para verificação da QC2.},label={lst:qc2}]
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT DISTINCT ?eukaryoteGroup ?organismName ?precursor
+                ?compartmentType ?structureType ?isIsotropic
+WHERE {
+  ?org a ?eukaryoteGroup ; phytoliths:performsBiosilicification ?bio .
+  FILTER(?eukaryoteGroup IN (
+    phytoliths:Embryophyta, phytoliths:SiliceousSponge, phytoliths:Diatom,
+    phytoliths:Silicoflagellate, phytoliths:Radiolarian
+  ))
+  OPTIONAL { ?org phytoliths:scientificName ?organismName . }
+  ?acid a phytoliths:MonosilicicAcid ;
+        phytoliths:chemicalFormula ?precursor ;
+        phytoliths:consumedInBiosilicification ?bio .
+  ?bio phytoliths:hasPolymerizationStage ?poly .
+  ?comp phytoliths:hostsPolymerization ?poly ; phytoliths:compartmentType ?compartmentType .
+  ?struct phytoliths:createdIn ?poly ; phytoliths:structureType ?structureType .
+  OPTIONAL { ?struct phytoliths:isOpticallyIsotropic ?isIsotropic . }
+}
+ORDER BY ?eukaryoteGroup
+\end{lstlisting}
+
+\begin{table}[htbp]
+  \caption{Resultado validado da consulta 	\texttt{SPARQL} da QC2 sobre o ABox de teste.}
+  \label{tab:res-qc2}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}P{2.55cm} P{2.85cm} c P{3.30cm} P{3.30cm} c@{}}
+    \toprule
+    \textbf{\texttt{eukaryoteGroup}} & \textbf{\texttt{organismName}} & \textbf{\texttt{precursor}} & \textbf{\texttt{compartmentType}} & \textbf{\texttt{structureType}} & \textbf{Isotr.} \\
+    \midrule
+    \texttt{Diatom} & \textit{Thalassiosira pseudonana} & \texttt{H4SiO4} & \texttt{SilicaDeposition\-Vesicle} & \texttt{DiatomFrustule} & \texttt{true} \\
+    \texttt{Embryophyta} & \textit{Zea mays} & \texttt{H4SiO4} & \texttt{PlantSilicification\-Locus} & \texttt{Phytolith} & \texttt{true} \\
+    \texttt{Radiolarian} & \textit{Hexacontium asteracanthion} & \texttt{H4SiO4} & \texttt{SilicaDeposition\-Vesicle} & \texttt{Radiolarian\-Endoskeleton} & \texttt{true} \\
+    \texttt{SiliceousSponge} & \textit{Suberites domuncula} & \texttt{H4SiO4} & \texttt{Silicasome} & \texttt{SpongeSpicule} & \texttt{true} \\
+    \texttt{Silicoflagellate} & \textit{Dictyocha speculum} & \texttt{H4SiO4} & \texttt{SilicaDeposition\-Vesicle} & \texttt{Silicoflagellate\-Skeleton} & \texttt{true} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\textbf{Resultado validado:} a Tabela~\ref{tab:res-qc2} confirma a cobertura integral das cinco linhagens eucarióticas biossilicificadoras a partir do precursor comum \texttt{H4SiO4}, associando cada grupo ao seu compartimento de polimerização (\texttt{PlantSilicificationLocus} em \texttt{Embryophyta}, \texttt{Silicasome} em \texttt{SiliceousSponge} e \texttt{SilicaDepositionVesicle} nos três grupos do supergrupo SAR) e à respectiva estrutura amorfa opticamente isotrópica (\texttt{isOpticallyIsotropic = true}).
+
+\subsubsection{Verificação da QC3 (Maquinaria Bioquímica Comparada)}
+
+\begin{lstlisting}[caption={Consulta 	\texttt{SPARQL} para verificação da QC3.},label={lst:qc3}]
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT DISTINCT ?eukaryoteGroup ?structureType ?stage ?agentCategory ?agentName
+WHERE {
+  ?org a ?eukaryoteGroup ; phytoliths:performsBiosilicification ?bio .
+  FILTER(?eukaryoteGroup IN (phytoliths:Embryophyta, phytoliths:SiliceousSponge, phytoliths:Diatom))
+  ?bio phytoliths:hasPolymerizationStage ?poly .
+  ?struct phytoliths:createdIn ?poly ; phytoliths:structureType ?structureType .
+  {
+    ?bio phytoliths:hasUptakeStage ?up .
+    ?agent a phytoliths:SiliconTransporterProtein ; phytoliths:agentName ?agentName ; phytoliths:mediatesUptake ?up .
+    BIND("SiliconUptake" AS ?stage)
+    BIND("SiliconTransporterProtein" AS ?agentCategory)
+  } UNION {
+    ?agent a phytoliths:SilicaPrecipitationProtein ; phytoliths:agentName ?agentName ; phytoliths:catalyzesPolymerization ?poly .
+    BIND("SilicaPolymerization" AS ?stage)
+    BIND("SilicaPrecipitationProtein" AS ?agentCategory)
+  } UNION {
+    ?agent a phytoliths:NonProteicMediator ; phytoliths:agentName ?agentName ; phytoliths:modulatesPolymerization ?poly .
+    BIND("SilicaPolymerization" AS ?stage)
+    BIND("NonProteicMediator" AS ?agentCategory)
+  }
+}
+ORDER BY ?eukaryoteGroup ?stage ?agentCategory ?agentName
+\end{lstlisting}
+
+\begin{table}[htbp]
+  \caption{Resultado validado da consulta 	\texttt{SPARQL} da QC3 sobre o ABox de teste.}
+  \label{tab:res-qc3}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}P{2.45cm} P{2.30cm} P{3.10cm} P{4.00cm} P{2.55cm}@{}}
+    \toprule
+    \textbf{\texttt{eukaryoteGroup}} & \textbf{\texttt{structureType}} & \textbf{\texttt{stage}} & \textbf{\texttt{agentCategory}} & \textbf{\texttt{agentName}} \\
+    \midrule
+    \texttt{Diatom} & \texttt{DiatomFrustule} & \texttt{SilicaPolymerization} & \texttt{NonProteicMediator} & LCPA \\
+    \texttt{Diatom} & \texttt{DiatomFrustule} & \texttt{SilicaPolymerization} & \texttt{SilicaPrecipitationProtein} & Cingulin \\
+    \texttt{Diatom} & \texttt{DiatomFrustule} & \texttt{SilicaPolymerization} & \texttt{SilicaPrecipitationProtein} & Silacidin \\
+    \texttt{Diatom} & \texttt{DiatomFrustule} & \texttt{SilicaPolymerization} & \texttt{SilicaPrecipitationProtein} & Silaffin \\
+    \texttt{Diatom} & \texttt{DiatomFrustule} & \texttt{SiliconUptake} & \texttt{SiliconTransporterProtein} & SIT \\
+    \texttt{Embryophyta} & \texttt{Phytolith} & \texttt{SilicaPolymerization} & \texttt{NonProteicMediator} & Callose \\
+    \texttt{Embryophyta} & \texttt{Phytolith} & \texttt{SilicaPolymerization} & \texttt{SilicaPrecipitationProtein} & Siliplant1 (Slp1) \\
+    \texttt{Embryophyta} & \texttt{Phytolith} & \texttt{SiliconUptake} & \texttt{SiliconTransporterProtein} & Lsi1 \\
+    \texttt{Embryophyta} & \texttt{Phytolith} & \texttt{SiliconUptake} & \texttt{SiliconTransporterProtein} & Lsi2 \\
+    \texttt{SiliceousSponge} & \texttt{SpongeSpicule} & \texttt{SilicaPolymerization} & \texttt{SilicaPrecipitationProtein} & Silicatein \\
+    \texttt{SiliceousSponge} & \texttt{SpongeSpicule} & \texttt{SilicaPolymerization} & \texttt{SilicaPrecipitationProtein} & Silintaphin \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\textbf{Resultado validado:} a Tabela~\ref{tab:res-qc3} evidencia a separação estrutural entre a etapa de absorção de silício (\texttt{Lsi1} e \texttt{Lsi2} em \texttt{Embryophyta}; \texttt{SIT} em \texttt{Diatom}) e a etapa de polimerização de sílica, na qual atuam tanto mediadores proteicos precipitadores (\texttt{Siliplant1 (Slp1)} em \texttt{Embryophyta}; \texttt{Silicatein} e \texttt{Silintaphin} em \texttt{SiliceousSponge}; \texttt{Silaffin}, \texttt{Silacidin} e \texttt{Cingulin} em \texttt{Diatom}) quanto mediadores orgânicos não proteicos (\texttt{Callose} em \texttt{Embryophyta} e \texttt{LCPA} em \texttt{Diatom}), demonstrando a convergência funcional com maquinarias moleculares distintas entre linhagens.
+
+\subsubsection{Verificação da QC4 (Compartilhamento de Mediadores e Compartimentos)}
+
+\begin{lstlisting}[caption={Consulta \texttt{SPARQL} para verificação da QC4.},label={lst:qc4}]
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT ?sharedFeatureType ?sharedFeature
+       (COUNT(DISTINCT ?eukaryoteGroup) AS ?groupCount)
+       (GROUP_CONCAT(DISTINCT REPLACE(STR(?eukaryoteGroup), "^.*#", ""); SEPARATOR=", ") AS ?sharingGroups)
+WHERE {
+  ?org a ?eukaryoteGroup ; phytoliths:performsBiosilicification ?bio .
+  FILTER(?eukaryoteGroup IN (
+    phytoliths:Embryophyta, phytoliths:SiliceousSponge, phytoliths:Diatom,
+    phytoliths:Silicoflagellate, phytoliths:Radiolarian
+  ))
+  {
+    ?bio phytoliths:hasUptakeStage ?up .
+    ?agent a phytoliths:SiliconTransporterProtein ; phytoliths:agentName ?rawName ; phytoliths:mediatesUptake ?up .
+    BIND(IF(STRSTARTS(?rawName, "SIT"), "SIT / SIT-L Transporter Family", ?rawName) AS ?sharedFeature)
+    BIND("SiliconTransporterProtein" AS ?sharedFeatureType)
+  } UNION {
+    ?bio phytoliths:hasPolymerizationStage ?poly .
+    ?agent a phytoliths:NonProteicMediator ; phytoliths:agentName ?sharedFeature ; phytoliths:modulatesPolymerization ?poly .
+    BIND("NonProteicMediator" AS ?sharedFeatureType)
+  } UNION {
+    ?bio phytoliths:hasPolymerizationStage ?poly .
+    ?comp phytoliths:hostsPolymerization ?poly ; phytoliths:compartmentType ?compUri .
+    BIND(REPLACE(STR(?compUri), "^.*#", "") AS ?sharedFeature)
+    BIND("SilicificationCompartment" AS ?sharedFeatureType)
+  }
+}
+GROUP BY ?sharedFeatureType ?sharedFeature
+HAVING (COUNT(DISTINCT ?eukaryoteGroup) > 1)
+ORDER BY ?sharedFeatureType ?sharedFeature
+\end{lstlisting}
+
+\begin{table}[htbp]
+  \caption{Resultado validado da consulta \texttt{SPARQL} da QC4 sobre o ABox de teste.}
+  \label{tab:res-qc4}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}P{3.85cm} P{4.00cm} c P{5.85cm}@{}}
+    \toprule
+    \textbf{\texttt{sharedFeatureType}} & \textbf{\texttt{sharedFeature}} & \textbf{Qtd.} & \textbf{\texttt{sharingGroups}} \\
+    \midrule
+    \texttt{NonProteicMediator} & LCPA & 2 & \texttt{Diatom, Silicoflagellate} \\
+    \texttt{SilicificationCompartment} & \texttt{SilicaDepositionVesicle} & 3 & \texttt{Diatom, Radiolarian, Silicoflagellate} \\
+    \texttt{SiliconTransporterProtein} & SIT / SIT-L Transporter Family & 3 & \texttt{Diatom, Radiolarian, Silicoflagellate} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\textbf{Resultado validado:} conforme apresentado na Tabela~\ref{tab:res-qc4}, a agregação com filtro \texttt{HAVING (COUNT(...) > 1)} recupera exatamente os traços compartilhados entre múltiplos grupos eucariotos: a família de transportadores \texttt{SIT / SIT-L} e o compartimento \texttt{SilicaDepositionVesicle} são comuns a \texttt{Diatom}, \texttt{Radiolarian} e \texttt{Silicoflagellate} (3 grupos), enquanto as poliaminas \texttt{LCPA} são compartilhadas por \texttt{Diatom} e \texttt{Silicoflagellate} (2 grupos), confirmando a singularidade da maquinaria vegetal (\texttt{Lsi1}/\texttt{Lsi2}, \texttt{Callose} e \texttt{PlantSilicificationLocus}) e da esponja (\texttt{Silicasome}).
+
+\subsubsection{Verificação da QC5 (Morfotipos Diagnósticos, Táxons e Origem Anatômica)}
+
+\begin{lstlisting}[caption={Consulta \texttt{SPARQL} para verificação da QC5.},label={lst:qc5}]
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT DISTINCT ?icpnCode ?canonicalName ?taxonName ?specificity
+                ?catalogOrgan ?catalogTissue ?catalogCell
+                ?observedGroup ?observedOrgan ?observedTissue ?observedCell ?observedLocus
+WHERE {
+  ?tpa a phytoliths:TaxonomicProductionAssociation ;
+       phytoliths:diagnosticSpecificity ?specificity ;
+       phytoliths:involvesMorphotype ?mc ;
+       phytoliths:involvesTaxon ?tc .
+  OPTIONAL { ?tpa phytoliths:associatedOrganType ?catalogOrgan . }
+  OPTIONAL { ?tpa phytoliths:associatedTissueType ?catalogTissue . }
+  OPTIONAL { ?tpa phytoliths:associatedCellType ?catalogCell . }
+  ?mc a phytoliths:MorphotypeConcept ; phytoliths:icpnCode ?icpnCode ;
+      phytoliths:canonicalName ?canonicalName ; phytoliths:isDiagnostic true .
+  ?tc a phytoliths:TaxonConcept ; phytoliths:scientificName ?taxonName .
+  OPTIONAL {
+    ?ph a ?observedGroup ; phytoliths:classifiedAs ?mc ;
+        phytoliths:formedInLocus/phytoliths:locusType ?observedLocus ;
+        phytoliths:originatesFromCell ?cell .
+    FILTER(?observedGroup IN (
+      phytoliths:GeneralMorphotypePhytolith,
+      phytoliths:GSSCPPhytolith,
+      phytoliths:SpecializedDiagnosticPhytolith
+    ))
+    ?cell phytoliths:cellType ?observedCell .
+    ?tissue phytoliths:composedOfCell ?cell ; phytoliths:tissueType ?observedTissue .
+    ?organ phytoliths:composedOfTissue ?tissue ; phytoliths:organType ?observedOrgan .
+  }
+}
+ORDER BY ?icpnCode ?taxonName
+\end{lstlisting}
+
+\begin{table}[htbp]
+  \caption{Resultado validado da consulta \texttt{SPARQL} da QC5 sobre o ABox de teste.}
+  \label{tab:res-qc5}
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}P{2.20cm} P{1.95cm} P{1.85cm} P{1.85cm} P{2.95cm} P{3.90cm}@{}}
+    \toprule
+    \textbf{\texttt{icpnCode}} & \textbf{\texttt{canonicalName}} & \textbf{\texttt{taxonName}} & \textbf{\texttt{specificity}} & \textbf{Origem Catalográfica (Órg./Tec./Cél.)} & \textbf{Espécime Observado (Grupo; Anatomia + Lócus)} \\
+    \midrule
+    \texttt{BIL} & \texttt{Bilobate} & Panicoideae & \texttt{Subfamily\-Specific} & \texttt{Leaf} / \texttt{Epidermis} / \texttt{ShortSilicaCell} & --- \\
+    \texttt{CRO} & \texttt{Cross} & Panicoideae & \texttt{Subfamily\-Specific} & \texttt{Leaf} / \texttt{Epidermis} / \texttt{ShortSilicaCell} & \texttt{GSSCPPhytolith}; \texttt{Leaf} $\rightarrow$ \texttt{Epidermis} $\rightarrow$ \texttt{ShortSilicaCell} (\texttt{CellLumen}) \\
+    \texttt{CUS\_ZEA\_\-GLU\_RON} & \texttt{ZeaGlume\-Rondel} & \textit{Zea mays} & \texttt{Species\-Specific} & \texttt{Bract} / \texttt{Epidermis} / \texttt{ShortSilicaCell} & \texttt{SpecializedDiagnostic\-Phytolith}; \texttt{Bract} $\rightarrow$ \texttt{Epidermis} $\rightarrow$ \texttt{ShortSilicaCell} (\texttt{CellLumen}) \\
+    \texttt{SAD} & \texttt{Saddle} & Chloridoideae & \texttt{Subfamily\-Specific} & \texttt{Leaf} / \texttt{Epidermis} / \texttt{ShortSilicaCell} & --- \\
+    \texttt{SPH\_ECH} & \texttt{Spheroid\-Echinate} & Arecaceae & \texttt{Family\-Specific} & \texttt{Leaf} / \texttt{Parenchyma} / \texttt{StegmataCell} & --- \\
+    \texttt{SPH\_ECH} & \texttt{Spheroid\-Echinate} & Bromeliaceae & \texttt{Family\-Specific} & \texttt{Leaf} / \texttt{Parenchyma} / \texttt{StegmataCell} & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\textbf{Resultado validado:} a Tabela~\ref{tab:res-qc5} demonstra a integração entre o nível catalográfico (\texttt{TaxonomicProductionAssociation}) e o nível anatômico observado (Módulos B e C). A consulta filtra apenas os morfotipos com \texttt{isDiagnostic = true} (\texttt{BIL}, \texttt{CRO}, \texttt{CUS\_ZEA\_GLU\_RON}, \texttt{SAD} e \texttt{SPH\_ECH}, excluindo os não diagnósticos \texttt{ELO\_ENT} e \texttt{ELO\_SIN}), recupera sua origem anatômica documentada (\texttt{associatedOrganType}, \texttt{associatedTissueType} e \texttt{associatedCellType}) e, para os espécimes com rastreamento celular instanciado, valida a cadeia completa \texttt{PlantOrgan} $\rightarrow$ \texttt{PlantTissue} $\rightarrow$ \texttt{PlantCell} e o lócus subcelular (\texttt{Bract} $\rightarrow$ \texttt{Epidermis} $\rightarrow$ \texttt{ShortSilicaCell} + \texttt{CellLumen} para \texttt{CUS\_ZEA\_GLU\_RON}; \texttt{Leaf} $\rightarrow$ \texttt{Epidermis} $\rightarrow$ \texttt{ShortSilicaCell} + \texttt{CellLumen} para \texttt{CRO}).
+
+\subsubsection{Verificação da QC6 e Auditoria de Integridade do Limite Intermediário}
+
+\begin{lstlisting}[caption={Consulta \texttt{SPARQL} para verificação da QC6.},label={lst:qc6}]
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+SELECT ?phytolith
+       (COUNT(DISTINCT ?mc) AS ?assignedMorphotypeCount)
+       (GROUP_CONCAT(DISTINCT REPLACE(STR(?code), "^.*#", ""); SEPARATOR=" / ") AS ?icpnClassification)
+       (GROUP_CONCAT(DISTINCT CONCAT(?taxonName, " [", REPLACE(STR(?spec), "^.*#", ""),
+                     ", ", REPLACE(STR(?pathway), "^.*#", ""), "]"); SEPARATOR="; ") AS ?associatedTaxaAndPathways)
+WHERE {
+  ?classif a phytoliths:MorphotypeClassification ;
+           phytoliths:classifiesPhytolith ?phytolith ;
+           phytoliths:assignsMorphotype ?mc .
+  ?mc phytoliths:icpnCode ?code .
+  ?tpa a phytoliths:TaxonomicProductionAssociation ;
+       phytoliths:involvesMorphotype ?mc ;
+       phytoliths:involvesTaxon ?tc ;
+       phytoliths:diagnosticSpecificity ?spec .
+  ?tc phytoliths:scientificName ?taxonName ;
+      phytoliths:photosyntheticPathway ?pathway .
+}
+GROUP BY ?phytolith
+ORDER BY ?phytolith
+\end{lstlisting}
+
+\begin{table}[htbp]
+  \caption{Resultado validado da consulta \texttt{SPARQL} da QC6 sobre o ABox de teste.}
+  \label{tab:res-qc6}
+  \footnotesize
+  \begin{tabular}{@{}l c l P{5.8cm}@{}}
+    \toprule
+    \textbf{\texttt{phytolith}} & \textbf{Qtd.} & \textbf{\texttt{icpnClassification}} & \textbf{\texttt{associatedTaxaAndPathways}} \\
+    \midrule
+    \texttt{data:phyto\_cro\_01} & 1 & \texttt{CRO} & Panicoideae [\texttt{SubfamilySpecific}, $\mathrm{C_4}$] \\
+    \texttt{data:phyto\_elo\_inter\_01} & 2 & \texttt{ELO\_ENT / ELO\_SIN} & Poaceae [\texttt{NonDiagnostic}, $\mathrm{C_4}$] \\
+    \texttt{data:phyto\_sph\_ech\_01} & 1 & \texttt{SPH\_ECH} & Arecaceae [\texttt{FamilySpecific}, $\mathrm{C_3}$]; Bromeliaceae [\texttt{FamilySpecific}, CAM] \\
+    \texttt{data:phyto\_wtr\_01} & 1 & \texttt{CUS\_ZEA\_GLU\_RON} & \textit{Zea mays} [\texttt{SpeciesSpecific}, $\mathrm{C_4}$] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+
+\textbf{Resultado validado:} a Tabela~\ref{tab:res-qc6} confirma o funcionamento conjunto dos dois relatores do Módulo C, abrangendo classificações puras de alta resolução (\texttt{data:phyto\_wtr\_01} $\rightarrow$ \texttt{CUS\_ZEA\_GLU\_RON} em \textit{Zea mays} $\mathrm{C_4}$; \texttt{data:phyto\_cro\_01} $\rightarrow$ \texttt{CRO} em Panicoideae $\mathrm{C_4}$), a captura de \textbf{formas intermediárias} previstas no ICPN~2.0 (\texttt{data:phyto\_elo\_inter\_01} com \texttt{assignedMorphotypeCount = 2}, classificado como \texttt{ELO\_ENT / ELO\_SIN}) e a explicitação da \textbf{redundância taxonômica} com vias fotossintéticas distintas (\texttt{data:phyto\_sph\_ech\_01} $\rightarrow$ \texttt{SPH\_ECH}, associado simultaneamente a Arecaceae $\mathrm{C_3}$ e Bromeliaceae CAM).
+
+Complementarmente, a consulta \texttt{ASK} da Listagem~\ref{lst:audit} audita operacionalmente a restrição de cardinalidade \texttt{0..2} de \texttt{MorphotypeClassification}, retornando \texttt{false} sobre o ABox de teste e atestando que nenhuma instância excede o limite de dois conceitos morfotípicos estabelecido pelo ICPN~2.0.
+
+\begin{lstlisting}[caption={Consulta \texttt{SPARQL} de auditoria do limite de formas intermediárias (\texttt{0..2}) do ICPN~2.0.},label={lst:audit}]
+PREFIX phytoliths: <http://purl.org/wdomingues/phytoliths-ontology/ttl#>
+PREFIX data:       <http://purl.org/wdomingues/phytoliths-ontology/data#>
+
+ASK {
+  {
+    SELECT ?phytolith (COUNT(DISTINCT ?mc) AS ?k)
+    WHERE {
+      ?classif a phytoliths:MorphotypeClassification ;
+               phytoliths:classifiesPhytolith ?phytolith ;
+               phytoliths:assignsMorphotype ?mc .
+    }
+    GROUP BY ?phytolith
+    HAVING (COUNT(DISTINCT ?mc) > 2)
+  }
+}
+\end{lstlisting}
+
+%% ============================================================================
+\section{Considerações Finais e Trabalhos Futuros}
+\label{sec:conclusao}
+
+O desenvolvimento da ontologia \texttt{phytoliths} demonstrou o valor prático da análise ontológica fundamentada em UFO/OntoUML para aproximar os subcampos historicamente desconectados da pesquisa sobre o silício nas plantas e em fitólitos~\cite{2026PlSoi.528.1135H}. A refatoração de processos bioquímicos em eventos complexos com decomposição estrutural (\texttt{@structural}) conforme a mereologia extensional da UFO-B~\cite{Almeida2019Events}, a separação entre absorção de silício e precipitação de sílica, a explicitação filogenética até \textit{Embryophyta}~\cite{Judd2002PlantSystematics} e o uso de relatores para modelar formas intermediárias e redundância taxonômica~\cite{10.1007/978-3-030-33223-5_4,Neumann2019InternationalCF} eliminaram ambiguidades recorrentes na literatura.
+
+Alinhando-se às prioridades científicas elencadas por Hodson~\cite{2026PlSoi.528.1135H} e às diretrizes evolutivas do ecossistema Tonto~\cite{doi:10.3233/FAIA241308}, destacam-se quatro frentes de trabalhos futuros sobre este núcleo consolidado:
+\begin{enumerate}
+  \item \textbf{Módulo de Tafonomia, Granulometria e Sequestro de Carbono (PhytOC):} incorporação de matrizes de preservação (solos, paleossolos, sedimentos lacustres, cálculo dentário e artefatos), controle granulométrico sobre percolação e preservação~\cite{Coe_Ricardo_Sousa_Dias_2017}, dissolução alcalina ($\mathrm{pH} > 8{,}0$), alteração térmica/autofluorescência e quantificação do sequestro de carbono em fitólitos de parede celular e dos \textit{trade-offs} Si/C em escala celular~\cite{2026PlSoi.528.1135H}.
+  \item \textbf{Camada Quantitativa de Índices Fitolíticos e Morfometria 3D:} modelagem de assembleias, contagens e cálculo automatizado dos índices de cobertura arbórea ($D/P$), palmeiras ($Pa/P$), clima ($I_c$), aridez ($I_{ph}$) e estresse hídrico ($B_i$)~\cite{Coe_Ricardo_Sousa_Dias_2017} diretamente sobre os códigos \texttt{MorphotypeICPNCode}, incorporando descritores de morfometria 3D e classificadores assistidos por aprendizado de máquina~\cite{2026PlSoi.528.1135H}.
+  \item \textbf{Alinhamento Semântico Federado, Axiomatização e Publicação FAIR:} mapeamento formal de classes para IRIs de \textit{Plant Ontology} (PO), \textit{ChEBI}, \textit{Gene Ontology} (GO) e \textit{NCBITaxon}, formalização de invariantes em \texttt{SHACL/SPARQL} e acoplamento a novos transportadores que conectam absorção à deposição celular~\cite{2026PlSoi.528.1135H}.
+  \item \textbf{Povoamento Semiautomático e Interfaces em Linguagem Natural com LLMs:} uso da ontologia \texttt{phytoliths} em Tonto como esquema formal para guiar Grandes Modelos de Linguagem (LLMs)~\cite{doi:10.3233/FAIA241308} na extração de conhecimento científico, harmonizando nomenclaturas pré-ICPN~2.0 (como em assembleias modernas da Caatinga~\cite{Coe_Ricardo_Sousa_Dias_2017}) em grafos de conhecimento auditáveis.
+\end{enumerate}
+
+%%
+%% Acknowledgments (strictly using CEUR-WS acknowledgments environment)
+\begin{acknowledgments}
+Agradecimentos ao Prof. Dr. João Paulo Andrade Almeida pela condução da disciplina Ontologias e Grafos de Conhecimento (PPGI/UFES), aos membros do grupo NEMO pelas tecnologias UFO/OntoUML/Tonto/gUFO, aos pioneiros e demais pesquisadores das áreas estudadas e à pesquisadora Sarah Fricks Ricardo Domingues, pelo suporte especializado em botânica e biomineralizações, que subsidiou incansavelmente a concepção e revisão deste trabalho.
+\end{acknowledgments}
+
+%%
+%% Declaration on Generative AI (mandatory in CEUR-WS template since Jan 2025)
+\section*{Declaration on Generative AI}
+Durante a preparação deste trabalho, o autor utilizou ferramentas de IA generativa (\texttt{Gemini Neon} e \texttt{Github Copilot}) para: auxílio na revisão de sintaxe OntoUML/Tonto, estruturação e refinamentos em tabelas e em consultas \texttt{SPARQL}, edição gramatical, formatação \LaTeX{} no modelo CEUR-WS, estruturação dos dados das instâncias na sintaxe \texttt{Turtle} e elaboração do código TikZ dos diagramas vetoriais das Figuras ~\ref{fig:diagrama-conceitual}, \ref{fig:grafo-zea} e \ref{fig:grafo-inter-red}. Após o uso dessas ferramentas, o autor revisou e editou integralmente o conteúdo conforme necessário e assume total responsabilidade pelo conteúdo desta publicação.
+
+%%
+%% Bibliography
+\bibliography{references}
+
+%%
+%% Appendices
+\appendix
+
+\section{Recursos Online e Artefatos da Ontologia}
+\label{app:recursos}
+
+Todos os artefatos digitais produzidos neste projeto estão disponibilizados publicamente no repositório GitHub da ontologia:
+
+\begin{itemize}
+  \item \textbf{Repositório principal:} \url{https://github.com/wdomingues/phytoliths-ontology}
+  \item \textbf{Subpasta \texttt{ontology/}} (\url{https://github.com/wdomingues/phytoliths-ontology/tree/main/ontology}): reúne os artefatos formais e operacionais:
+  \begin{itemize}
+    \item \textbf{Ontologia de referência em Tonto} (\texttt{phytoliths-ontology.tonto}): especificação textual completa em UFO/OntoUML com documentação bilíngue (\texttt{@label}, \texttt{@label:pt-br} e \texttt{@pt-br}), decomposição estrutural (\texttt{@structural}) de \texttt{Biosilicification} e \textit{namespace} planejado \texttt{http://purl.org/wdomingues/phytoliths-ontology/tonto\#} (Version IRI \texttt{http://purl.org/wdomingues/phytoliths-ontology/0.4.6/tonto\#});
+    \item \textbf{Ontologia operacional em OWL~2 / gUFO (Turtle:} \texttt{phytoliths-ontology.ttl}\textbf{)}: serialização \texttt{.ttl} derivada automaticamente a partir da especificação Tonto, sob o \textit{namespace} \texttt{http://purl.org/wdomingues/phytoliths-ontology/ttl\#} (Version IRI \texttt{http://purl.org/wdomingues/phytoliths-ontology/0.4.6/ttl\#});
+    \item \textbf{Instanciação do grafo de conhecimento (ABox em Turtle: \texttt{phytoliths-ontology-instances.ttl})}: conjunto de instâncias representativas dos cinco grupos taxonômicos eucariotos, dos três tipos de mineralização, de formas intermediárias ICPN~2.0 e de redundância taxonômica utilizado nos testes \texttt{SPARQL} (QC1--QC6) e consulta de auditoria \texttt{ASK} executados no Stardog Studio, sob o \textit{namespace} \texttt{http://purl.org/wdomingues/phytoliths-ontology/data\#} (Version IRI \texttt{http://purl.org/wdomingues/phytoliths-ontology/0.4.6/data\#}).
+  \end{itemize}
+\end{itemize}
+
+\end{document}

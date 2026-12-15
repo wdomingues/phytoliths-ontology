@@ -1,0 +1,111 @@
+\begingroup
+\tikzset{
+  inst/.style={rectangle, rounded corners=2.5pt, draw=black!75, thick, fill=white, align=center, inner sep=4.5pt, minimum width=4.0cm, minimum height=1.65cm, font=\sffamily\large},
+  instA/.style={inst, draw={rgb,255:red,27;green,58;blue,92}, fill={rgb,255:red,238;green,244;blue,250}},
+  instB/.style={inst, draw={rgb,255:red,42;green,140;blue,130}, fill={rgb,255:red,234;green,247;blue,245}},
+  instC/.style={inst, draw={rgb,255:red,201;green,106;blue,43}, fill={rgb,255:red,253;green,243;blue,235}},
+  rel/.style={-{Stealth[length=2.8mm,width=2.1mm]}, line width=1.0pt, draw=black!80},
+  drel/.style={-{Stealth[length=2.8mm,width=2.1mm]}, line width=1.0pt, dashed, draw=black!75},
+  lbl/.style={font=\sffamily\normalsize, fill=white, inner sep=1.6pt, rounded corners=1pt, align=center}
+}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\large]
+  % ==========================================================================
+  % MÓDULO A — BIOSSILICIFICAÇÃO E BIOQUÍMICA
+  % ==========================================================================
+  \node[instA] (acid) at (0.0, 0.0)   {{\Large\textbf{\texttt{data:acid\_zea\_01}}}\\$\ll$\textit{MonosilicicAcid}$\gg$\\H$_4$SiO$_4$ (2,5 mM)};
+  \node[instA] (bio)  at (9.2, 0.0)   {{\Large\textbf{\texttt{data:biosilic\_zea\_01}}}\\$\ll$\textit{Biosilicification}$\gg$};
+  \node[instA] (up)   at (17.2, 0.0)  {{\Large\textbf{\texttt{data:uptake\_zea\_01}}}\\$\ll$\textit{SiliconUptake}$\gg$};
+  \node[instA] (poly) at (25.6, 0.0)  {{\Large\textbf{\texttt{data:poly\_zea\_01}}}\\$\ll$\textit{SilicaPolymerization}$\gg$};
+
+  \node[instA] (lsi1) at (12.8, 4.35) {{\Large\textbf{\texttt{data:lsi1\_zea}}}\\$\ll$\textit{SiliconTransporter}\\[-1pt]\textit{Protein}$\gg$\\Lsi1};
+  \node[instA] (slp1) at (19.6, 4.35) {{\Large\textbf{\texttt{data:slp1\_zea}}}\\$\ll$\textit{SilicaPrecipitation}\\[-1pt]\textit{Protein}$\gg$\\Siliplant1 (Slp1)};
+  \node[instA] (cal)  at (26.2, 4.35) {{\Large\textbf{\texttt{data:callose\_zea}}}\\$\ll$\textit{NonProteicMediator}$\gg$\\Callose};
+
+  % Arestas internas do Módulo A
+  \draw[rel]  (acid.east) -- node[lbl, above=3pt, fill={rgb,255:red,245;green,248;blue,252}] {consumedIn\\Biosilicification} (bio.west);
+  \draw[rel]  (bio.east)  -- node[lbl, above=3pt, fill={rgb,255:red,245;green,248;blue,252}] {hasUptake\\Stage} (up.west);
+  \draw[drel] (poly.west) -- node[lbl, above=3pt, fill={rgb,255:red,245;green,248;blue,252}] {dependsOn\\Uptake} (up.east);
+  \draw[rel]  (bio.south) -- ++(0,-1.15) -| node[lbl, pos=0.25, fill={rgb,255:red,245;green,248;blue,252}] {hasPolymerizationStage} ($(poly.south)+(-1.0,0)$);
+
+  \draw[rel]  (lsi1.south) -- ++(0,-0.95) -| node[lbl, pos=0.18, left=4pt, fill={rgb,255:red,245;green,248;blue,252}] {mediates\\Uptake} (up.north);
+  \draw[rel]  (slp1.south) -- ++(0,-0.95) -| node[lbl, pos=0.18, left=4pt, fill={rgb,255:red,245;green,248;blue,252}] {catalyzes\\Polymerization} ($(poly.north)+(-1.1,0)$);
+  \draw[rel]  (cal.south)  -- ++(0,-0.95) -| node[lbl, pos=0.18, right=4pt, fill={rgb,255:red,245;green,248;blue,252}] {modulates\\Polymerization} ($(poly.north)+(1.1,0)$);
+
+  % ==========================================================================
+  % MÓDULO B — ANATOMIA E ADAPTAÇÃO
+  % ==========================================================================
+  \node[instB] (plant) at (0.8, -6.5) {{\Large\textbf{\texttt{data:plant\_zea\_01}}}\\$\ll$\textit{Embryophyta}$\gg$\\\textit{Zea mays} / ActiveAccumulator};
+  \node[instB] (org)   at (9.5, -6.5) {{\Large\textbf{\texttt{data:bract\_zea\_01}}}\\$\ll$\textit{PlantOrgan}$\gg$\\Bract};
+  \node[instB] (tis)   at (17.5, -6.5){{\Large\textbf{\texttt{data:epid\_bract\_zea}}}\\$\ll$\textit{PlantTissue}$\gg$\\Epidermis};
+  \node[instB] (cel)   at (25.6, -6.5){{\Large\textbf{\texttt{data:scell\_bract\_zea}}}\\$\ll$\textit{PlantCell}$\gg$\\ShortSilicaCell};
+
+  \node[instB] (af)    at (0.8, -10.6) {{\Large\textbf{\texttt{data:af\_herb\_zea}}}\\$\ll$\textit{AntiHerbivoryDefense}$\gg$};
+  \node[instB] (loc)   at (25.6, -10.6){{\Large\textbf{\texttt{data:locus\_lumen\_zea}}}\\$\ll$\textit{PlantSilicificationLocus}$\gg$\\CellLumen};
+
+  % Arestas internas do Módulo B e B -> A
+  \draw[rel]  (plant.north) -- ++(0,2.1) -| node[lbl, pos=0.25, above=3pt] {performsBiosilicification} ($(bio.south)+(-1.1,0)$);
+  \draw[drel] (af.north)    -- node[lbl, right=4pt, fill={rgb,255:red,243;green,250;blue,249}] {\texttt{gufo:inheresIn}} (plant.south);
+  \draw[rel]  (plant.east)  -- node[lbl, above=3pt, fill={rgb,255:red,243;green,250;blue,249}] {hasOrgan} (org.west);
+  \draw[rel]  (org.east)    -- node[lbl, above=3pt, fill={rgb,255:red,243;green,250;blue,249}] {composedOf\\Tissue} (tis.west);
+  \draw[rel]  (tis.east)    -- node[lbl, above=3pt, fill={rgb,255:red,243;green,250;blue,249}] {composedOf\\Cell} (cel.west);
+
+  % Corredor direito 1: hostsPolymerization (loc -> poly)
+  \draw[rel]  (loc.east) -- ++(3.4,0) |- node[lbl, pos=0.25, right=4pt] {hosts\\Polymerization} ($(poly.east)+(0,-0.28)$);
+
+  % ==========================================================================
+  % MÓDULO C — MORFOLOGIA ICPN 2.0 E TAXONOMIA
+  % ==========================================================================
+  \node[instC] (mc)  at (0.8, -17.4)  {{\Large\textbf{\texttt{data:mc\_zea\_glu\_ron}}}\\$\ll$\textit{MorphotypeConcept}$\gg$\\\texttt{CUS\_ZEA\_GLU\_RON}};
+  \node[instC] (cl)  at (12.2, -17.4) {{\Large\textbf{\texttt{data:classif\_wtr\_01}}}\\$\ll$\textit{MorphotypeClassification}$\gg$};
+  \node[instC] (ph)  at (25.6, -17.4) {{\Large\textbf{\texttt{data:phyto\_wtr\_01}}}\\$\ll$\textit{SpecializedDiagnostic}\\[-1pt]\textit{Phytolith}$\gg$\\Conical / Sinuate / Psilate};
+
+  \node[instC] (tc)  at (0.8, -22.0)  {{\Large\textbf{\texttt{data:tc\_zea\_mays}}}\\$\ll$\textit{TaxonConcept}$\gg$\\\textit{Zea mays} (Species / C$_4$)};
+  \node[instC] (tpa) at (14.8, -22.0) {{\Large\textbf{\texttt{data:tpa\_zea\_wtr}}}\\$\ll$\textit{TaxonomicProductionAssociation}$\gg$\\SpeciesSpecific / Bract / Epidermis / ShortSilicaCell};
+
+  % Arestas internas do Módulo C
+  \draw[rel]  (cl.east)  -- node[lbl, above=3pt, fill={rgb,255:red,254;green,248;blue,244}] {classifies\\Phytolith} (ph.west);
+  \draw[rel]  (cl.west)  -- node[lbl, above=3pt, fill={rgb,255:red,254;green,248;blue,244}] {assigns\\Morphotype} (mc.east);
+  \draw[drel] ($(ph.north)+(-1.9,0)$) -- ++(0,1.2) -| node[lbl, pos=0.25, fill={rgb,255:red,254;green,248;blue,244}] {classifiedAs} (mc.north);
+
+  \draw[rel]  (tpa.west) -- node[lbl, above=3pt, fill={rgb,255:red,254;green,248;blue,244}] {involvesTaxon} (tc.east);
+  \draw[drel] (mc.south) -- node[lbl, right=4pt, fill={rgb,255:red,254;green,248;blue,244}] {producedByTaxon} (tc.north);
+  \draw[rel]  (tpa.north) -- ++(0,1.15) -| node[lbl, pos=0.25, fill={rgb,255:red,254;green,248;blue,244}] {involvesMorphotype} ($(mc.south)+(1.4,0)$);
+
+  % Arestas intermodulares C -> B e C -> A
+  \draw[drel] (ph.north) -- node[lbl, right=4pt] {formedInLocus} (loc.south);
+  \coordinate (origMid) at (20.4, -13.6);
+  \coordinate (origTop) at (20.4, -8.45);
+  \draw[drel] ($(ph.north)+(-1.1,0)$) |- (origMid) -- node[lbl, pos=0.52, left=4pt, fill={rgb,255:red,243;green,250;blue,249}] {originates\\FromCell} (origTop) -| ($(cel.south)+(-1.0,0)$);
+
+  % Corredor direito 2: createdIn (ph -> poly)
+  \draw[drel] (ph.east) -- ++(6.4,0) |- node[lbl, pos=0.25, right=4pt] {createdIn} ($(poly.east)+(0,0.28)$);
+
+  % ==========================================================================
+  % MOLDURAS ALINHADAS E LEGENDAS (a), (b), (c) À ESQUERDA
+  % ==========================================================================
+  \begin{scope}[on background layer]
+    \coordinate (A_TL) at (-3.5, 5.75);
+    \coordinate (A_BR) at (30.8, -2.25);
+    \node[draw={rgb,255:red,27;green,58;blue,92}, thick, rounded corners=4pt, fill={rgb,255:red,245;green,248;blue,252},
+          fit=(A_TL) (A_BR)] (frameA) {};
+    \node[anchor=south west, font=\sffamily\bfseries\LARGE, text={rgb,255:red,27;green,58;blue,92}]
+          at ([yshift=4pt]frameA.north west) {(a) Módulo A -- Biossilicificação e Bioquímica};
+
+    \coordinate (B_TL) at (-3.5, -5.2);
+    \coordinate (B_BR) at (30.8, -12.05);
+    \node[draw={rgb,255:red,42;green,140;blue,130}, thick, rounded corners=4pt, fill={rgb,255:red,243;green,250;blue,249},
+          fit=(B_TL) (B_BR)] (frameB) {};
+    \node[anchor=south west, font=\sffamily\bfseries\LARGE, text={rgb,255:red,42;green,140;blue,130}]
+          at ([yshift=4pt]frameB.north west) {(b) Módulo B -- Anatomia e Adaptação};
+
+    \coordinate (C_TL) at (-3.5, -14.7);
+    \coordinate (C_BR) at (30.8, -23.5);
+    \node[draw={rgb,255:red,201;green,106;blue,43}, thick, rounded corners=4pt, fill={rgb,255:red,254;green,248;blue,244},
+          fit=(C_TL) (C_BR)] (frameC) {};
+    \node[anchor=south west, font=\sffamily\bfseries\LARGE, text={rgb,255:red,201;green,106;blue,43}]
+          at ([yshift=4pt]frameC.north west) {(c) Módulo C -- Morfologia ICPN 2.0 e Taxonomia};
+  \end{scope}
+\end{tikzpicture}%
+}%
+\endgroup

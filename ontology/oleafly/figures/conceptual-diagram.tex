@@ -1,0 +1,385 @@
+\begingroup
+\tikzset{
+  cls1/.style={
+    rectangle, rounded corners=2.5pt, thick, draw=black!75, fill=white,
+    align=center, inner sep=3.6pt, minimum width=2.5cm, font=\sffamily\normalsize
+  },
+  cls2/.style={
+    rectangle split, rectangle split parts=2, rectangle split part align={center,left},
+    align=center, rounded corners=2.5pt, thick, draw=black!75, fill=white,
+    inner sep=3.6pt, minimum width=3.0cm, font=\sffamily\normalsize
+  },
+  cEvent/.style={draw={rgb,255:red,46;green,125;blue,50}, fill={rgb,255:red,236;green,248;blue,238}},
+  cQuant/.style={draw={rgb,255:red,69;green,90;blue,100}, fill={rgb,255:red,236;green,239;blue,241}},
+  cCat/.style={draw={rgb,255:red,27;green,58;blue,92}, fill={rgb,255:red,232;green,240;blue,250}},
+  cObjA/.style={draw={rgb,255:red,27;green,58;blue,92}, fill=white},
+  cObjB/.style={draw={rgb,255:red,42;green,140;blue,130}, fill=white},
+  cMode/.style={draw={rgb,255:red,21;green,101;blue,192}, fill={rgb,255:red,227;green,242;blue,253}},
+  cObjC/.style={draw={rgb,255:red,201;green,106;blue,43}, fill=white},
+  cRel/.style={draw={rgb,255:red,106;green,27;blue,154}, fill={rgb,255:red,245;green,238;blue,250}},
+  gen/.style={-{Triangle[open, length=3.0mm, width=2.5mm]}, line width=0.95pt, draw=black!82},
+  assoc/.style={line width=0.9pt, draw=black!80},
+  dep/.style={-{Stealth[length=2.6mm, width=1.9mm]}, line width=0.9pt, dashed, draw=black!75},
+  agg/.style={{Diamond[open, length=3.2mm, width=2.1mm]}-, line width=0.9pt, draw=black!82},
+  rlbl/.style={font=\sffamily\small, fill=white, inner sep=1.3pt, align=center},
+  gs/.style={font=\sffamily\small\itshape, fill=white, inner sep=1.1pt, align=center},
+  mult/.style={font=\sffamily\footnotesize, inner sep=1.0pt}
+}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\normalsize]
+  % ==========================================================================
+  % MÓDULO A — BIOMINERALIZAÇÃO COMPARADA, TAXONOMIA E BIOQUÍMICA (23 CLASSES)
+  % ==========================================================================
+
+  % --- Sub-bloco A1: Hierarquia Taxonômica Eucariota (Esquerda, 8 classes) ---
+  \node[cls2, cCat, minimum width=4.6cm] (Org) at (2.2, -1.4)
+    {{\normalsize$\ll$\textit{category}$\gg$}\\[-1pt]{\Large\textbf{Organism}}\\[-1pt]{\small\textit{of functional-complexes}}
+     \nodepart{two}\normalsize scientificName: string [0..1]};
+
+  \node[cls1, cCat, minimum width=4.2cm] (Euk) at (2.2, -5.2)
+    {{\normalsize$\ll$\textit{category}$\gg$}\\[-1pt]{\Large\textbf{Eukaryote}}\\[-1pt]{\small\textit{of functional-complexes}}};
+
+  \node[cls1, cCat, minimum width=4.0cm] (Vir) at (1.9, -9.4)
+    {{\normalsize$\ll$\textit{category}$\gg$}\\[-1pt]{\Large\textbf{Viridiplantae}}\\[-1pt]{\small\textit{of functional-complexes}}};
+  \node[cls1, cObjA, minimum width=3.3cm] (Spg) at (6.0, -9.1) {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\large\textbf{SiliceousSponge}}};
+  \node[cls1, cObjA, minimum width=2.4cm] (Dia) at (9.1, -9.1) {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\large\textbf{Diatom}}};
+  \node[cls1, cObjA, minimum width=3.3cm] (Sfl) at (6.0, -11.3) {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\large\textbf{Silicoflagellate}}};
+  \node[cls1, cObjA, minimum width=2.4cm] (Rad) at (9.1, -11.3) {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\large\textbf{Radiolarian}}};
+
+  \node[cls1, cCat, minimum width=4.0cm] (Str) at (1.9, -13.9)
+    {{\normalsize$\ll$\textit{category}$\gg$}\\[-1pt]{\Large\textbf{Streptophyta}}\\[-1pt]{\small\textit{of functional-complexes}}};
+
+  % Generalizações A1
+  \draw[gen] (Euk.north) -- (Org.south);
+  \coordinate (eukBus) at (2.2, -7.4);
+  \draw[gen] (eukBus) -- (Euk.south);
+  \draw[assoc] (1.9, -7.4) -- (10.65, -7.4);
+  \draw[assoc] (Vir.north) -- (1.9, -7.4);
+  \draw[assoc] (Spg.north) -- (6.0, -7.4);
+  \draw[assoc] (Dia.north) -- (9.1, -7.4);
+  \draw[assoc] (Sfl.north) -- ++(0,0.4) -| (7.72, -7.4);
+  \draw[assoc] (Rad.north) -- ++(0,0.4) -| (10.65, -7.4);
+  \node[gs, fill={rgb,255:red,244;green,247;blue,251}] at (6.5, -6.95) {\{disjoint\} EukaryoteLineage};
+
+  \draw[gen] (Str.north) -- (Vir.south);
+
+  % --- Sub-bloco A2: Eventos de Mineralização e Precursor (Centro, 8 classes) ---
+  \node[cls2, cEvent, minimum width=5.1cm] (MinProc) at (14.6, -1.4)
+    {{\normalsize$\ll$\textit{event}$\gg$}\\[-1pt]{\Large\textbf{MineralizationProcess}}
+     \nodepart{two}\normalsize briefDescription: const string [0..1]};
+
+  \node[cls2, cQuant, minimum width=5.0cm] (Mono) at (21.8, -1.4)
+    {{\normalsize$\ll$\textit{quantity}$\gg$}\\[-1pt]{\Large\textbf{MonosilicicAcid}}
+     \nodepart{two}\normalsize chemicalFormula: const string [1]\\\normalsize concentrationMm: number [0..1]};
+
+  \node[cls2, cEvent, minimum width=4.5cm] (Abiot) at (13.0, -5.2)
+    {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{AbioticMineralization}}
+     \nodepart{two}\normalsize mineralPhase: const string [0..1]};
+
+  \node[cls1, cEvent, minimum width=3.8cm] (Biomin) at (18.6, -5.2)
+    {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{Biomineralization}}};
+
+  \node[cls1, cEvent, minimum width=4.1cm] (NonSil) at (13.5, -9.3)
+    {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{NonSiliceous}}\\[-1pt]{\large\textbf{Biomineralization}}};
+
+  \node[cls1, cEvent, minimum width=3.7cm] (Biosil) at (19.2, -9.3)
+    {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{Biosilicification}}};
+
+  \node[cls1, cEvent, minimum width=3.6cm] (Uptake) at (13.3, -13.9)
+    {{\normalsize$\ll$\textit{event}$\gg$}\\[-1pt]{\Large\textbf{SiliconUptake}}};
+
+  \node[cls1, cEvent, minimum width=4.2cm] (Poly) at (22.0, -13.9)
+    {{\normalsize$\ll$\textit{event}$\gg$}\\[-1pt]{\Large\textbf{SilicaPolymerization}}};
+
+  % Generalizações A2
+  \coordinate (minBus) at (14.6, -3.35);
+  \draw[gen] (minBus) -- (MinProc.south);
+  \draw[assoc] (13.0, -3.35) -- (18.6, -3.35);
+  \draw[assoc] (Abiot.north) -- (13.0, -3.35);
+  \draw[assoc] (Biomin.north) -- (18.6, -3.35);
+  \node[gs, fill={rgb,255:red,244;green,247;blue,251}] at (15.6, -3.82) {\{disjoint, complete\} MineralizationOrigin};
+
+  \coordinate (bioBus) at (18.6, -7.05);
+  \draw[gen] (bioBus) -- (Biomin.south);
+  \draw[assoc] (13.5, -7.05) -- (19.2, -7.05);
+  \draw[assoc] (NonSil.north) -- (13.5, -7.05);
+  \draw[assoc] (Biosil.north) -- (19.2, -7.05);
+  \node[gs, fill={rgb,255:red,244;green,247;blue,251}] at (15.4, -7.52) {\{disjoint, complete\} BiomineralizationChemicalType};
+
+  % Participações Organism -> Biomineralization e Eukaryote -> Biosilicification
+  \draw[assoc] (Org.east) -- (10.0, -1.4) -- (10.0, -2.9) -| ($(Biomin.north)+(0.9,0)$);
+  \node[rlbl, fill={rgb,255:red,244;green,247;blue,251}] at (7.8, -1.4) {@participation\\performs};
+  \node[mult] at ($(Org.east)+(0.95,0.32)$) {(const) 1};
+  \node[mult] at ($(Biomin.north)+(1.95,0.42)$) {0..* (addOnly)};
+
+  \draw[assoc] (Euk.east) -- (10.2, -5.2) -- (10.2, -6.3) -- (11.0, -6.3) -- (11.0, -10.85) -| ($(Biosil.south)+(-1.25,0)$);
+  \node[rlbl, fill={rgb,255:red,244;green,247;blue,251}] at (8.1, -4.65) {@participation\\performsBiosilicification};
+  \node[mult] at ($(Euk.east)+(0.95,-0.32)$) {(const) 1};
+  \node[mult] at ($(Biosil.south)+(-2.55,-0.4)$) {0..* (addOnly)};
+
+  % Participação MonosilicicAcid -> Biosilicification
+  \draw[assoc] (Mono.south) -- (21.8, -9.3) -- (Biosil.east);
+  \node[rlbl, fill={rgb,255:red,244;green,247;blue,251}] at (21.8, -5.9) {@participation\\consumedInBiosilicification};
+  \node[mult] at ($(Mono.south)+(1.0,-0.38)$) {(const) 1..*};
+  \node[mult] at ($(Biosil.east)+(1.35,-0.32)$) {0..* (addOnly)};
+
+  % Decomposição @structural de Biosilicification + @historicalDependence
+  \draw[agg] ($(Biosil.south)+(-0.2,0)$) -- ++(0,-1.65) -| (Uptake.north);
+  \node[rlbl, fill={rgb,255:red,244;green,247;blue,251}] at (15.8, -11.75) {@structural\\hasUptakeStage};
+  \node[mult] at ($(Biosil.south)+(-0.82,-0.38)$) {(const) 1};
+  \node[mult] at ($(Uptake.north)+(-1.05,0.38)$) {1..* (const)};
+
+  \draw[agg] ($(Biosil.south)+(0.8,0)$) -- ++(0,-1.65) -| ($(Poly.north)+(-0.7,0)$);
+  \node[rlbl, fill={rgb,255:red,244;green,247;blue,251}] at (20.6, -11.75) {@structural\\hasPolymerizationStage};
+  \node[mult] at ($(Biosil.south)+(1.45,-0.38)$) {(const) 1};
+  \node[mult] at ($(Poly.north)+(-1.75,0.38)$) {1..* (const)};
+
+  \draw[dep] (Poly.west) -- node[rlbl, above=3pt, fill={rgb,255:red,244;green,247;blue,251}] {@historicalDependence\\dependsOnUptake} (Uptake.east);
+  \node[mult] at ($(Poly.west)+(-0.98,-0.34)$) {(const) 0..*};
+  \node[mult] at ($(Uptake.east)+(0.98,-0.34)$) {1..* (const)};
+
+  % --- Sub-bloco A3: Agentes Bioquímicos (Direita, 5 classes) ---
+  \node[cls2, cCat, minimum width=5.0cm] (Agent) at (29.8, -1.4)
+    {{\normalsize$\ll$\textit{category}$\gg$}\\[-1pt]{\Large\textbf{SilicificationAgent}}\\[-1pt]{\small\textit{of functional-complexes}}
+     \nodepart{two}\normalsize agentName: string [1]\\\normalsize briefDescription: string [0..1]};
+
+  \node[cls1, cObjA, minimum width=3.6cm] (NonProt) at (27.3, -5.6) {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\large\textbf{NonProteic}}\\[-1pt]{\large\textbf{Mediator}}};
+  \node[cls1, cObjA, minimum width=3.5cm] (Prot)    at (31.6, -5.6) {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\large\textbf{Proteic}}\\[-1pt]{\large\textbf{Mediator}}};
+
+  \node[cls1, cObjA, minimum width=3.8cm] (Transp)  at (27.4, -9.8) {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{SiliconTransporter}}\\[-1pt]{\large\textbf{Protein}}};
+  \node[cls1, cObjA, minimum width=3.8cm] (Precip)  at (31.9, -9.8) {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{SilicaPrecipitation}}\\[-1pt]{\large\textbf{Protein}}};
+
+  \coordinate (agBus) at (29.8, -3.85);
+  \draw[gen] (agBus) -- (Agent.south);
+  \draw[assoc] (27.3, -3.85) -- (31.6, -3.85);
+  \draw[assoc] (NonProt.north) -- (27.3, -3.85);
+  \draw[assoc] (Prot.north) -- (31.6, -3.85);
+  \node[gs, fill={rgb,255:red,244;green,247;blue,251}] at (29.4, -4.3) {\{disjoint, complete\} SilicificationAgentKind};
+
+  \coordinate (prBus) at (31.6, -7.55);
+  \draw[gen] (prBus) -- (Prot.south);
+  \draw[assoc] (27.4, -7.55) -- (31.9, -7.55);
+  \draw[assoc] (Transp.north) -- (27.4, -7.55);
+  \draw[assoc] (Precip.north) -- (31.9, -7.55);
+  \node[gs, fill={rgb,255:red,244;green,247;blue,251}] at (29.8, -8.0) {\{disjoint, complete\} ProteicMediatorKind};
+
+  % Participações dos Agentes
+  \draw[assoc] (NonProt.west) -- (24.3, -5.6) -- (24.3, -12.0) -| ($(Poly.north)+(0.95,0)$);
+  \node[rlbl, fill={rgb,255:red,244;green,247;blue,251}] at (24.3, -10.85) {@participation\\modulates\\Polymerization};
+  \node[mult] at ($(NonProt.west)+(-0.92,0.3)$) {(const) 0..*};
+
+  \draw[assoc] (Precip.south) -- (31.9, -13.5) -- ($(Poly.east)+(0,0.4)$);
+  \node[rlbl, fill={rgb,255:red,244;green,247;blue,251}] at (31.9, -12.25) {@participation\\catalyzes\\Polymerization};
+  \node[mult] at ($(Precip.south)+(1.0,-0.38)$) {(const) 0..*};
+
+  \draw[assoc] (Transp.south) -- (27.4, -15.7) -| (Uptake.south);
+  \node[rlbl, fill={rgb,255:red,244;green,247;blue,251}] at (16.8, -15.7) {@participation\\mediatesUptake};
+  \node[mult] at ($(Transp.south)+(-1.0,-0.38)$) {(const) 0..*};
+  \node[mult] at ($(Uptake.south)+(-1.25,-0.42)$) {0..* (addOnly)};
+
+  % --- Sub-bloco A4: Compartimentos e Estruturas (Base Direita do Módulo A, 2 classes) ---
+  \node[cls2, cObjA, minimum width=5.6cm] (Comp) at (22.0, -18.3)
+    {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\Large\textbf{SilicificationCompartment}}
+     \nodepart{two}\normalsize compartmentType: CompartmentType [1]};
+
+  \node[cls2, cObjA, minimum width=5.8cm] (Struct) at (30.4, -18.3)
+    {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\Large\textbf{BiogenicSilicaStructure}}
+     \nodepart{two}\normalsize structureType: BiogenicStructureType [1]\\\normalsize isOpticallyIsotropic: boolean [0..1]};
+
+  \draw[assoc] (Comp.north) -- node[rlbl, right=4pt, fill={rgb,255:red,244;green,247;blue,251}] {@participation\\hostsPolymerization} (Poly.south);
+  \node[mult] at ($(Comp.north)+(-1.05,0.36)$) {(const) 1..*};
+  \node[mult] at ($(Poly.south)+(-1.28,-0.38)$) {0..* (addOnly)};
+
+  \draw[dep] (Struct.north) |- node[rlbl, pos=0.72, above=3pt, fill={rgb,255:red,244;green,247;blue,251}] {@creation\\createdIn} ($(Poly.east)+(0,-0.32)$);
+  \node[mult] at ($(Struct.north)+(1.0,0.36)$) {(const) 1..*};
+  \node[mult] at ($(Poly.east)+(0.95,-0.62)$) {1 (const)};
+
+  % ==========================================================================
+  % MÓDULO B — ANATOMIA DE EMBRIÓFITAS, SÍTIOS E FUNÇÕES ADAPTATIVAS (10 CLASSES)
+  % ==========================================================================
+  \node[cls2, cObjB, minimum width=5.6cm] (Emb) at (2.7, -23.1)
+    {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\Large\textbf{Embryophyta}}
+     \nodepart{two}\normalsize accumulationStrategy:\\\normalsize\quad SiliconAccumulationStrategy [0..1]\\\normalsize siliconDryMassPercent: number [0..1]};
+
+  \node[cls2, cObjB, minimum width=4.4cm] (OrgP) at (11.7, -23.1)
+    {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\Large\textbf{PlantOrgan}}
+     \nodepart{two}\normalsize organType: PlantOrganType [1]};
+
+  \node[cls2, cObjB, minimum width=4.4cm] (TisP) at (20.4, -23.1)
+    {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\Large\textbf{PlantTissue}}
+     \nodepart{two}\normalsize tissueType: PlantTissueType [1]};
+
+  \node[cls2, cObjB, minimum width=4.4cm] (CelP) at (28.9, -23.1)
+    {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\Large\textbf{PlantCell}}
+     \nodepart{two}\normalsize cellType: PlantCellType [1]};
+
+  \node[cls2, cObjB, minimum width=5.4cm] (Locus) at (28.9, -27.2)
+    {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\Large\textbf{PlantSilicificationLocus}}
+     \nodepart{two}\normalsize locusType: PlantLocusType [1]};
+
+  % Especializações A <- B
+  \draw[gen] ($(Emb.north)+(-0.8,0)$) -- (Str.south);
+  \draw[gen] (Locus.east) -- ++(1.3,0) |- (25.2, -20.5) -| ($(Comp.south)+(0.9,0)$);
+
+  % Cadeia @componenthood
+  \draw[agg] (Emb.east) -- node[rlbl, above=3pt, fill={rgb,255:red,242;green,250;blue,249}] {@componenthood\\hasOrgan} (OrgP.west);
+  \node[mult] at ($(Emb.east)+(0.95,-0.32)$) {(const) 1};
+  \node[mult] at ($(OrgP.west)+(-0.48,-0.32)$) {1..*};
+
+  \draw[agg] (OrgP.east) -- node[rlbl, above=3pt, fill={rgb,255:red,242;green,250;blue,249}] {@componenthood\\composedOfTissue} (TisP.west);
+  \node[mult] at ($(OrgP.east)+(0.95,-0.32)$) {(const) 1};
+  \node[mult] at ($(TisP.west)+(-0.48,-0.32)$) {1..*};
+
+  \draw[agg] (TisP.east) -- node[rlbl, above=3pt, fill={rgb,255:red,242;green,250;blue,249}] {@componenthood\\composedOfCell} (CelP.west);
+  \node[mult] at ($(TisP.east)+(0.95,-0.32)$) {(const) 1};
+  \node[mult] at ($(CelP.west)+(-0.48,-0.32)$) {1..*};
+
+  % AdaptiveFunction + 4 subkinds
+  \node[cls2, cMode, minimum width=5.0cm] (Adapt) at (9.8, -26.9)
+    {{\normalsize$\ll$\textit{intrinsicMode}$\gg$}\\[-1pt]{\Large\textbf{AdaptiveFunction}}
+     \nodepart{two}\normalsize briefDescription: string [0..1]};
+
+  \draw[assoc] (Adapt.west) -| node[rlbl, pos=0.25, above=3pt, fill={rgb,255:red,242;green,250;blue,249}] {@characterization} (Emb.south);
+  \node[mult] at ($(Adapt.west)+(-0.48,-0.32)$) {0..*};
+  \node[mult] at ($(Emb.south)+(0.98,-0.38)$) {1 (const)};
+
+  \node[cls1, cMode, minimum width=4.0cm] (Mech) at (2.1, -30.2) {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{MechanicalSupport}}};
+  \node[cls1, cMode, minimum width=4.4cm] (Herb) at (6.9, -30.2) {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{AntiHerbivoryDefense}}};
+  \node[cls1, cMode, minimum width=4.0cm] (Path) at (11.9, -30.2) {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{PathogenBarrier}}};
+  \node[cls1, cMode, minimum width=4.6cm] (AbSt) at (17.1, -30.2){{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{AbioticStressMitigation}}};
+
+  \coordinate (adBus) at (9.8, -28.7);
+  \draw[gen] (adBus) -- (Adapt.south);
+  \draw[assoc] (2.1, -28.7) -- (17.1, -28.7);
+  \draw[assoc] (Mech.north) -- (2.1, -28.7);
+  \draw[assoc] (Herb.north) -- (6.9, -28.7);
+  \draw[assoc] (Path.north) -- (11.9, -28.7);
+  \draw[assoc] (AbSt.north) -- (17.1, -28.7);
+  \node[gs, fill={rgb,255:red,242;green,250;blue,249}] at (14.1, -28.25) {\{disjoint\} AdaptiveFunctionKind};
+
+  % ==========================================================================
+  % MÓDULO C — MORFOLOGIA (ICPN 2.0) E REFERÊNCIA TAXONÔMICA (8 CLASSES)
+  % ==========================================================================
+  \node[cls2, cObjC, minimum width=5.9cm] (Morph) at (8.4, -36.0)
+    {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\Large\textbf{MorphotypeConcept}}
+     \nodepart{two}\normalsize icpnCode: MorphotypeICPNCode [1]\\\normalsize canonicalName: MorphotypeCanonicalName [1]\\\normalsize isDiagnostic: boolean [1]};
+
+  \node[cls1, cRel, minimum width=5.0cm] (Classif) at (19.6, -36.0)
+    {{\normalsize$\ll$\textit{relator}$\gg$}\\[-1pt]{\Large\textbf{MorphotypeClassification}}};
+
+  \node[cls2, cObjC, minimum width=5.7cm] (Phyto) at (30.1, -36.0)
+    {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\Large\textbf{Phytolith}}
+     \nodepart{two}\normalsize shape3D: Shape3D [0..1]\\\normalsize marginType: MarginType [0..1]\\\normalsize surfaceTexture: SurfaceTexture [0..1]\\\normalsize lengthUm, widthUm: number [0..1]};
+
+  \node[cls2, cObjC, minimum width=5.3cm] (Taxon) at (2.7, -42.1)
+    {{\normalsize$\ll$\textit{kind}$\gg$}\\[-1pt]{\Large\textbf{TaxonConcept}}
+     \nodepart{two}\normalsize scientificName: string [1]\\\normalsize taxonomicRank: string [1]\\\normalsize photosyntheticPathway:\\\normalsize\quad PhotosyntheticPathway [0..1]};
+
+  \node[cls2, cRel, minimum width=6.4cm] (TPA) at (11.8, -42.1)
+    {{\normalsize$\ll$\textit{relator}$\gg$}\\[-1pt]{\large\textbf{TaxonomicProductionAssociation}}
+     \nodepart{two}\normalsize diagnosticSpecificity: DiagnosticSpecificity [1]\\\normalsize associatedOrganType: PlantOrganType [0..1]\\\normalsize associatedTissueType: PlantTissueType [0..1]\\\normalsize associatedCellType: PlantCellType [0..1]};
+
+  % 3 specifics de PhytolithMorphotypeGroup {disjoint, complete}
+  \node[cls1, cObjC, minimum width=4.4cm] (GenPh) at (19.5, -42.3) {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{GeneralMorphotype}}\\[-1pt]{\large\textbf{Phytolith}}};
+  \node[cls2, cObjC, minimum width=4.9cm] (GSSCP) at (25.1, -42.3)
+    {{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{GSSCPPhytolith}}
+     \nodepart{two}\normalsize epidermalOrientation:\\\normalsize\quad EpidermalOrientation [1]};
+  \node[cls1, cObjC, minimum width=4.6cm] (SpecPh) at (30.8, -42.3){{\normalsize$\ll$\textit{subkind}$\gg$}\\[-1pt]{\large\textbf{SpecializedDiagnostic}}\\[-1pt]{\large\textbf{Phytolith}}};
+
+  \coordinate (phBus) at (30.1, -39.9);
+  \draw[gen] (phBus) -- (Phyto.south);
+  \draw[assoc] (19.5, -39.9) -- (30.8, -39.9);
+  \draw[assoc] (GenPh.north) -- (19.5, -39.9);
+  \draw[assoc] (GSSCP.north) -- (25.1, -39.9);
+  \draw[assoc] (SpecPh.north) -- (30.8, -39.9);
+  \node[gs, fill={rgb,255:red,254;green,248;blue,244}] at (24.4, -39.4) {\{disjoint, complete\} PhytolithMorphotypeGroup};
+
+  % Mediações e Materiais derivadas no Módulo C
+  \draw[assoc] (TPA.west) -- node[rlbl, above=3pt, fill={rgb,255:red,254;green,248;blue,244}] {@mediation\\involvesTaxon} (Taxon.east);
+  \node[mult] at ($(TPA.west)+(-0.45,-0.32)$) {0..*};
+  \node[mult] at ($(Taxon.east)+(0.82,-0.32)$) {1 (const)};
+
+  \draw[assoc] ($(TPA.north)+(-3.4,0)$) -- node[rlbl, right=4pt, fill={rgb,255:red,254;green,248;blue,244}] {@mediation\\involvesMorphotype} (Morph.south);
+  \node[mult] at ($(TPA.north)+(-3.88,0.34)$) {0..*};
+  \node[mult] at ($(Morph.south)+(-0.9,-0.38)$) {1 (const)};
+
+  \draw[assoc] (Morph.west) -| node[rlbl, pos=0.58, left=3pt, fill={rgb,255:red,254;green,248;blue,244}] {@material\\(derivedFrom TPA)\\/producedByTaxon} (Taxon.north);
+  \node[mult] at ($(Morph.west)+(-0.5,-0.32)$) {0..*};
+  \node[mult] at ($(Taxon.north)+(0.55,0.38)$) {0..*};
+
+  \draw[assoc] (Classif.west) -- node[rlbl, above=3pt, fill={rgb,255:red,254;green,248;blue,244}] {@mediation\\assignsMorphotype} (Morph.east);
+  \node[mult] at ($(Classif.west)+(-0.45,-0.32)$) {0..*};
+  \node[mult] at ($(Morph.east)+(0.85,-0.32)$) {1 (const)};
+
+  \draw[assoc] (Classif.east) -- node[rlbl, above=3pt, fill={rgb,255:red,254;green,248;blue,244}] {@mediation\\classifiesPhytolith} (Phyto.west);
+  \node[mult] at ($(Classif.east)+(0.45,-0.32)$) {0..2};
+  \node[mult] at ($(Phyto.west)+(-0.85,-0.32)$) {1 (const)};
+
+  \draw[assoc] ($(Phyto.north)+(-1.4,0)$) -- ++(0,1.15) -|
+    node[rlbl, pos=0.25, fill={rgb,255:red,254;green,248;blue,244}] {@material (derivedFrom MorphotypeClassification) /classifiedAs}
+    (Morph.north);
+  \node[mult] at ($(Phyto.north)+(-2.0,0.38)$) {0..*};
+  \node[mult] at ($(Morph.north)+(0.5,0.38)$) {0..2};
+
+  % Conexões intermodulares C -> B e C -> A
+  \draw[dep] ($(Phyto.north)+(0.6,0)$) -- ++(0,2.4) -|
+    node[rlbl, pos=0.25, right=4pt] {@historicalDependence\\formedInLocus}
+    (Locus.south);
+  \node[mult] at ($(Phyto.north)+(1.95,0.38)$) {(addOnly) 0..*};
+  \node[mult] at ($(Locus.south)+(1.08,-0.38)$) {1..* (const)};
+
+  \draw[dep] ($(Phyto.north)+(-2.2,0)$) -- ++(0,2.5) -|
+    (23.8, -30.2) -- (23.8, -25.6) -|
+    node[rlbl, pos=0.18, left=4pt, fill={rgb,255:red,242;green,250;blue,249}] {@historicalDependence\\originatesFromCell}
+    ($(CelP.south)+(-0.7,0)$);
+  \node[mult] at ($(CelP.south)+(-1.75,-0.38)$) {0..1 (const)};
+
+  % Especialização C -> A no corredor extremo direito
+  \draw[gen] (Phyto.east) -- ++(1.5,0) |- (Struct.east);
+
+  % ==========================================================================
+  % MOLDURAS ALINHADAS DOS MÓDULOS E LEGENDA
+  % ==========================================================================
+  \begin{scope}[on background layer]
+    \coordinate (A_TL) at (-0.6, 0.65);
+    \coordinate (A_BR) at (35.0, -19.85);
+    \node[draw={rgb,255:red,27;green,58;blue,92}, thick, rounded corners=4pt, fill={rgb,255:red,244;green,247;blue,251},
+          fit=(A_TL) (A_BR)] (fA) {};
+    \node[anchor=south west, font=\sffamily\bfseries\LARGE, text={rgb,255:red,27;green,58;blue,92}]
+          at ([yshift=4pt]fA.north west) {(a) Módulo A -- Biomineralização Comparada, Taxonomia e Bioquímica (23 classes)};
+
+    \coordinate (B_TL) at (-0.6, -21.1);
+    \coordinate (B_BR) at (33.5, -31.35);
+    \node[draw={rgb,255:red,42;green,140;blue,130}, thick, rounded corners=4pt, fill={rgb,255:red,242;green,250;blue,249},
+          fit=(B_TL) (B_BR)] (fB) {};
+    \node[anchor=south west, font=\sffamily\bfseries\LARGE, text={rgb,255:red,42;green,140;blue,130}]
+          at ([yshift=4pt]fB.north west) {(b) Módulo B -- Anatomia de Embriófitas, Sítios de Silicificação e Funções Adaptativas (10 classes)};
+
+    \coordinate (C_TL) at (-0.6, -32.95);
+    \coordinate (C_BR) at (35.0, -44.85);
+    \node[draw={rgb,255:red,201;green,106;blue,43}, thick, rounded corners=4pt, fill={rgb,255:red,254;green,248;blue,244},
+          fit=(C_TL) (C_BR)] (fC) {};
+    \node[anchor=south west, font=\sffamily\bfseries\LARGE, text={rgb,255:red,201;green,106;blue,43}]
+          at ([yshift=4pt]fC.north west) {(c) Módulo C -- Morfologia (ICPN 2.0) e Referência Taxonômica (8 classes)};
+
+    \coordinate (L_TL) at (-0.6, -45.45);
+    \coordinate (L_BR) at (35.0, -47.25);
+    \node[draw=black!40, rounded corners=3pt, fill=black!3, fit=(L_TL) (L_BR)] (fLeg) {};
+  \end{scope}
+
+  % Itens da legenda
+  \node[anchor=west, font=\sffamily\large] at (-0.2, -46.35) {\textbf{Legenda:}};
+  \node[cls1, cEvent, minimum width=2.5cm, inner sep=2.5pt, font=\sffamily\small] at (4.0, -46.35) {\texttt{event/subkind}};
+  \node[cls1, cQuant, minimum width=2.0cm, inner sep=2.5pt, font=\sffamily\small] at (6.7, -46.35) {\texttt{quantity}};
+  \node[cls1, cCat,   minimum width=2.1cm, inner sep=2.5pt, font=\sffamily\small] at (9.1, -46.35) {\texttt{category}};
+  \node[cls1, cObjA,  minimum width=2.4cm, inner sep=2.5pt, font=\sffamily\small] at (11.7, -46.35) {\texttt{kind/subkind}};
+  \node[cls1, cMode,  minimum width=2.7cm, inner sep=2.5pt, font=\sffamily\small] at (14.6, -46.35) {\texttt{intrinsicMode}};
+  \node[cls1, cRel,   minimum width=1.8cm, inner sep=2.5pt, font=\sffamily\small] at (17.2, -46.35) {\texttt{relator}};
+
+  \draw[gen]   (18.7, -46.35) -- (20.0, -46.35); \node[anchor=west, font=\sffamily\small] at (20.1, -46.35) {generalização};
+  \draw[agg]   (23.3, -46.35) -- (24.6, -46.35); \node[anchor=west, font=\sffamily\small] at (24.7, -46.35) {parte-todo};
+  \draw[assoc] (27.4, -46.35) -- (28.6, -46.35); \node[anchor=west, font=\sffamily\small] at (28.7, -46.35) {associação};
+  \draw[dep]   (31.4, -46.35) -- (32.6, -46.35); \node[anchor=west, font=\sffamily\small] at (32.7, -46.35) {criação/dep.};
+\end{tikzpicture}%
+}%
+\endgroup

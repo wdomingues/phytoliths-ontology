@@ -1,0 +1,70 @@
+\begingroup
+\tikzset{
+  inst/.style={rectangle, rounded corners=2.5pt, draw={rgb,255:red,201;green,106;blue,43}, thick, fill={rgb,255:red,253;green,243;blue,235}, align=center, inner sep=5.5pt, minimum width=4.4cm, minimum height=1.75cm, font=\sffamily\large},
+  instR/.style={inst, draw={rgb,255:red,107;green,76;blue,154}, fill={rgb,255:red,244;green,240;blue,250}},
+  rel/.style={-{Stealth[length=2.8mm,width=2.1mm]}, line width=1.0pt, draw=black!80},
+  drel/.style={-{Stealth[length=2.8mm,width=2.1mm]}, line width=1.0pt, dashed, draw=black!75},
+  lbl/.style={font=\sffamily\normalsize, fill=black!2, inner sep=1.8pt, rounded corners=1pt, align=center}
+}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\large]
+  % ==========================================================================
+  % BLOCO (a) — FORMA INTERMEDIÁRIA ICPN 2.0 (CARDINALIDADE 0..2)
+  % ==========================================================================
+  \node[inst]  (phint) at (0.0, 0.0)   {{\Large\textbf{\texttt{data:phyto\_elo\_inter\_01}}}\\$\ll$\textit{GeneralMorphotype}\\[-1pt]\textit{Phytolith}$\gg$\\Forma Intermediária ICPN 2.0};
+  \node[instR] (cla)   at (11.2, 2.05) {{\Large\textbf{\texttt{data:classif\_inter\_a}}}\\$\ll$\textit{MorphotypeClassification}$\gg$};
+  \node[instR] (clb)   at (11.2, -2.05){{\Large\textbf{\texttt{data:classif\_inter\_b}}}\\$\ll$\textit{MorphotypeClassification}$\gg$};
+  \node[inst]  (mcent) at (20.4, 2.05) {{\Large\textbf{\texttt{data:mc\_elo\_ent}}}\\$\ll$\textit{MorphotypeConcept}$\gg$\\\texttt{ELO\_ENT} (isDiagnostic=false)};
+  \node[inst]  (mcsin) at (20.4, -2.05){{\Large\textbf{\texttt{data:mc\_elo\_sin}}}\\$\ll$\textit{MorphotypeConcept}$\gg$\\\texttt{ELO\_SIN} (isDiagnostic=false)};
+  \node[inst]  (tcpoa) at (30.4, 0.0)  {{\Large\textbf{\texttt{data:tc\_poaceae}}}\\$\ll$\textit{TaxonConcept}$\gg$\\Poaceae (Family / C$_4$)};
+
+  % Cotovelos relativos às bordas dos nós (independente da largura da fonte)
+  \coordinate (elbowPh)  at ($(phint.east)+(1.15,0)$);
+  \coordinate (elbowPoa) at ($(tcpoa.west)+(-1.15,0)$);
+
+  \draw[rel]  (cla.west)   -- node[lbl, above=3pt] {classifiesPhytolith} (cla.west -| elbowPh)     |- ($(phint.east)+(0,0.45)$);
+  \draw[rel]  (clb.west)   -- node[lbl, below=3pt] {classifiesPhytolith} (clb.west -| elbowPh)     |- ($(phint.east)+(0,-0.45)$);
+  \draw[rel]  (cla.east)   -- node[lbl, above=3pt] {assigns\\Morphotype} (mcent.west);
+  \draw[rel]  (clb.east)   -- node[lbl, below=3pt] {assigns\\Morphotype} (mcsin.west);
+  \draw[drel] (mcent.east) -- node[lbl, above=3pt] {producedByTaxon}     (mcent.east -| elbowPoa)  |- ($(tcpoa.west)+(0,0.45)$);
+  \draw[drel] (mcsin.east) -- node[lbl, below=3pt] {producedByTaxon}     (mcsin.east -| elbowPoa)  |- ($(tcpoa.west)+(0,-0.45)$);
+
+  % ==========================================================================
+  % BLOCO (b) — REDUNDÂNCIA TAXONÔMICA REIFICADA (N:M)
+  % ==========================================================================
+  \node[inst]  (phech)  at (0.0, -9.8)  {{\Large\textbf{\texttt{data:phyto\_sph\_ech\_01}}}\\$\ll$\textit{GeneralMorphotype}\\[-1pt]\textit{Phytolith}$\gg$\\Spheroid / Echinate};
+  \node[inst]  (mcech)  at (8.9, -9.8)  {{\Large\textbf{\texttt{data:mc\_sph\_ech}}}\\$\ll$\textit{MorphotypeConcept}$\gg$\\\texttt{SPH\_ECH} (isDiagnostic=true)};
+  \node[instR] (tpaa)   at (20.6, -7.75){{\Large\textbf{\texttt{data:tpa\_arec\_ech}}}\\$\ll$\textit{TaxonomicProductionAssociation}$\gg$\\FamilySpecific / Leaf / StegmataCell};
+  \node[instR] (tpab)   at (20.6, -11.85){{\Large\textbf{\texttt{data:tpa\_brom\_ech}}}\\$\ll$\textit{TaxonomicProductionAssociation}$\gg$\\FamilySpecific / Leaf / StegmataCell};
+  \node[inst]  (tcarec) at (30.4, -7.75){{\Large\textbf{\texttt{data:tc\_arecaceae}}}\\$\ll$\textit{TaxonConcept}$\gg$\\Arecaceae (Family / C$_3$)};
+  \node[inst]  (tcbrom) at (30.4, -11.85){{\Large\textbf{\texttt{data:tc\_bromeliaceae}}}\\$\ll$\textit{TaxonConcept}$\gg$\\Bromeliaceae (Family / CAM)};
+
+  \coordinate (elbowEch) at ($(mcech.east)+(1.15,0)$);
+
+  \draw[drel] (phech.east) -- node[lbl, above=3pt] {classifiedAs} (mcech.west);
+  \draw[rel]  (tpaa.west)  -- node[lbl, above=3pt] {involvesMorphotype} (tpaa.west -| elbowEch) |- ($(mcech.east)+(0,0.45)$);
+  \draw[rel]  (tpab.west)  -- node[lbl, below=3pt] {involvesMorphotype} (tpab.west -| elbowEch) |- ($(mcech.east)+(0,-0.45)$);
+  \draw[rel]  (tpaa.east)  -- node[lbl, above=3pt] {involves\\Taxon} (tcarec.west);
+  \draw[rel]  (tpab.east)  -- node[lbl, below=3pt] {involves\\Taxon} (tcbrom.west);
+
+  % ==========================================================================
+  % MOLDURAS ALINHADAS E LEGENDAS (a), (b) À ESQUERDA
+  % ==========================================================================
+  \begin{scope}[on background layer]
+    \coordinate (G2A_TL) at (-3.9, 3.65);
+    \coordinate (G2A_BR) at (33.8, -3.65);
+    \node[draw=black!45, dashed, thick, rounded corners=4pt, fill=black!2,
+          fit=(G2A_TL) (G2A_BR)] (frameG2A) {};
+    \node[anchor=south west, font=\sffamily\bfseries\LARGE, text=black!80]
+          at ([yshift=4pt]frameG2A.north west) {(a) Classificação de Forma Intermediária ICPN 2.0 (cardinalidade 0..2)};
+
+    \coordinate (G2B_TL) at (-3.9, -6.15);
+    \coordinate (G2B_BR) at (33.8, -13.45);
+    \node[draw=black!45, dashed, thick, rounded corners=4pt, fill=black!2,
+          fit=(G2B_TL) (G2B_BR)] (frameG2B) {};
+    \node[anchor=south west, font=\sffamily\bfseries\LARGE, text=black!80]
+          at ([yshift=4pt]frameG2B.north west) {(b) Redundância Taxonômica Reificada (N:M) -- Arecaceae (C$_3$) vs. Bromeliaceae (CAM)};
+  \end{scope}
+\end{tikzpicture}%
+}%
+\endgroup
