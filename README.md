@@ -5,7 +5,7 @@
 [![Foundational Ontology](https://img.shields.io/badge/foundation-UFO%20%7C%20OntoUML%20%7C%20gUFO-5e3c99.svg)](https://github.com/nemo-ufes/gufo)
 [![Language](https://img.shields.io/badge/syntax-Tonto%20%7C%20OWL%202%20(Turtle)-c96a2b.svg)](https://w3id.org/tonto)
 [![Standard](https://img.shields.io/badge/nomenclature-ICPN%202.0-3b7a57.svg)](https://doi.org/10.1093/aob/mcz064)
-[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 
 Ontologia de domínio de referência e operacional sobre **biossilicificação e fitólitos** (`phytoliths`, v0.4.6), conduzida segundo o método **SABiO 2.0**, fundamentada na **Unified Foundational Ontology (UFO-A e UFO-B)**, modelada textualmente em **Tonto/OntoUML** e operacionalizada em **OWL 2 / gUFO** com verificação via **SPARQL** no **Stardog Studio**.
 
